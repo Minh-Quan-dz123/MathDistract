@@ -1,0 +1,6 @@
+dataset_id,error_id,error_count,wrong_attempt_count,probability
+demo,SAITHUTUTINH,5,11,0.454545
+demo,NHANCHIASAI,6,20,0.300000
+demo,NHAMDAULONBE,4,6,0.666667
+demo,CHUYENVEKHONGDOIDAU,2,4,0.500000
+demo,CHITRUMOTNHOM,3,5,0.600000

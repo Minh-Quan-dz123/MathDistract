@@ -1,0 +1,87 @@
+[
+  {
+    "error_id": "SAITHUTUTINH",
+    "name": "Sai thứ tự tính",
+    "description": "Thực hiện phép tính có mức ưu tiên thấp trước phép tính có mức ưu tiên cao hơn.",
+    "applicable_problem_type_ids": ["TINHGIATRIBIEUTHUC", "SOSANHBIEUTHUC"],
+    "examples": [
+      {
+        "problem_type_id": "TINHGIATRIBIEUTHUC",
+        "correct_step": "Trong 72 − 3 × 12 ÷ 2, tính 3 × 12 trước.",
+        "incorrect_step": "Tính 72 − 3 trước rồi lấy 69 × 12 ÷ 2."
+      },
+      {
+        "problem_type_id": "SOSANHBIEUTHUC",
+        "correct_step": "A = 4 + (5 × 6) = 34, nên A < 40.",
+        "incorrect_step": "Tính (4 + 5) × 6 = 54, dẫn tới A > 40."
+      }
+    ]
+  },
+  {
+    "error_id": "NHANCHIASAI",
+    "name": "Nhân hoặc chia sai",
+    "description": "Chọn đúng phép nhân hoặc chia nhưng tính sai kết quả.",
+    "applicable_problem_type_ids": ["TINHGIATRIBIEUTHUC", "SOSANHBIEUTHUC", "TIMX", "BAITOANNHIEUNHOM"],
+    "examples": [
+      {
+        "problem_type_id": "TINHGIATRIBIEUTHUC",
+        "correct_step": "3 × 12 = 36.",
+        "incorrect_step": "Tính 3 × 12 = 32."
+      },
+      {
+        "problem_type_id": "SOSANHBIEUTHUC",
+        "correct_step": "5 × 6 = 30, nên A = 34 và A < 40.",
+        "incorrect_step": "Tính 5 × 6 = 42, dẫn tới A = 46 và A > 40."
+      },
+      {
+        "problem_type_id": "TIMX",
+        "correct_step": "Từ 3 × (x + 4) = 33, tính 33 ÷ 3 = 11.",
+        "incorrect_step": "Tính 33 ÷ 3 = 12, dẫn tới x = 8."
+      },
+      {
+        "problem_type_id": "BAITOANNHIEUNHOM",
+        "correct_step": "Lúc đầu có 12 × 5 = 60 chiếc bút.",
+        "incorrect_step": "Tính 12 × 5 = 50, dẫn tới còn 35 chiếc bút sau khi bán 15 chiếc."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMDAULONBE",
+    "name": "Nhầm dấu lớn hơn và nhỏ hơn",
+    "description": "Xác định đúng hai giá trị nhưng chọn dấu so sánh ngược.",
+    "applicable_problem_type_ids": ["SOSANHBIEUTHUC"],
+    "examples": [
+      {
+        "problem_type_id": "SOSANHBIEUTHUC",
+        "correct_step": "Với A = 34 và B = 40, viết A < B.",
+        "incorrect_step": "Vẫn tính A = 34 và B = 40 nhưng viết A > B."
+      }
+    ]
+  },
+  {
+    "error_id": "CHUYENVEKHONGDOIDAU",
+    "name": "Chuyển vế không đổi dấu",
+    "description": "Chuyển một số hạng sang vế kia của phương trình mà giữ nguyên dấu.",
+    "applicable_problem_type_ids": ["TIMX"],
+    "examples": [
+      {
+        "problem_type_id": "TIMX",
+        "correct_step": "Từ 3 × (x + 4) − 5 = 28, suy ra 3 × (x + 4) = 28 + 5 = 33.",
+        "incorrect_step": "Viết 3 × (x + 4) = 28 − 5 = 23."
+      }
+    ]
+  },
+  {
+    "error_id": "CHITRUMOTNHOM",
+    "name": "Chỉ trừ lượng bớt của một nhóm",
+    "description": "Coi số lượng bớt ở mỗi nhóm là số lượng bớt của tất cả các nhóm.",
+    "applicable_problem_type_ids": ["BAITOANNHIEUNHOM"],
+    "examples": [
+      {
+        "problem_type_id": "BAITOANNHIEUNHOM",
+        "correct_step": "Đã bán 3 × 5 = 15 chiếc bút, nên còn 60 − 15 = 45 chiếc.",
+        "incorrect_step": "Chỉ trừ 3 chiếc khỏi tổng 60, dẫn tới còn 57 chiếc."
+      }
+    ]
+  }
+]

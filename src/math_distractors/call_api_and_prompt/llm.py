@@ -1,0 +1,1 @@
+# tự tạo file, tự quản lý

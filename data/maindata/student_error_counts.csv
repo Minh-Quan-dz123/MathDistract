@@ -1,0 +1,10 @@
+topic,problem_type,problem_type_id,problem_example,error_description,error_example,error_id,error_count
+Biểu thức số,Tính giá trị biểu thức,TINHGIATRIBIEUTHUC,Tính 72 − 3 × (8 + 4) ÷ 2.,Thực hiện phép tính có mức ưu tiên thấp trước phép tính có mức ưu tiên cao hơn.,Tính 72 − 3 trước rồi lấy 69 × 12 ÷ 2.,SAITHUTUTINH,3
+Biểu thức số,Tính giá trị biểu thức,TINHGIATRIBIEUTHUC,Tính 72 − 3 × (8 + 4) ÷ 2.,Chọn đúng phép nhân hoặc chia nhưng tính sai kết quả.,Tính 3 × 12 = 32.,NHANCHIASAI,2
+Biểu thức số,So sánh biểu thức,SOSANHBIEUTHUC,So sánh A = 4 + 5 × 6 và B = 40.,Thực hiện phép tính có mức ưu tiên thấp trước phép tính có mức ưu tiên cao hơn.,"Tính (4 + 5) × 6 = 54, dẫn tới A > 40.",SAITHUTUTINH,2
+Biểu thức số,So sánh biểu thức,SOSANHBIEUTHUC,So sánh A = 4 + 5 × 6 và B = 40.,Chọn đúng phép nhân hoặc chia nhưng tính sai kết quả.,"Tính 5 × 6 = 42, dẫn tới A = 46 và A > 40.",NHANCHIASAI,1
+Biểu thức số,So sánh biểu thức,SOSANHBIEUTHUC,So sánh A = 4 + 5 × 6 và B = 40.,Xác định đúng hai giá trị nhưng chọn dấu so sánh ngược.,Vẫn tính A = 34 và B = 40 nhưng viết A > B.,NHAMDAULONBE,4
+Phương trình một ẩn,Tìm x,TIMX,"Tìm x, biết 3 × (x + 4) − 5 = 28.",Chuyển một số hạng sang vế kia của phương trình mà giữ nguyên dấu.,Viết 3 × (x + 4) = 28 − 5 = 23.,CHUYENVEKHONGDOIDAU,2
+Phương trình một ẩn,Tìm x,TIMX,"Tìm x, biết 3 × (x + 4) − 5 = 28.",Chọn đúng phép nhân hoặc chia nhưng tính sai kết quả.,"Tính 33 ÷ 3 = 12, dẫn tới x = 8.",NHANCHIASAI,1
+Toán có lời văn,Tính tổng số lượng của các nhóm bằng nhau,BAITOANNHIEUNHOM,"Một cửa hàng có 5 hộp bút, mỗi hộp có 12 chiếc. Cửa hàng bán 3 chiếc ở mỗi hộp. Hỏi còn lại bao nhiêu chiếc bút?",Coi số lượng bớt ở mỗi nhóm là số lượng bớt của tất cả các nhóm.,"Chỉ trừ 3 chiếc khỏi tổng 60, dẫn tới còn 57 chiếc.",CHITRUMOTNHOM,3
+Toán có lời văn,Tính tổng số lượng của các nhóm bằng nhau,BAITOANNHIEUNHOM,"Một cửa hàng có 5 hộp bút, mỗi hộp có 12 chiếc. Cửa hàng bán 3 chiếc ở mỗi hộp. Hỏi còn lại bao nhiêu chiếc bút?",Chọn đúng phép nhân hoặc chia nhưng tính sai kết quả.,"Tính 12 × 5 = 50, dẫn tới còn 35 chiếc bút sau khi bán 15 chiếc.",NHANCHIASAI,2

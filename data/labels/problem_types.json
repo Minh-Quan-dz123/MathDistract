@@ -1,0 +1,44 @@
+[
+  {
+    "problem_type_id": "TINHGIATRIBIEUTHUC",
+    "topic_id": "BIEUTHUCSO",
+    "topic": "Biểu thức số",
+    "name": "Tính giá trị biểu thức",
+    "description": "Tính kết quả của biểu thức số theo thứ tự các phép tính.",
+    "examples": [
+      "Tính 72 − 3 × (8 + 4) ÷ 2.",
+      "Tính 4 + 5 × 6."
+    ]
+  },
+  {
+    "problem_type_id": "SOSANHBIEUTHUC",
+    "topic_id": "BIEUTHUCSO",
+    "topic": "Biểu thức số",
+    "name": "So sánh biểu thức",
+    "description": "So sánh giá trị của hai biểu thức và chọn dấu <, > hoặc =.",
+    "examples": [
+      "So sánh A = 4 + 5 × 6 và B = 40."
+    ]
+  },
+  {
+    "problem_type_id": "TIMX",
+    "topic_id": "PHUONGTRINH",
+    "topic": "Phương trình một ẩn",
+    "name": "Tìm x",
+    "description": "Tìm giá trị của x thỏa mãn một phương trình bậc nhất một ẩn.",
+    "examples": [
+      "Tìm x, biết 3 × (x + 4) − 5 = 28.",
+      "Tìm x, biết 2x + 7 = 19."
+    ]
+  },
+  {
+    "problem_type_id": "BAITOANNHIEUNHOM",
+    "topic_id": "TOANCOLOIVAN",
+    "topic": "Toán có lời văn",
+    "name": "Tính tổng số lượng của các nhóm bằng nhau",
+    "description": "Tính tổng số lượng khi có nhiều nhóm giống nhau và mỗi nhóm thay đổi cùng một lượng.",
+    "examples": [
+      "Một cửa hàng có 5 hộp bút, mỗi hộp có 12 chiếc. Cửa hàng bán 3 chiếc ở mỗi hộp. Hỏi còn lại bao nhiêu chiếc bút?"
+    ]
+  }
+]
