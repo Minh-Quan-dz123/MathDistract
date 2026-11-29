@@ -11,7 +11,7 @@ class Q:
  - phương thức: 
     + hàm gán nhãn gán nhãn chủ đề và loại câu hỏi: 
         input: nội dung của Q
-        thực hiện: [trình bày ở file label_content.py]
+        thực hiện: [trình bày ở file label_content.py] (của người 3)
         output: nhãn của Q 
 
     + hàm dùng để call api để yêu cầu LLM trả về danh sách các lời giải/phương pháp giải
@@ -25,23 +25,23 @@ class Q:
 """
 class S: đại diện cho từng bước giải (ví dụ S[1,2])
  - thuộc tính: có ít nhất các thuộc tính sau
-    + cần chứa nội dung câu hỏi
+    + cần chứa nội dung câu hỏi 
     + lời giải đúng của luồng hiện tại
     + đáp án đúng A0, đáp án sai A_i (A_i có thể đang rỗng)
     + nội dung bước tính toán hiện tại
-    + loại S (có 2 loại S, S tính đúng và S tính sai)
+    + loại nhãn sai của S (có 2 loại S, S tính đúng và S tính sai)
     + mô tả lỗi
 
  - phương thức: 
     + hàm gán nhãn gán nhãn lỗi sai (nếu S đang thuộc loại tính S)
         input: nội dung bước tính toán sai hiện tại
-        thực hiện: [trình bày ở file label_content.py]
+        thực hiện: [trình bày ở file label_content.py] (của người số 3)
         output: nhãn loại lỗi
 
 
     + hàm dùng để call api để tiêm lỗi (thường S loại tính đúng mới gọi)
         input: nội dung của Q, lời giải đúng của luồng hiện tại, A0, nội dung bước tính toán hiện tại
-        thực hiện: [call api, tự thiết kế]
+        thực hiện: [call api, tự thiết kế] 
         output: cũng tự thiết kế (có thể trả về danh sách các bước lời giải, trong đó bước đầu tiên là bước tiêm lỗi, còn các bước còn lại thì vẫn bình thường)
  
 """

@@ -1,86 +1,4752 @@
 [
   {
-    "error_id": "SAITHUTUTINH",
-    "name": "Sai thứ tự tính",
-    "description": "Thực hiện phép tính có mức ưu tiên thấp trước phép tính có mức ưu tiên cao hơn.",
-    "applicable_problem_type_ids": ["TINHGIATRIBIEUTHUC", "SOSANHBIEUTHUC"],
+    "error_id": "SAIHESODOIDONVI",
+    "name": "Chọn sai hệ số chuyển đổi giữa các đơn vị đo, không kể đơn vị thời gian và vận tốc.",
+    "description": "Chọn sai hệ số chuyển đổi giữa các đơn vị đo, không kể đơn vị thời gian và vận tốc.",
+    "applicable_problem_type_ids": [
+      "DOIDONVI"
+    ],
     "examples": [
       {
-        "problem_type_id": "TINHGIATRIBIEUTHUC",
-        "correct_step": "Trong 72 − 3 × 12 ÷ 2, tính 3 × 12 trước.",
-        "incorrect_step": "Tính 72 − 3 trước rồi lấy 69 × 12 ÷ 2."
+        "problem_type_id": "DOIDONVI",
+        "problem_example": "Đổi 2 m 7 cm sang mét.",
+        "correct_step": null,
+        "incorrect_step": "2 + 7/10 = 2,7 m."
       },
       {
-        "problem_type_id": "SOSANHBIEUTHUC",
-        "correct_step": "A = 4 + (5 × 6) = 34, nên A < 40.",
-        "incorrect_step": "Tính (4 + 5) × 6 = 54, dẫn tới A > 40."
+        "problem_type_id": "DOIDONVI",
+        "problem_example": "Đổi 2 kg 14 g sang kg.",
+        "correct_step": null,
+        "incorrect_step": "14 g = 0,14 kg; kết quả 2,14 kg."
+      },
+      {
+        "problem_type_id": "DOIDONVI",
+        "problem_example": "Đổi 2 m² 22 dm² sang m².",
+        "correct_step": null,
+        "incorrect_step": "22 dm² = 2,2 m²; kết quả 4,2 m²."
+      },
+      {
+        "problem_type_id": "DOIDONVI",
+        "problem_example": "Đổi 0,035 m³ sang dm³.",
+        "correct_step": null,
+        "incorrect_step": "Nhân 100 thay vì 1000, được 3,5 dm³."
+      },
+      {
+        "problem_type_id": "DOIDONVI",
+        "problem_example": "Đổi 4,08 km sang m.",
+        "correct_step": null,
+        "incorrect_step": "Nhân 100 thay vì 1000, được 408 m."
+      },
+      {
+        "problem_type_id": "DOIDONVI",
+        "problem_example": "Đổi 3,45 m sang mét và xăng-ti-mét.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 3 m 4,5 cm vì nhân phần lẻ với 10."
+      }
+    ]
+  },
+  {
+    "error_id": "LAMTRONSAIHANG",
+    "name": "Xác định sai hàng cần làm tròn theo yêu cầu của đề bài.",
+    "description": "Xác định sai hàng cần làm tròn theo yêu cầu của đề bài.",
+    "applicable_problem_type_ids": [
+      "LAMTRONSOTHAPPHAN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "LAMTRONSOTHAPPHAN",
+        "problem_example": "Làm tròn 2,567 đến hàng phần mười.",
+        "correct_step": null,
+        "incorrect_step": "Giữ hai chữ số thập phân: 2,57."
+      },
+      {
+        "problem_type_id": "LAMTRONSOTHAPPHAN",
+        "problem_example": "Làm tròn 0,00049 đến hàng phần nghìn.",
+        "correct_step": null,
+        "incorrect_step": "Giữ bốn chữ số thập phân, được 0,0005."
+      }
+    ]
+  },
+  {
+    "error_id": "LAMTRONSAIQUYTAC",
+    "name": "Xác định sai việc giữ nguyên hay tăng chữ số tại hàng làm tròn dựa vào chữ số liền sau hoặc xử lý sai hướng làm tròn số âm.",
+    "description": "Xác định sai việc giữ nguyên hay tăng chữ số tại hàng làm tròn dựa vào chữ số liền sau hoặc xử lý sai hướng làm tròn số âm.",
+    "applicable_problem_type_ids": [
+      "LAMTRONSOTHAPPHAN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "LAMTRONSOTHAPPHAN",
+        "problem_example": "Làm tròn 2,567 đến hàng phần mười.",
+        "correct_step": null,
+        "incorrect_step": "Bỏ phần sau chữ số 5, được 2,5."
+      },
+      {
+        "problem_type_id": "LAMTRONSOTHAPPHAN",
+        "problem_example": "Làm tròn 13,241 đến hàng phần mười.",
+        "correct_step": null,
+        "incorrect_step": "Thấy còn chữ số phía sau nên luôn làm tròn lên 13,3."
+      },
+      {
+        "problem_type_id": "LAMTRONSOTHAPPHAN",
+        "problem_example": "Làm tròn −3,76 đến hàng phần mười.",
+        "correct_step": null,
+        "incorrect_step": "Xét chữ số 6 nhưng cho rằng làm tròn số âm phải tăng giá trị của số, nên ghi −3,7."
+      }
+    ]
+  },
+  {
+    "error_id": "LAMTRONKHONGNHO",
+    "name": "Biết cần làm tròn lên nhưng không truyền số nhớ qua chữ số 9.",
+    "description": "Biết cần làm tròn lên nhưng không truyền số nhớ qua chữ số 9.",
+    "applicable_problem_type_ids": [
+      "LAMTRONSOTHAPPHAN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "LAMTRONSOTHAPPHAN",
+        "problem_example": "Làm tròn 2,995 đến hàng phần trăm.",
+        "correct_step": null,
+        "incorrect_step": "Xác định phải làm tròn lên ở hàng phần trăm, nhưng không truyền số nhớ qua hai chữ số 9; ghi 2,99."
+      },
+      {
+        "problem_type_id": "LAMTRONSOTHAPPHAN",
+        "problem_example": "Làm tròn 9,8 đến hàng đơn vị.",
+        "correct_step": null,
+        "incorrect_step": "Xác định phải tăng chữ số hàng đơn vị 9, nhưng không truyền số nhớ sang hàng chục; ghi 9."
+      }
+    ]
+  },
+  {
+    "error_id": "DICHDAUPHAYNGUOC",
+    "name": "Biết đúng phép nhân hoặc chia với lũy thừa của 10 nhưng dịch dấu phẩy ngược chiều cần thiết.",
+    "description": "Biết đúng phép nhân hoặc chia với lũy thừa của 10 nhưng dịch dấu phẩy ngược chiều cần thiết.",
+    "applicable_problem_type_ids": [
+      "NHANLUYTHUA10",
+      "CHIALUYTHUA10"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "NHANLUYTHUA10",
+        "problem_example": "Tính 2,37 × 10.",
+        "correct_step": null,
+        "incorrect_step": "Dịch dấu phẩy sang trái, được 0,237."
+      },
+      {
+        "problem_type_id": "NHANLUYTHUA10",
+        "problem_example": "Tính 4,5 × 0,01.",
+        "correct_step": null,
+        "incorrect_step": "Dịch sang phải hai hàng, được 450."
+      },
+      {
+        "problem_type_id": "CHIALUYTHUA10",
+        "problem_example": "Tính 2,37 : 10.",
+        "correct_step": null,
+        "incorrect_step": "Dịch sang phải, được 23,7."
+      },
+      {
+        "problem_type_id": "CHIALUYTHUA10",
+        "problem_example": "Tính 0,48 : 0,01.",
+        "correct_step": null,
+        "incorrect_step": "Dịch sang trái hai hàng, được 0,0048."
+      }
+    ]
+  },
+  {
+    "error_id": "DICHDAUPHAYTHIEU",
+    "name": "Biết đúng phép nhân hoặc chia với lũy thừa của 10 nhưng dịch dấu phẩy ít hơn số hàng cần thiết.",
+    "description": "Biết đúng phép nhân hoặc chia với lũy thừa của 10 nhưng dịch dấu phẩy ít hơn số hàng cần thiết.",
+    "applicable_problem_type_ids": [
+      "NHANLUYTHUA10",
+      "CHIALUYTHUA10"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "NHANLUYTHUA10",
+        "problem_example": "Tính 0,002 × 100.",
+        "correct_step": null,
+        "incorrect_step": "Chỉ dịch một hàng, được 0,02."
+      },
+      {
+        "problem_type_id": "NHANLUYTHUA10",
+        "problem_example": "Tính 2,37 × 1000.",
+        "correct_step": null,
+        "incorrect_step": "Biết cần dịch dấu phẩy sang phải ba hàng nhưng chỉ dịch hai hàng, không thêm chữ số 0; được 237."
+      },
+      {
+        "problem_type_id": "CHIALUYTHUA10",
+        "problem_example": "Tính 2,37 : 1000.",
+        "correct_step": null,
+        "incorrect_step": "Dịch hai hàng, được 0,0237."
+      },
+      {
+        "problem_type_id": "CHIALUYTHUA10",
+        "problem_example": "Tính 2 : 0,001.",
+        "correct_step": null,
+        "incorrect_step": "Chỉ dịch hai hàng sang phải, được 200."
+      }
+    ]
+  },
+  {
+    "error_id": "SAIQUYTACDAU",
+    "name": "Áp dụng sai quy tắc tính với các số có dấu khi cộng, trừ, nhân hoặc chia, không bao gồm lỗi chuyển vế hay khai triển dấu ngoặc.",
+    "description": "Áp dụng sai quy tắc tính với các số có dấu khi cộng, trừ, nhân hoặc chia, không bao gồm lỗi chuyển vế hay khai triển dấu ngoặc.",
+    "applicable_problem_type_ids": [
+      "CONGSOTHAPPHAN",
+      "TRUSOTHAPPHAN",
+      "NHANSOTHAPPHAN",
+      "CHIASOTHAPPHAN",
+      "PHANSOSANGTHAPPHAN",
+      "TRUPHANSO",
+      "NHANPHANSO",
+      "CHIAPHANSO",
+      "KIEMTRANGHIEMCUAPHUONGTRINHBACNHAT",
+      "GIAIPHUONGTRINHDANGAXB0",
+      "TINHGIATRIHAMSOTAIGIATRICHOTRUOCCUAX",
+      "TIMXKHIBIETGIATRIY",
+      "XACDINHTOADOCACDIEMDEVEDOTHIHAMSO",
+      "THUGONDONTHUC",
+      "NHANDONTHUC",
+      "CHIADONTHUCCHODONTHUCTRUONGHOPPHEPCHIAHET",
+      "CONGDATHUCNHIEUBIEN",
+      "CHIADATHUCCHODONTHUCTRUONGHOPPHEPCHIAHET",
+      "KIEMTRACAPSOCOLANGHIEMCUAPHUONGTRINHBACNHATHAIANHAYKHONG",
+      "KIEMTRACAPSOCOLANGHIEMCUAHEPHUONGTRINHHAYKHONG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CONGSOTHAPPHAN",
+        "problem_example": "Tính (−2,5) + 2,8.",
+        "correct_step": null,
+        "incorrect_step": "Cộng hai giá trị tuyệt đối rồi giữ dấu âm: −5,3."
+      },
+      {
+        "problem_type_id": "CONGSOTHAPPHAN",
+        "problem_example": "Tính (−3,75) + (−0,8).",
+        "correct_step": null,
+        "incorrect_step": "Cộng hai độ lớn nhưng ghi kết quả dương 4,55."
+      },
+      {
+        "problem_type_id": "TRUSOTHAPPHAN",
+        "problem_example": "Tính 2,5 − (−1,2).",
+        "correct_step": null,
+        "incorrect_step": "Áp dụng sai quy tắc trừ số âm: 2,5 − (−1,2) = 2,5 − 1,2 = 1,3."
+      },
+      {
+        "problem_type_id": "NHANSOTHAPPHAN",
+        "problem_example": "Tính (−2,25) × (−2).",
+        "correct_step": null,
+        "incorrect_step": "Hai thừa số âm nên cho tích âm: −4,5."
+      },
+      {
+        "problem_type_id": "CHIASOTHAPPHAN",
+        "problem_example": "Tính (−12,6) : 3.",
+        "correct_step": null,
+        "incorrect_step": "Ghi thương dương 4,2."
+      },
+      {
+        "problem_type_id": "PHANSOSANGTHAPPHAN",
+        "problem_example": "Viết −7/40 dưới dạng số thập phân.",
+        "correct_step": null,
+        "incorrect_step": "Tính 7:40=0,175 rồi quên dấu âm."
+      },
+      {
+        "problem_type_id": "TRUPHANSO",
+        "problem_example": "Tính 1/2 − (−2/2).",
+        "correct_step": null,
+        "incorrect_step": "Ghi (1−2)/2 = −1/2."
+      },
+      {
+        "problem_type_id": "NHANPHANSO",
+        "problem_example": "Tính (−2/10) × (−3/11).",
+        "correct_step": null,
+        "incorrect_step": "Ghi −6/110."
+      },
+      {
+        "problem_type_id": "CHIAPHANSO",
+        "problem_example": "Tính (−3/5) : (−9/10).",
+        "correct_step": null,
+        "incorrect_step": "Đảo số chia rồi nhân, nhưng ghi thương −2/3."
+      },
+      {
+        "problem_type_id": "KIEMTRANGHIEMCUAPHUONGTRINHBACNHAT",
+        "problem_example": "Kiểm tra x=−2 có là nghiệm của 3x+2=−4 không.",
+        "correct_step": null,
+        "incorrect_step": "Tính 3·(−2)= 6, kết luận không là nghiệm."
+      },
+      {
+        "problem_type_id": "GIAIPHUONGTRINHDANGAXB0",
+        "problem_example": "Giải −2x − 4 = 0.",
+        "correct_step": null,
+        "incorrect_step": "Chuyển vế đúng: −2x=4. Chia 4 cho −2 nhưng ghi x=2."
+      },
+      {
+        "problem_type_id": "TINHGIATRIHAMSOTAIGIATRICHOTRUOCCUAX",
+        "problem_example": "Cho y = 2x − 3. Tính y khi x = −2.",
+        "correct_step": null,
+        "incorrect_step": "Ghi y = 4 − 3 = 1."
+      },
+      {
+        "problem_type_id": "TINHGIATRIHAMSOTAIGIATRICHOTRUOCCUAX",
+        "problem_example": "Cho y=−2x+5. Tính y tại x=−3.",
+        "correct_step": null,
+        "incorrect_step": "Ghi y=−6+5=-1."
+      },
+      {
+        "problem_type_id": "TIMXKHIBIETGIATRIY",
+        "problem_example": "Cho y=−2x+4. Tìm x khi y=6.",
+        "correct_step": null,
+        "incorrect_step": "−2x=2; ghi x=1."
+      },
+      {
+        "problem_type_id": "XACDINHTOADOCACDIEMDEVEDOTHIHAMSO",
+        "problem_example": "Lập bảng hai điểm ứng với x=−1, x=2 của y=−2x+3.",
+        "correct_step": null,
+        "incorrect_step": "Ghi (−1;1) và (2;-1)."
+      },
+      {
+        "problem_type_id": "THUGONDONTHUC",
+        "problem_example": "Thu gọn (−2xy²)·(2x³y).",
+        "correct_step": null,
+        "incorrect_step": "Ghi 4x⁴y³."
+      },
+      {
+        "problem_type_id": "NHANDONTHUC",
+        "problem_example": "Tính (2x²y)·(−2xy³).",
+        "correct_step": null,
+        "incorrect_step": "Ghi 4x³y⁴."
+      },
+      {
+        "problem_type_id": "CHIADONTHUCCHODONTHUCTRUONGHOPPHEPCHIAHET",
+        "problem_example": "Tính (−12a⁵b³):(−4a²b), với ab≠0.",
+        "correct_step": null,
+        "incorrect_step": "Ghi −3a³b²."
+      },
+      {
+        "problem_type_id": "CONGDATHUCNHIEUBIEN",
+        "problem_example": "Cộng 2x²y−3xy² và −2x²y+5xy².",
+        "correct_step": null,
+        "incorrect_step": "Tính hệ số −3+5 bằng cách lấy hiệu hai giá trị tuyệt đối nhưng giữ dấu của số hạng đầu, được −2; kết quả −2xy²."
+      },
+      {
+        "problem_type_id": "CHIADATHUCCHODONTHUCTRUONGHOPPHEPCHIAHET",
+        "problem_example": "Tính (−12a³b²+6a²b):(−6ab), với ab≠0.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 2a²b+a thay vì đổi dấu thương số hạng thứ hai."
+      },
+      {
+        "problem_type_id": "KIEMTRACAPSOCOLANGHIEMCUAPHUONGTRINHBACNHATHAIANHAYKHONG",
+        "problem_example": "Kiểm tra cặp (−2;3) có thỏa x−2y=−8 không.",
+        "correct_step": null,
+        "incorrect_step": "Tính −2+6=4, kết luận không thỏa."
+      },
+      {
+        "problem_type_id": "KIEMTRACAPSOCOLANGHIEMCUAHEPHUONGTRINHHAYKHONG",
+        "problem_example": "Kiểm tra (−1;3) có là nghiệm hệ 2x+y=1; x−y=−4 không.",
+        "correct_step": null,
+        "incorrect_step": "Tính 2×(−1)+3=5 rồi kết luận không là nghiệm."
+      }
+    ]
+  },
+  {
+    "error_id": "DATTINHKHONGTHANGHANG",
+    "name": "Đặt tính theo chữ số cuối thay vì thẳng hàng dấu phẩy.",
+    "description": "Đặt tính theo chữ số cuối thay vì thẳng hàng dấu phẩy.",
+    "applicable_problem_type_ids": [
+      "CONGSOTHAPPHAN",
+      "TRUSOTHAPPHAN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CONGSOTHAPPHAN",
+        "problem_example": "Tính 2,5 + 0,75.",
+        "correct_step": null,
+        "incorrect_step": "Coi 2,5 là 0,25; tổng 1."
+      },
+      {
+        "problem_type_id": "TRUSOTHAPPHAN",
+        "problem_example": "Tính 2,5 − 0,27.",
+        "correct_step": null,
+        "incorrect_step": "Coi 2,5 là 0,25; kết quả -0,02."
+      }
+    ]
+  },
+  {
+    "error_id": "CONGKHONGNHO",
+    "name": "Không chuyển số nhớ sang hàng liền trước khi cộng theo hệ thập phân.",
+    "description": "Không chuyển số nhớ sang hàng liền trước khi cộng theo hệ thập phân.",
+    "applicable_problem_type_ids": [
+      "CONGSOTHAPPHAN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CONGSOTHAPPHAN",
+        "problem_example": "Tính 2,8 + 2,7.",
+        "correct_step": null,
+        "incorrect_step": "Phần mười 8 + 7 = 15, viết 5 mà không nhớ 1; được 4,5."
+      },
+      {
+        "problem_type_id": "CONGSOTHAPPHAN",
+        "problem_example": "Tính 9,98 + 0,07.",
+        "correct_step": null,
+        "incorrect_step": "Cộng hàng phần trăm 8+7=15, quên nhớ sang hàng phần mười, được 9,95."
+      }
+    ]
+  },
+  {
+    "error_id": "TRUKHONGMUON",
+    "name": "Lấy chữ số lớn trừ chữ số nhỏ ở từng hàng thay vì mượn khi trừ theo hệ thập phân.",
+    "description": "Lấy chữ số lớn trừ chữ số nhỏ ở từng hàng thay vì mượn khi trừ theo hệ thập phân.",
+    "applicable_problem_type_ids": [
+      "TRUSOTHAPPHAN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TRUSOTHAPPHAN",
+        "problem_example": "Tính 2,2 − 0,8.",
+        "correct_step": null,
+        "incorrect_step": "Lấy 8 − 2 = 6 ở hàng phần mười, kết quả 2,6."
+      },
+      {
+        "problem_type_id": "TRUSOTHAPPHAN",
+        "problem_example": "Tính 1,004 − 0,89.",
+        "correct_step": null,
+        "incorrect_step": "Đặt 1,004−0,890, lấy chữ số lớn trừ chữ số nhỏ ở từng cột, được 1,894."
+      }
+    ]
+  },
+  {
+    "error_id": "DAOTHUTUPHEPTRU",
+    "name": "Đảo số bị trừ và số trừ để tránh kết quả âm.",
+    "description": "Đảo số bị trừ và số trừ để tránh kết quả âm.",
+    "applicable_problem_type_ids": [
+      "TRUSOTHAPPHAN",
+      "TRUPHANSO"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TRUSOTHAPPHAN",
+        "problem_example": "Tính 0,35 − 1,2.",
+        "correct_step": null,
+        "incorrect_step": "Đảo thứ tự hai số để tránh kết quả âm: 1,2 − 0,35 = 0,85."
+      },
+      {
+        "problem_type_id": "TRUPHANSO",
+        "problem_example": "Tính 2/7 − 5/7.",
+        "correct_step": null,
+        "incorrect_step": "Đổi thứ tự hai phân số để tránh tử âm: 5/7 − 2/7 = 3/7."
+      }
+    ]
+  },
+  {
+    "error_id": "DEMSOCHUSOTHAPPHANSAI",
+    "name": "Xác định sai số chữ số thập phân của tích sau khi nhân các chữ số.",
+    "description": "Xác định sai số chữ số thập phân của tích sau khi nhân các chữ số.",
+    "applicable_problem_type_ids": [
+      "NHANSOTHAPPHAN",
+      "TINHGIATRIBIEUTHUCTHAPPHAN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "NHANSOTHAPPHAN",
+        "problem_example": "Tính 2,2 × 0,3.",
+        "correct_step": null,
+        "incorrect_step": "Tính 22 × 3 = 66, rồi đặt dấu phẩy một chữ số: 6,6."
+      },
+      {
+        "problem_type_id": "NHANSOTHAPPHAN",
+        "problem_example": "Tính 0,04 × 0,006.",
+        "correct_step": null,
+        "incorrect_step": "Tính 4×6=24 rồi đặt ba chữ số thập phân, được 0,024."
+      },
+      {
+        "problem_type_id": "TINHGIATRIBIEUTHUCTHAPPHAN",
+        "problem_example": "Tính 2,5 + 2,4 × 3.",
+        "correct_step": null,
+        "incorrect_step": "Tính 2,4 × 3 = 72, rồi cộng 2,5, được 74,5."
       }
     ]
   },
   {
     "error_id": "NHANCHIASAI",
-    "name": "Nhân hoặc chia sai",
-    "description": "Chọn đúng phép nhân hoặc chia nhưng tính sai kết quả.",
-    "applicable_problem_type_ids": ["TINHGIATRIBIEUTHUC", "SOSANHBIEUTHUC", "TIMX", "BAITOANNHIEUNHOM"],
+    "name": "Thực hiện đúng quy tắc nhân hoặc chia nhưng tính sai kết quả số học, không có lỗi quy tắc cụ thể hơn trong bước đó.",
+    "description": "Thực hiện đúng quy tắc nhân hoặc chia nhưng tính sai kết quả số học, không có lỗi quy tắc cụ thể hơn trong bước đó.",
+    "applicable_problem_type_ids": [
+      "NHANSOTHAPPHAN"
+    ],
     "examples": [
       {
-        "problem_type_id": "TINHGIATRIBIEUTHUC",
-        "correct_step": "3 × 12 = 36.",
-        "incorrect_step": "Tính 3 × 12 = 32."
+        "problem_type_id": "NHANSOTHAPPHAN",
+        "problem_example": "Tính 2,2 × 0,3.",
+        "correct_step": null,
+        "incorrect_step": "Nhân 22 × 3 nhưng tính 2 × 3 = 8; đặt hai chữ số thập phân, được 0,68."
+      }
+    ]
+  },
+  {
+    "error_id": "KHONGDOISOBICHIA",
+    "name": "Khi thực hiện phép chia số thập phân, nhân số chia với lũy thừa của 10 nhưng không nhân số bị chia tương ứng.",
+    "description": "Khi thực hiện phép chia số thập phân, nhân số chia với lũy thừa của 10 nhưng không nhân số bị chia tương ứng.",
+    "applicable_problem_type_ids": [
+      "CHIASOTHAPPHAN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CHIASOTHAPPHAN",
+        "problem_example": "Tính 12,6 : 0,3.",
+        "correct_step": null,
+        "incorrect_step": "Đổi thành 12,6 : 3 = 4,2."
+      }
+    ]
+  },
+  {
+    "error_id": "CHIATHANHNHANKHONGNGHICHDAO",
+    "name": "Chuyển phép chia thành phép nhân nhưng giữ nguyên số chia thay vì lấy nghịch đảo.",
+    "description": "Chuyển phép chia thành phép nhân nhưng giữ nguyên số chia thay vì lấy nghịch đảo.",
+    "applicable_problem_type_ids": [
+      "CHIASOTHAPPHAN",
+      "CHIAPHANSO",
+      "CHIAPHANTHUC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CHIASOTHAPPHAN",
+        "problem_example": "Tính 12,6 : 0,3.",
+        "correct_step": null,
+        "incorrect_step": "Nhân thay vì chia: 12,6 × 0,3 = 3,78."
       },
       {
-        "problem_type_id": "SOSANHBIEUTHUC",
-        "correct_step": "5 × 6 = 30, nên A = 34 và A < 40.",
-        "incorrect_step": "Tính 5 × 6 = 42, dẫn tới A = 46 và A > 40."
+        "problem_type_id": "CHIAPHANSO",
+        "problem_example": "Tính 2/10 : 3/11.",
+        "correct_step": null,
+        "incorrect_step": "Nhân thẳng, được 6/110."
       },
       {
-        "problem_type_id": "TIMX",
-        "correct_step": "Từ 3 × (x + 4) = 33, tính 33 ÷ 3 = 11.",
-        "incorrect_step": "Tính 33 ÷ 3 = 12, dẫn tới x = 8."
+        "problem_type_id": "CHIAPHANTHUC",
+        "problem_example": "Tính (2/x) : (2/(x+1)).",
+        "correct_step": null,
+        "incorrect_step": "Ghi 4/[x(x+1)]."
       },
       {
-        "problem_type_id": "BAITOANNHIEUNHOM",
-        "correct_step": "Lúc đầu có 12 × 5 = 60 chiếc bút.",
-        "incorrect_step": "Tính 12 × 5 = 50, dẫn tới còn 35 chiếc bút sau khi bán 15 chiếc."
+        "problem_type_id": "CHIAPHANTHUC",
+        "problem_example": "Tính (x+2)/(x−1) : (x+2)/x trên miền xác định.",
+        "correct_step": null,
+        "incorrect_step": "Ghi (x+2)²/[x(x−1)]."
+      }
+    ]
+  },
+  {
+    "error_id": "SAIVITRIDAUPHAYTHUONG",
+    "name": "Không điều chỉnh đúng vị trí dấu phẩy của thương sau khi tính với các chữ số của số bị chia.",
+    "description": "Không điều chỉnh đúng vị trí dấu phẩy của thương sau khi tính với các chữ số của số bị chia.",
+    "applicable_problem_type_ids": [
+      "CHIASOTHAPPHAN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CHIASOTHAPPHAN",
+        "problem_example": "Tính 2,2 : 4.",
+        "correct_step": null,
+        "incorrect_step": "Tính 22 : 4 = 5,5 nhưng quên điều chỉnh thương khi số bị chia ban đầu là 2,2; ghi 5,5."
+      }
+    ]
+  },
+  {
+    "error_id": "CHIADUNGQUASOM",
+    "name": "Dừng phép chia khi còn dư, trước khi xác định các chữ số thập phân của thương theo yêu cầu.",
+    "description": "Dừng phép chia khi còn dư, trước khi xác định các chữ số thập phân của thương theo yêu cầu.",
+    "applicable_problem_type_ids": [
+      "CHIASOTHAPPHAN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CHIASOTHAPPHAN",
+        "problem_example": "Tính 3 : 8.",
+        "correct_step": null,
+        "incorrect_step": "Sau khi chia phần nguyên không đủ, viết thương 0 và dừng, không thêm chữ số thập phân."
+      }
+    ]
+  },
+  {
+    "error_id": "DAONGUOCPHANSO",
+    "name": "Đảo tử và mẫu khi thực hiện phép chia để chuyển phân số.",
+    "description": "Đảo tử và mẫu khi thực hiện phép chia để chuyển phân số.",
+    "applicable_problem_type_ids": [
+      "PHANSOSANGTHAPPHAN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "PHANSOSANGTHAPPHAN",
+        "problem_example": "Viết 11/8 dưới dạng số thập phân.",
+        "correct_step": null,
+        "incorrect_step": "Đảo tử và mẫu, lấy 8 : 11 = 0,(72) thay vì 11 : 8."
+      }
+    ]
+  },
+  {
+    "error_id": "NHANMAUKHONGNHANTU",
+    "name": "Nhân mẫu số hoặc mẫu thức với một thừa số khác 0 nhưng không nhân tử với cùng thừa số.",
+    "description": "Nhân mẫu số hoặc mẫu thức với một thừa số khác 0 nhưng không nhân tử với cùng thừa số.",
+    "applicable_problem_type_ids": [
+      "PHANSOSANGTHAPPHAN",
+      "QUYDONGMAUSOCACPHANSO",
+      "CONGPHANSO",
+      "QUYDONGMAUTHUCCACPHANTHUC",
+      "CONGPHANTHUC",
+      "TRUCCANTHUCOMAU"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "PHANSOSANGTHAPPHAN",
+        "problem_example": "Viết 2/20 dưới dạng số thập phân.",
+        "correct_step": null,
+        "incorrect_step": "Đổi mẫu thành 100 nhưng giữ tử: 2/100 = 0,02."
+      },
+      {
+        "problem_type_id": "QUYDONGMAUSOCACPHANSO",
+        "problem_example": "Quy đồng 1/2 và 2/3 với mẫu chung 6.",
+        "correct_step": null,
+        "incorrect_step": "Chọn mẫu chung 6. Viết sai 1/2=1/6 vì không nhân tử; quy đồng đúng phân số còn lại thành 4/6."
+      },
+      {
+        "problem_type_id": "CONGPHANSO",
+        "problem_example": "Tính 1/2 + 2/3.",
+        "correct_step": null,
+        "incorrect_step": "Chọn mẫu chung 6. Viết sai 1/2=1/6, quy đồng đúng 2/3=4/6; cộng được 5/6."
+      },
+      {
+        "problem_type_id": "CONGPHANSO",
+        "problem_example": "Tính 1/6 + 3/4.",
+        "correct_step": null,
+        "incorrect_step": "Chọn mẫu chung 12. Viết sai 1/6=1/12, quy đồng đúng 3/4=9/12; cộng được 10/12=5/6."
+      },
+      {
+        "problem_type_id": "QUYDONGMAUTHUCCACPHANTHUC",
+        "problem_example": "Quy đồng 1/(x−2) và 2/(x+2).",
+        "correct_step": null,
+        "incorrect_step": "Chọn mẫu chung x²−4. Viết sai 1/(x−2)=1/(x²−4) vì quên nhân tử; quy đồng đúng phân thức thứ hai thành 2(x−2)/(x²−4)."
+      },
+      {
+        "problem_type_id": "QUYDONGMAUTHUCCACPHANTHUC",
+        "problem_example": "Quy đồng 1/(x−1) và 2/(x−1)².",
+        "correct_step": null,
+        "incorrect_step": "Giữ tử 1 và 2 rồi ghi cả hai có mẫu (x−1)²; thiếu thừa số x−1 ở tử thứ nhất."
+      },
+      {
+        "problem_type_id": "CONGPHANTHUC",
+        "problem_example": "Tính 1/x + 2/(x+1).",
+        "correct_step": null,
+        "incorrect_step": "Chọn mẫu chung x(x+1). Viết sai 1/x=1/[x(x+1)], quy đồng đúng 2/(x+1)=2x/[x(x+1)]; cộng được (1+2x)/[x(x+1)]."
+      },
+      {
+        "problem_type_id": "TRUCCANTHUCOMAU",
+        "problem_example": "Trục căn thức ở mẫu của 1/(√2+1).",
+        "correct_step": null,
+        "incorrect_step": "Nhân mẫu với √2−1 nhưng giữ tử 1, được 1/1."
+      },
+      {
+        "problem_type_id": "TRUCCANTHUCOMAU",
+        "problem_example": "Trục căn thức ở mẫu của 1/√2.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 1/2."
+      },
+      {
+        "problem_type_id": "TRUCCANTHUCOMAU",
+        "problem_example": "Trục căn thức ở mẫu của 3/(√5−√2).",
+        "correct_step": null,
+        "incorrect_step": "Chỉ nhân mẫu với √5+√2, ghi 3/3=1."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMVITRIDAUPHAY",
+    "name": "Xác định sai vị trí dấu phẩy hoặc số chữ số thập phân khi chuyển đổi giữa phân số và số thập phân.",
+    "description": "Xác định sai vị trí dấu phẩy hoặc số chữ số thập phân khi chuyển đổi giữa phân số và số thập phân.",
+    "applicable_problem_type_ids": [
+      "PHANSOSANGTHAPPHAN",
+      "CHUYENSOTHAPPHANHUUHANTHANHPHANSO"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "PHANSOSANGTHAPPHAN",
+        "problem_example": "Viết phân số 2/100 dưới dạng số thập phân.",
+        "correct_step": null,
+        "incorrect_step": "Viết 2/100 = 0,2."
+      },
+      {
+        "problem_type_id": "CHUYENSOTHAPPHANHUUHANTHANHPHANSO",
+        "problem_example": "Viết 2,25 dưới dạng phân số tối giản.",
+        "correct_step": null,
+        "incorrect_step": "Đếm nhầm 2,25 có một chữ số thập phân, viết 225/10 rồi rút gọn thành 45/2."
+      }
+    ]
+  },
+  {
+    "error_id": "BOSOKHONGSAI",
+    "name": "Bỏ chữ số 0 ở vị trí làm thay đổi giá trị số.",
+    "description": "Bỏ chữ số 0 ở vị trí làm thay đổi giá trị số.",
+    "applicable_problem_type_ids": [
+      "SOSANHSOTHAPPHAN",
+      "CHUYENSOTHAPPHANHUUHANTHANHPHANSO"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "SOSANHSOTHAPPHAN",
+        "problem_example": "So sánh 2,05 và 2,5.",
+        "correct_step": null,
+        "incorrect_step": "Bỏ số 0 ngay sau dấu phẩy, kết luận hai số bằng nhau."
+      },
+      {
+        "problem_type_id": "CHUYENSOTHAPPHANHUUHANTHANHPHANSO",
+        "problem_example": "Viết 0,02 dưới dạng phân số.",
+        "correct_step": null,
+        "incorrect_step": "Bỏ số 0 ngay sau dấu phẩy, ghi 2/10."
+      }
+    ]
+  },
+  {
+    "error_id": "SOSANHPHANTHAPPHANSAI",
+    "name": "So sánh phần thập phân của hai số cùng phần nguyên như số tự nhiên, không xét giá trị theo hàng.",
+    "description": "So sánh phần thập phân của hai số cùng phần nguyên như số tự nhiên, không xét giá trị theo hàng.",
+    "applicable_problem_type_ids": [
+      "SOSANHSOTHAPPHAN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "SOSANHSOTHAPPHAN",
+        "problem_example": "So sánh 2,8 và 2,75.",
+        "correct_step": null,
+        "incorrect_step": "Vì 8 < 75 nên kết luận 2,8 < 2,75."
+      },
+      {
+        "problem_type_id": "SOSANHSOTHAPPHAN",
+        "problem_example": "So sánh 4,20 và 4,2.",
+        "correct_step": null,
+        "incorrect_step": "Coi 20>2 nên kết luận 4,20>4,2."
+      }
+    ]
+  },
+  {
+    "error_id": "SOSANHSOAMSAI",
+    "name": "So sánh các số âm theo độ lớn giá trị tuyệt đối mà không đảo chiều.",
+    "description": "So sánh các số âm theo độ lớn giá trị tuyệt đối mà không đảo chiều.",
+    "applicable_problem_type_ids": [
+      "SOSANHSOTHAPPHAN",
+      "SOSANHPHANSO",
+      "SOSANHCACBIEUTHUCCHUACANBACHAI"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "SOSANHSOTHAPPHAN",
+        "problem_example": "So sánh −2,2 và −2,5.",
+        "correct_step": null,
+        "incorrect_step": "Vì 2,2 < 2,5 nên ghi −2,2 < −2,5."
+      },
+      {
+        "problem_type_id": "SOSANHPHANSO",
+        "problem_example": "So sánh −1/2 và −1/3.",
+        "correct_step": null,
+        "incorrect_step": "Vì 1/2 > 1/3 nên −1/2 > −1/3."
+      },
+      {
+        "problem_type_id": "SOSANHCACBIEUTHUCCHUACANBACHAI",
+        "problem_example": "So sánh −√(10) và −√9.",
+        "correct_step": null,
+        "incorrect_step": "Vì √(10)>√9, kết luận −√(10)>−√9."
+      }
+    ]
+  },
+  {
+    "error_id": "SOSANHBOQUAPHANNGUYEN",
+    "name": "Bỏ qua phần nguyên khi so sánh hai số thập phân có phần nguyên khác nhau.",
+    "description": "Bỏ qua phần nguyên khi so sánh hai số thập phân có phần nguyên khác nhau.",
+    "applicable_problem_type_ids": [
+      "SOSANHSOTHAPPHAN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "SOSANHSOTHAPPHAN",
+        "problem_example": "So sánh 7,01 và 6,99.",
+        "correct_step": null,
+        "incorrect_step": "Chỉ so sánh phần thập phân 01<99, kết luận 7,01<6,99."
+      }
+    ]
+  },
+  {
+    "error_id": "SAITHUTUTINH",
+    "name": "Thực hiện phép tính có mức ưu tiên thấp trước phép tính có mức ưu tiên cao hơn, kể cả phép tính trong ngoặc.",
+    "description": "Thực hiện phép tính có mức ưu tiên thấp trước phép tính có mức ưu tiên cao hơn, kể cả phép tính trong ngoặc.",
+    "applicable_problem_type_ids": [
+      "TINHGIATRIBIEUTHUCTHAPPHAN",
+      "TINHGIATRIBIEUTHUCCHUALUYTHUA",
+      "TINHGIATRIBIEUTHUCPHANSO"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHGIATRIBIEUTHUCTHAPPHAN",
+        "problem_example": "Tính 2,5 + 2,4 × 3.",
+        "correct_step": null,
+        "incorrect_step": "Tính (2,5 + 2,4) × 3 = 14,7."
+      },
+      {
+        "problem_type_id": "TINHGIATRIBIEUTHUCTHAPPHAN",
+        "problem_example": "Tính 8,4 : (1,2 + 0,9) − 0,5.",
+        "correct_step": null,
+        "incorrect_step": "Thực hiện phép chia trước phép cộng trong ngoặc: 8,4 : 1,2 + 0,9 − 0,5 = 7,4."
+      },
+      {
+        "problem_type_id": "TINHGIATRIBIEUTHUCCHUALUYTHUA",
+        "problem_example": "Tính 2+2^3×3.",
+        "correct_step": null,
+        "incorrect_step": "Tính (2+8)×3 = 30."
+      },
+      {
+        "problem_type_id": "TINHGIATRIBIEUTHUCPHANSO",
+        "problem_example": "Tính 1/2 + 1/2 × 1/3.",
+        "correct_step": null,
+        "incorrect_step": "Tính (1) × 1/3 = 1/3."
+      }
+    ]
+  },
+  {
+    "error_id": "NHANTHIEUSOHANG",
+    "name": "Khi phân phối phép nhân hoặc nhân một phương trình với một thừa số, bỏ qua việc nhân ít nhất một số hạng hoặc một tích thành phần; không kể bước khử mẫu.",
+    "description": "Khi phân phối phép nhân hoặc nhân một phương trình với một thừa số, bỏ qua việc nhân ít nhất một số hạng hoặc một tích thành phần; không kể bước khử mẫu.",
+    "applicable_problem_type_ids": [
+      "TINHGIATRIBIEUTHUCTHAPPHAN",
+      "NHANDATHUCMOTBIEN",
+      "GIAIPHUONGTRINHCODAUNGOACQUYVEBACNHAT",
+      "GIAIBATPHUONGTRINHCODAUNGOAC",
+      "NHANDONTHUCVOIDATHUC",
+      "NHANDATHUCVOIDATHUC",
+      "GIAIHEPHUONGTRINHBANGPHUONGPHAPTHE",
+      "GIAIHEPHUONGTRINHBANGPHUONGPHAPCONGDAISO",
+      "GIAIHEPHUONGTRINHCODAUNGOAC",
+      "GIAIPHUONGTRINHCHUAANOMAUQUYVEPHUONGTRINHBACNHAT"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHGIATRIBIEUTHUCTHAPPHAN",
+        "problem_example": "Tính 2,5 × (2 + 1,2).",
+        "correct_step": null,
+        "incorrect_step": "Tính 2,5 × 2 + 1,2 = 6,2."
+      },
+      {
+        "problem_type_id": "NHANDATHUCMOTBIEN",
+        "problem_example": "Tính (x + 3)(x − 2).",
+        "correct_step": null,
+        "incorrect_step": "Chỉ nhân số hạng đầu với đầu và cuối với cuối, được x^2 − 6."
+      },
+      {
+        "problem_type_id": "NHANDATHUCMOTBIEN",
+        "problem_example": "Tính 2x(x² − 3x + 2).",
+        "correct_step": null,
+        "incorrect_step": "Ghi 2·x^3 − 3·x + 2."
+      },
+      {
+        "problem_type_id": "GIAIPHUONGTRINHCODAUNGOACQUYVEBACNHAT",
+        "problem_example": "Giải 2(x − 2) = 6.",
+        "correct_step": null,
+        "incorrect_step": "2x − 2 = 6; x = 4."
+      },
+      {
+        "problem_type_id": "GIAIBATPHUONGTRINHCODAUNGOAC",
+        "problem_example": "Giải 2(x−2) > 6.",
+        "correct_step": null,
+        "incorrect_step": "2x−2 > 6; x > 4."
+      },
+      {
+        "problem_type_id": "NHANDONTHUCVOIDATHUC",
+        "problem_example": "Tính 2xy(x + 2y − 3).",
+        "correct_step": null,
+        "incorrect_step": "Ghi 2·x^2·y + 2·y − 3."
+      },
+      {
+        "problem_type_id": "NHANDONTHUCVOIDATHUC",
+        "problem_example": "Tính −2a²b(2a−3b+1).",
+        "correct_step": null,
+        "incorrect_step": "Ghi -4·a^3·b − 3·b + 1."
+      },
+      {
+        "problem_type_id": "NHANDATHUCVOIDATHUC",
+        "problem_example": "Tính (2x−3y)(x+y).",
+        "correct_step": null,
+        "incorrect_step": "Chỉ nhân hai số hạng đầu và hai số hạng cuối, ghi 2x²−3y²."
+      },
+      {
+        "problem_type_id": "NHANDATHUCVOIDATHUC",
+        "problem_example": "Tính (x²+xy−y²)(x−2y).",
+        "correct_step": null,
+        "incorrect_step": "Chỉ nhân đa thức thứ nhất với x, ghi x³+x²y−xy²; bỏ tích với −2y."
+      },
+      {
+        "problem_type_id": "GIAIHEPHUONGTRINHBANGPHUONGPHAPTHE",
+        "problem_example": "Giải hệ bằng thế: x=y+2; 2x+y=13.",
+        "correct_step": null,
+        "incorrect_step": "Thế 2(y+2)+y=13 thành 3y+2=13, được y=11/3."
+      },
+      {
+        "problem_type_id": "GIAIHEPHUONGTRINHBANGPHUONGPHAPTHE",
+        "problem_example": "Giải hệ x=2y−2; 3x−y=5.",
+        "correct_step": null,
+        "incorrect_step": "Thế 3(2y−2)−y=5 thành 5y−2=5; y=7/5."
+      },
+      {
+        "problem_type_id": "GIAIHEPHUONGTRINHBANGPHUONGPHAPCONGDAISO",
+        "problem_example": "Giải hệ 2x+3y=10; x−y=0.",
+        "correct_step": null,
+        "incorrect_step": "Nhân phương trình x−y=0 với 3 nhưng chỉ nhân x, được 3x−y=0; cộng với 2x+3y=10 được 5x+2y=10, không triệt tiêu được y."
+      },
+      {
+        "problem_type_id": "GIAIHEPHUONGTRINHCODAUNGOAC",
+        "problem_example": "Giải hệ 2(x+1)+y=8; x−y=0.",
+        "correct_step": null,
+        "incorrect_step": "Khai triển thành 2x+1+y=8; thay y=x, được x=7/3."
+      },
+      {
+        "problem_type_id": "GIAIHEPHUONGTRINHCODAUNGOAC",
+        "problem_example": "Giải hệ 2(x+2)=y+4; x+y=7.",
+        "correct_step": null,
+        "incorrect_step": "Khai triển thành 2x+2=y+4; thế vào phương trình hai, được x=3."
+      },
+      {
+        "problem_type_id": "GIAIPHUONGTRINHCHUAANOMAUQUYVEPHUONGTRINHBACNHAT",
+        "problem_example": "Giải (x+2)/(x−1)=2.",
+        "correct_step": null,
+        "incorrect_step": "Ghi x+2=2x−1, suy ra x=3."
+      },
+      {
+        "problem_type_id": "GIAIPHUONGTRINHCHUAANOMAUQUYVEPHUONGTRINHBACNHAT",
+        "problem_example": "Giải 1/(x−2) = 2/(x+1).",
+        "correct_step": null,
+        "incorrect_step": "Nhân chéo thành x+1=2x−2, suy ra x=3."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMTHOIGIANTHAPPHAN",
+    "name": "Coi số phút là các chữ số sau dấu phẩy của số giờ.",
+    "description": "Coi số phút là các chữ số sau dấu phẩy của số giờ.",
+    "applicable_problem_type_ids": [
+      "DOIDONVITHOIGIAN",
+      "TINHQUANGDUONG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "DOIDONVITHOIGIAN",
+        "problem_example": "Đổi 2 giờ 45 phút sang giờ.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 2,45 giờ."
+      },
+      {
+        "problem_type_id": "TINHQUANGDUONG",
+        "problem_example": "Xe đi 108 km/h trong 1 giờ 30 phút. Tính quãng đường.",
+        "correct_step": null,
+        "incorrect_step": "Đổi thành 1,30 giờ; s = 140,4 km."
+      }
+    ]
+  },
+  {
+    "error_id": "SAIHESODOITHOIGIAN",
+    "name": "Chọn sai hệ số chuyển đổi giữa hai đơn vị thời gian.",
+    "description": "Chọn sai hệ số chuyển đổi giữa hai đơn vị thời gian.",
+    "applicable_problem_type_ids": [
+      "DOIDONVITHOIGIAN",
+      "TRUTHOIGIAN",
+      "NHANTHOIGIAN",
+      "TINHTHOIGIANCHUYENDONG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "DOIDONVITHOIGIAN",
+        "problem_example": "Đổi 2,5 giờ sang phút.",
+        "correct_step": null,
+        "incorrect_step": "2,5 × 100 = 250 phút."
+      },
+      {
+        "problem_type_id": "DOIDONVITHOIGIAN",
+        "problem_example": "Đổi 1,25 ngày sang giờ.",
+        "correct_step": null,
+        "incorrect_step": "Nhân 60, ghi 75 giờ."
+      },
+      {
+        "problem_type_id": "TRUTHOIGIAN",
+        "problem_example": "Tính 11 phút 10 giây − 7 phút 35 giây.",
+        "correct_step": null,
+        "incorrect_step": "Mượn 1 phút thành 100 giây: 3 phút 75 giây."
+      },
+      {
+        "problem_type_id": "NHANTHOIGIAN",
+        "problem_example": "Tính 2 giờ 35 phút × 3.",
+        "correct_step": null,
+        "incorrect_step": "35×3=105 phút; đổi nhầm thành 1 giờ 5 phút, ghi 7 giờ 5 phút."
+      },
+      {
+        "problem_type_id": "NHANTHOIGIAN",
+        "problem_example": "Tính 1 ngày 9 giờ × 2.",
+        "correct_step": null,
+        "incorrect_step": "Đổi 18 giờ thành 1 ngày 8 giờ theo hệ số 10, ghi 3 ngày 8 giờ."
+      },
+      {
+        "problem_type_id": "TINHTHOIGIANCHUYENDONG",
+        "problem_example": "Xe đi 105 km với vận tốc 420 km/h. Tính thời gian theo phút.",
+        "correct_step": null,
+        "incorrect_step": "t = 0,25 giờ = 25 phút."
+      }
+    ]
+  },
+  {
+    "error_id": "CONGTHOIGIANKHONGNHO",
+    "name": "Bỏ số nhớ sang đơn vị thời gian lớn khi cộng phần của đơn vị nhỏ vượt giới hạn.",
+    "description": "Bỏ số nhớ sang đơn vị thời gian lớn khi cộng phần của đơn vị nhỏ vượt giới hạn.",
+    "applicable_problem_type_ids": [
+      "CONGTHOIGIAN",
+      "TINHTHOIDIEM"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CONGTHOIGIAN",
+        "problem_example": "Tính 2 giờ 45 phút + 2 giờ 30 phút, ghi kết quả theo giờ và phút chuẩn.",
+        "correct_step": null,
+        "incorrect_step": "Cộng phần phút được 75, ghi 15 phút nhưng quên nhớ 1 giờ; kết quả 4 giờ 15 phút."
+      },
+      {
+        "problem_type_id": "CONGTHOIGIAN",
+        "problem_example": "Tính 2 phút 55 giây + 3 phút 20 giây, ghi kết quả bằng phút và giây chuẩn.",
+        "correct_step": null,
+        "incorrect_step": "Cộng phần giây được 75, ghi 15 giây nhưng quên nhớ 1 phút; kết quả 5 phút 15 giây."
+      },
+      {
+        "problem_type_id": "CONGTHOIGIAN",
+        "problem_example": "Tính 1 ngày 18 giờ + 9 giờ, ghi theo ngày và giờ.",
+        "correct_step": null,
+        "incorrect_step": "Cộng phần giờ được 27, ghi 3 giờ nhưng quên nhớ 1 ngày; kết quả 1 ngày 3 giờ."
+      },
+      {
+        "problem_type_id": "TINHTHOIDIEM",
+        "problem_example": "Xe xuất phát lúc 10 giờ 40 phút, đi 1 giờ 35 phút. Hỏi giờ đến?",
+        "correct_step": null,
+        "incorrect_step": "Cộng phần phút được 75, ghi 15 phút nhưng quên nhớ 1 giờ; ghi giờ đến là 11 giờ 15 phút."
+      }
+    ]
+  },
+  {
+    "error_id": "TRUTHOIGIANKHONGMUON",
+    "name": "Không mượn từ đơn vị thời gian lớn khi đơn vị nhỏ không đủ để trừ mà đảo phép trừ ở đơn vị nhỏ.",
+    "description": "Không mượn từ đơn vị thời gian lớn khi đơn vị nhỏ không đủ để trừ mà đảo phép trừ ở đơn vị nhỏ.",
+    "applicable_problem_type_ids": [
+      "TRUTHOIGIAN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TRUTHOIGIAN",
+        "problem_example": "Tính 10 giờ 15 phút − 7 giờ 40 phút.",
+        "correct_step": null,
+        "incorrect_step": "Lấy 40 − 15 = 25 phút và 10 − 7 = 3 giờ; ghi 3 giờ 25 phút."
+      }
+    ]
+  },
+  {
+    "error_id": "NHANMOTPHANTHOIGIAN",
+    "name": "Chỉ nhân một thành phần của số đo thời gian hỗn hợp mà giữ nguyên thành phần còn lại.",
+    "description": "Chỉ nhân một thành phần của số đo thời gian hỗn hợp mà giữ nguyên thành phần còn lại.",
+    "applicable_problem_type_ids": [
+      "NHANTHOIGIAN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "NHANTHOIGIAN",
+        "problem_example": "Tính 2 phút 45 giây × 4.",
+        "correct_step": null,
+        "incorrect_step": "Chỉ nhân phần phút, ghi 8 phút 45 giây."
+      }
+    ]
+  },
+  {
+    "error_id": "SAIHESODOIVANTOC",
+    "name": "Chọn sai hệ số hoặc chiều nhân chia khi đổi đơn vị vận tốc.",
+    "description": "Chọn sai hệ số hoặc chiều nhân chia khi đổi đơn vị vận tốc.",
+    "applicable_problem_type_ids": [
+      "DOIDONVIVANTOC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "DOIDONVIVANTOC",
+        "problem_example": "Đổi 10 m/s sang km/h.",
+        "correct_step": null,
+        "incorrect_step": "Chia 3,6 thay vì nhân, được 25/9 km/h."
+      },
+      {
+        "problem_type_id": "DOIDONVIVANTOC",
+        "problem_example": "Đổi 126 km/h sang m/s.",
+        "correct_step": null,
+        "incorrect_step": "Nhân với 3,6 thay vì chia: 453,6 m/s."
+      },
+      {
+        "problem_type_id": "DOIDONVIVANTOC",
+        "problem_example": "Đổi 120 m/phút sang km/h.",
+        "correct_step": null,
+        "incorrect_step": "Chia 1000, quên nhân 60, được 0,12 km/h."
+      }
+    ]
+  },
+  {
+    "error_id": "KHONGTHONGNHATDONVI",
+    "name": "Bỏ qua bước chuyển các đại lượng về đơn vị tương thích trước khi tính.",
+    "description": "Bỏ qua bước chuyển các đại lượng về đơn vị tương thích trước khi tính.",
+    "applicable_problem_type_ids": [
+      "TINHVANTOC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHVANTOC",
+        "problem_example": "Một xe đi 1050 m trong 3 phút. Tính vận tốc theo m/s.",
+        "correct_step": null,
+        "incorrect_step": "Chia 1050 cho 3, ghi 350 m/s."
+      },
+      {
+        "problem_type_id": "TINHVANTOC",
+        "problem_example": "Xe đi 120 km trong 30 phút. Tính vận tốc theo km/h.",
+        "correct_step": null,
+        "incorrect_step": "v = 120 : 30 = 4 km/h."
+      }
+    ]
+  },
+  {
+    "error_id": "SAICONGTHUCVANTOC",
+    "name": "Dùng tích quãng đường và thời gian thay vì thương để tính vận tốc.",
+    "description": "Dùng tích quãng đường và thời gian thay vì thương để tính vận tốc.",
+    "applicable_problem_type_ids": [
+      "TINHVANTOC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHVANTOC",
+        "problem_example": "Xe đi 108 km trong 3 giờ. Tính vận tốc.",
+        "correct_step": null,
+        "incorrect_step": "v = 108 × 3 = 324 km/h."
+      }
+    ]
+  },
+  {
+    "error_id": "SAICONGTHUCQUANGDUONG",
+    "name": "Dùng thương vận tốc và thời gian thay vì tích để tính quãng đường.",
+    "description": "Dùng thương vận tốc và thời gian thay vì tích để tính quãng đường.",
+    "applicable_problem_type_ids": [
+      "TINHQUANGDUONG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHQUANGDUONG",
+        "problem_example": "Xe đi 108 km/h trong 1 giờ 30 phút. Tính quãng đường.",
+        "correct_step": null,
+        "incorrect_step": "Đổi thời gian thành 1,5 giờ nhưng dùng s=v:t, được 72 km."
+      },
+      {
+        "problem_type_id": "TINHQUANGDUONG",
+        "problem_example": "Xe đi 20 km/h trong 3 giờ. Tính quãng đường.",
+        "correct_step": null,
+        "incorrect_step": "s = 20 : 3 = 20/3 km."
+      }
+    ]
+  },
+  {
+    "error_id": "SAICONGTHUCTHOIGIAN",
+    "name": "Thiết lập sai công thức tính thời gian chuyển động từ quãng đường và vận tốc hoặc vận tốc tương đối.",
+    "description": "Thiết lập sai công thức tính thời gian chuyển động từ quãng đường và vận tốc hoặc vận tốc tương đối.",
+    "applicable_problem_type_ids": [
+      "TINHTHOIGIANCHUYENDONG",
+      "CHUYENDONGNGUOCCHIEU"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHTHOIGIANCHUYENDONG",
+        "problem_example": "Xe đi 135 km với vận tốc 45 km/h. Tính thời gian.",
+        "correct_step": null,
+        "incorrect_step": "t = 45 : 135 = 1/3 giờ."
+      },
+      {
+        "problem_type_id": "CHUYENDONGNGUOCCHIEU",
+        "problem_example": "Hai xe cách nhau 180 km, đi về phía nhau với vận tốc 50 và 40 km/h. Bao lâu gặp nhau?",
+        "correct_step": null,
+        "incorrect_step": "Lấy tổng vận tốc 90 nhân với khoảng cách 180, được 16200 giờ."
+      }
+    ]
+  },
+  {
+    "error_id": "QUENDOINGAY",
+    "name": "Không chuyển sang ngày hôm sau khi vượt 24 giờ.",
+    "description": "Không chuyển sang ngày hôm sau khi vượt 24 giờ.",
+    "applicable_problem_type_ids": [
+      "TINHTHOIDIEM"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHTHOIDIEM",
+        "problem_example": "Tàu xuất phát 23 giờ 10 phút, đi 2 giờ. Hỏi giờ đến theo đồng hồ 24 giờ?",
+        "correct_step": null,
+        "incorrect_step": "Ghi 25 giờ 10 phút."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMCONGTRUTHOILUONG",
+    "name": "Cộng thời lượng khi cần lùi thời điểm hoặc trừ thời lượng khi cần tiến thời điểm.",
+    "description": "Cộng thời lượng khi cần lùi thời điểm hoặc trừ thời lượng khi cần tiến thời điểm.",
+    "applicable_problem_type_ids": [
+      "TINHTHOIDIEM"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHTHOIDIEM",
+        "problem_example": "Xe đến lúc 12 giờ 15 phút sau khi đi 2 giờ 40 phút. Hỏi giờ xuất phát?",
+        "correct_step": null,
+        "incorrect_step": "Lấy giờ đến cộng thời lượng: 14 giờ 55 phút."
+      }
+    ]
+  },
+  {
+    "error_id": "TRUNGBINHCONGVANTOC",
+    "name": "Lấy trung bình cộng vận tốc khi thời lượng các chặng không bằng nhau.",
+    "description": "Lấy trung bình cộng vận tốc khi thời lượng các chặng không bằng nhau.",
+    "applicable_problem_type_ids": [
+      "TINHVANTOCTRUNGBINH"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHVANTOCTRUNGBINH",
+        "problem_example": "Xe đi 2 giờ với 40 km/h và 3 giờ với 60 km/h. Tính vận tốc trung bình.",
+        "correct_step": null,
+        "incorrect_step": "v_tb = (40 + 60)/2 = 50 km/h."
+      },
+      {
+        "problem_type_id": "TINHVANTOCTRUNGBINH",
+        "problem_example": "Đi 120 km với 30 km/h, rồi đi 120 km với 60 km/h. Tính vận tốc trung bình.",
+        "correct_step": null,
+        "incorrect_step": "v_tb = (30 + 60)/2 = 45 km/h."
+      }
+    ]
+  },
+  {
+    "error_id": "QUENTHOIGIANNGHI",
+    "name": "Bỏ qua thời gian nghỉ khi tính tổng thời gian hoặc vận tốc trung bình toàn hành trình.",
+    "description": "Bỏ qua thời gian nghỉ khi tính tổng thời gian hoặc vận tốc trung bình toàn hành trình.",
+    "applicable_problem_type_ids": [
+      "TINHVANTOCTRUNGBINH",
+      "CHUYENDONGCOTHOIGIANNGHI"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHVANTOCTRUNGBINH",
+        "problem_example": "Đi 90 km trong 2 giờ, nghỉ 30 phút, rồi đi 30 km trong 1 giờ. Tính vận tốc trung bình cả hành trình kể cả lúc nghỉ.",
+        "correct_step": null,
+        "incorrect_step": "Lấy 120:(2+1)=40 km/h, không tính 0,5 giờ nghỉ."
+      },
+      {
+        "problem_type_id": "CHUYENDONGCOTHOIGIANNGHI",
+        "problem_example": "Xe xuất phát 7 giờ, đi 120 km với 30 km/h, nghỉ 15 phút. Hỏi giờ đến?",
+        "correct_step": null,
+        "incorrect_step": "Đến lúc 11 giờ, không cộng 15 phút nghỉ."
+      },
+      {
+        "problem_type_id": "CHUYENDONGCOTHOIGIANNGHI",
+        "problem_example": "Xe đi 120 km với 40 km/h và nghỉ 30 phút. Tính tổng thời gian hành trình.",
+        "correct_step": null,
+        "incorrect_step": "t = 120:40 = 3 giờ."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMTONGHIEUVANTOC",
+    "name": "Dùng tổng thay cho hiệu hai vận tốc hoặc ngược lại.",
+    "description": "Dùng tổng thay cho hiệu hai vận tốc hoặc ngược lại.",
+    "applicable_problem_type_ids": [
+      "CHUYENDONGCUNGCHIEU",
+      "CHUYENDONGNGUOCCHIEU",
+      "BAITOANCHUYENDONGCUNGCHIEUNGUOCCHIEU"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CHUYENDONGCUNGCHIEU",
+        "problem_example": "Hai xe cùng chiều, xe sau chạy 60 km/h, xe trước 40 km/h, cách nhau 100 km. Bao lâu đuổi kịp?",
+        "correct_step": null,
+        "incorrect_step": "t = 100/(60+40) = 1 giờ."
+      },
+      {
+        "problem_type_id": "CHUYENDONGNGUOCCHIEU",
+        "problem_example": "Hai xe cách nhau 180 km, đi về phía nhau với vận tốc 50 và 40 km/h. Bao lâu gặp nhau?",
+        "correct_step": null,
+        "incorrect_step": "t = 180/(50−40) = 18 giờ."
+      },
+      {
+        "problem_type_id": "CHUYENDONGNGUOCCHIEU",
+        "problem_example": "Hai người xuất phát từ cùng một điểm, đi ngược hướng với vận tốc 4 km/h và 5 km/h. Sau 2 giờ cách nhau bao xa?",
+        "correct_step": null,
+        "incorrect_step": "Lấy (5−4)×2=2 km."
+      },
+      {
+        "problem_type_id": "BAITOANCHUYENDONGCUNGCHIEUNGUOCCHIEU",
+        "problem_example": "Hai xe cách nhau 160 km, đi về nhau và gặp sau 2 giờ. Xe A nhanh hơn B 10 km/h. Tìm vận tốc mỗi xe.",
+        "correct_step": null,
+        "incorrect_step": "Lập 2(vA−vB)=160 thay vì tổng vận tốc, dẫn tới hệ vô nghiệm."
+      },
+      {
+        "problem_type_id": "BAITOANCHUYENDONGCUNGCHIEUNGUOCCHIEU",
+        "problem_example": "Hai xe cùng chiều cách nhau 20 km, xe sau đuổi kịp sau 2 giờ. Tổng vận tốc 90 km/h. Tìm vận tốc.",
+        "correct_step": null,
+        "incorrect_step": "Lập tổng vận tốc bằng 10 thay vì hiệu, mâu thuẫn với tổng bằng 90."
+      }
+    ]
+  },
+  {
+    "error_id": "QUENTHOIGIANXUATPHATLECH",
+    "name": "Bỏ qua khoảng cách tạo ra do xuất phát lệch thời điểm.",
+    "description": "Bỏ qua khoảng cách tạo ra do xuất phát lệch thời điểm.",
+    "applicable_problem_type_ids": [
+      "CHUYENDONGCUNGCHIEU",
+      "CHUYENDONGNGUOCCHIEU"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CHUYENDONGCUNGCHIEU",
+        "problem_example": "Xe A đi 30 km/h trước 2 giờ; xe B đi cùng tuyến với 45 km/h. Tính thời gian B đuổi kịp kể từ khi B xuất phát.",
+        "correct_step": null,
+        "incorrect_step": "Cho rằng hai xe xuất phát đồng thời từ một điểm, kết luận t = 0."
+      },
+      {
+        "problem_type_id": "CHUYENDONGNGUOCCHIEU",
+        "problem_example": "Hai xe cách nhau 150 km, xe A đi 30 km/h trước 1 giờ về phía B; B đi 30 km/h về phía A. Tính thời gian từ khi B xuất phát đến lúc gặp.",
+        "correct_step": null,
+        "incorrect_step": "Dùng toàn bộ khoảng cách: t = 5/2 giờ."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMTANGGIAMKHOANGCACH",
+    "name": "Nhầm khoảng cách tăng dần với khoảng cách giảm dần giữa hai vật chuyển động.",
+    "description": "Nhầm khoảng cách tăng dần với khoảng cách giảm dần giữa hai vật chuyển động.",
+    "applicable_problem_type_ids": [
+      "CHUYENDONGCUNGCHIEU"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CHUYENDONGCUNGCHIEU",
+        "problem_example": "Hai xe cùng chiều cách nhau 12 km. Xe sau đi 36 km/h, xe trước đi 48 km/h. Khoảng cách sau 30 phút là bao nhiêu?",
+        "correct_step": null,
+        "incorrect_step": "Lấy 12−(48−36)×0,5=6 km, coi xe sau đang đuổi kịp."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMXUOINGUOCDONG",
+    "name": "Nhầm phép cộng và trừ vận tốc dòng nước.",
+    "description": "Nhầm phép cộng và trừ vận tốc dòng nước.",
+    "applicable_problem_type_ids": [
+      "CHUYENDONGDONGNUOC",
+      "BAITOANCHUYENDONGXUOIDONGNGUOCDONG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CHUYENDONGDONGNUOC",
+        "problem_example": "Thuyền có vận tốc riêng 14 km/h, dòng nước 3 km/h. Tính vận tốc ngược dòng.",
+        "correct_step": null,
+        "incorrect_step": "v_ngược = 14 + 3 = 17 km/h."
+      },
+      {
+        "problem_type_id": "CHUYENDONGDONGNUOC",
+        "problem_example": "Ca nô đi xuôi dòng 36 km trong 2 giờ, vận tốc dòng nước 3 km/h. Tìm vận tốc riêng.",
+        "correct_step": null,
+        "incorrect_step": "36:2+3=21 km/h."
+      },
+      {
+        "problem_type_id": "BAITOANCHUYENDONGXUOIDONGNGUOCDONG",
+        "problem_example": "Thuyền xuôi 120 km trong 5 giờ, ngược 80 km trong 5 giờ. Tìm vận tốc riêng và dòng nước.",
+        "correct_step": null,
+        "incorrect_step": "Lập sai phương trình vận tốc xuôi dòng v−u=24 thay vì v+u=24; lập đúng phương trình ngược dòng v−u=16. Kết luận hệ vô nghiệm."
+      }
+    ]
+  },
+  {
+    "error_id": "QUENCHIAHAI",
+    "name": "Bỏ phép chia cho 2 khi tìm một đại lượng từ tổng và hiệu của hai đại lượng.",
+    "description": "Bỏ phép chia cho 2 khi tìm một đại lượng từ tổng và hiệu của hai đại lượng.",
+    "applicable_problem_type_ids": [
+      "CHUYENDONGDONGNUOC",
+      "BAITOANTIMHAISO",
+      "BAITOANCHUYENDONGXUOIDONGNGUOCDONG",
+      "BAITOANNANGSUATVACONGVIECCHUNGRIENG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CHUYENDONGDONGNUOC",
+        "problem_example": "Vận tốc xuôi dòng 22 km/h, ngược dòng 14 km/h. Tính vận tốc dòng nước.",
+        "correct_step": null,
+        "incorrect_step": "v_nước = 22 − 14 = 8 km/h."
+      },
+      {
+        "problem_type_id": "BAITOANTIMHAISO",
+        "problem_example": "Hai số có tổng 11, hiệu (số lớn trừ số nhỏ) 5. Tìm hai số bằng hệ.",
+        "correct_step": null,
+        "incorrect_step": "Cộng hai phương trình được 2x=16, kết luận x=16."
+      },
+      {
+        "problem_type_id": "BAITOANCHUYENDONGXUOIDONGNGUOCDONG",
+        "problem_example": "Vận tốc xuôi dòng 22, ngược dòng 16 km/h. Tìm vận tốc riêng và vận tốc dòng nước.",
+        "correct_step": null,
+        "incorrect_step": "Tính đúng vận tốc riêng (22+16)/2=19 km/h, nhưng lấy vận tốc dòng nước 22−16=6 km/h, quên chia hiệu cho 2."
+      },
+      {
+        "problem_type_id": "BAITOANNANGSUATVACONGVIECCHUNGRIENG",
+        "problem_example": "Hai vòi cùng chảy 108 lít/phút; vòi A chảy nhiều hơn vòi B 18 lít/phút. Tìm lưu lượng bằng hệ.",
+        "correct_step": null,
+        "incorrect_step": "Cộng hai phương trình được 2a=126, ghi a=126 lít/phút."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMVANTOCMOICHANG",
+    "name": "Dùng vận tốc của một chặng cho toàn bộ hành trình.",
+    "description": "Dùng vận tốc của một chặng cho toàn bộ hành trình.",
+    "applicable_problem_type_ids": [
+      "CHUYENDONGTHAYDOIVANTOC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CHUYENDONGTHAYDOIVANTOC",
+        "problem_example": "Xe đi 120 km với 30 km/h rồi 240 km với 60 km/h. Tính tổng thời gian.",
+        "correct_step": null,
+        "incorrect_step": "Dùng vận tốc 60 km/h của chặng thứ hai cho cả hai chặng: t = (120+240):60 = 6 giờ."
+      },
+      {
+        "problem_type_id": "CHUYENDONGTHAYDOIVANTOC",
+        "problem_example": "Xe đi 2 giờ với 40 km/h rồi 2 giờ với 60 km/h. Tính tổng quãng đường.",
+        "correct_step": null,
+        "incorrect_step": "s = 60 × (2+2) = 240 km."
+      }
+    ]
+  },
+  {
+    "error_id": "CHIAQUENPHANDU",
+    "name": "Bỏ phần dư của đơn vị thời gian lớn thay vì chuyển sang đơn vị nhỏ để tiếp tục chia.",
+    "description": "Bỏ phần dư của đơn vị thời gian lớn thay vì chuyển sang đơn vị nhỏ để tiếp tục chia.",
+    "applicable_problem_type_ids": [
+      "CHIATHOIGIAN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CHIATHOIGIAN",
+        "problem_example": "Tính 10 phút 15 giây : 3.",
+        "correct_step": null,
+        "incorrect_step": "Lấy 3 phút, 15:3 = 5 giây; ghi 3 phút 5 giây."
+      },
+      {
+        "problem_type_id": "CHIATHOIGIAN",
+        "problem_example": "Tính 11 giờ 30 phút : 2.",
+        "correct_step": null,
+        "incorrect_step": "Chia riêng phần giờ lấy 5 giờ; 30:2 = 15 phút; ghi 5 giờ 15 phút."
+      },
+      {
+        "problem_type_id": "CHIATHOIGIAN",
+        "problem_example": "Tính 1 ngày 6 giờ : 4, ghi theo giờ và phút.",
+        "correct_step": null,
+        "incorrect_step": "Đổi đúng thành 30 giờ; chia cho 4 được 7 giờ dư 2 giờ nhưng bỏ phần dư thay vì đổi sang phút; ghi 7 giờ 0 phút."
+      }
+    ]
+  },
+  {
+    "error_id": "LUYTHUAMUZERO",
+    "name": "Cho rằng lũy thừa mũ 0 của số khác 0 bằng 0.",
+    "description": "Cho rằng lũy thừa mũ 0 của số khác 0 bằng 0.",
+    "applicable_problem_type_ids": [
+      "TINHGIATRILUYTHUAVOISOMUTUNHIEN",
+      "CHIAHAILUYTHUACUNGCOSO"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHGIATRILUYTHUAVOISOMUTUNHIEN",
+        "problem_example": "Tính 2^0.",
+        "correct_step": null,
+        "incorrect_step": "2^0 = 0."
+      },
+      {
+        "problem_type_id": "CHIAHAILUYTHUACUNGCOSO",
+        "problem_example": "Rút gọn a^4 : a^4, với a≠0.",
+        "correct_step": null,
+        "incorrect_step": "a^0=0, ghi kết quả 0."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMLUYTHUAVOIPHEPNHAN",
+    "name": "Coi lũy thừa là tích của cơ số và số mũ.",
+    "description": "Coi lũy thừa là tích của cơ số và số mũ.",
+    "applicable_problem_type_ids": [
+      "TINHGIATRILUYTHUAVOISOMUTUNHIEN",
+      "TIMCOSOHOACSOMUCHUABIET",
+      "TINHGIATRIDATHUCTAIGIATRICHOTRUOCCUABIEN",
+      "TIMGIATRIXKHIBIETY"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHGIATRILUYTHUAVOISOMUTUNHIEN",
+        "problem_example": "Tính 2^3.",
+        "correct_step": null,
+        "incorrect_step": "2^3 = 2 × 3 = 6."
+      },
+      {
+        "problem_type_id": "TIMCOSOHOACSOMUCHUABIET",
+        "problem_example": "Tìm số tự nhiên k, biết 2^k = 16.",
+        "correct_step": null,
+        "incorrect_step": "Cho 2k = 16; suy ra k = 8."
+      },
+      {
+        "problem_type_id": "TIMCOSOHOACSOMUCHUABIET",
+        "problem_example": "Tìm số tự nhiên x, biết x³ = 125.",
+        "correct_step": null,
+        "incorrect_step": "Cho 3x = 125; suy ra x = 125/3."
+      },
+      {
+        "problem_type_id": "TINHGIATRIDATHUCTAIGIATRICHOTRUOCCUABIEN",
+        "problem_example": "Tính P(x) = 2x³ + 2x tại x = 3.",
+        "correct_step": null,
+        "incorrect_step": "Dùng 3³ = 3×3 = 9, được 24."
+      },
+      {
+        "problem_type_id": "TIMGIATRIXKHIBIETY",
+        "problem_example": "Cho y=2x². Tìm mọi x khi y=18.",
+        "correct_step": null,
+        "incorrect_step": "Từ x²=9, coi x²=2x rồi ghi x=4,5."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMCOSOZERO",
+    "name": "Nhầm cơ số bằng 0 với số mũ bằng 0.",
+    "description": "Nhầm cơ số bằng 0 với số mũ bằng 0.",
+    "applicable_problem_type_ids": [
+      "TINHGIATRILUYTHUAVOISOMUTUNHIEN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHGIATRILUYTHUAVOISOMUTUNHIEN",
+        "problem_example": "Tính 0^5.",
+        "correct_step": null,
+        "incorrect_step": "Nhầm cơ số 0 với số mũ 0, ghi 1."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMDAUNGOACLUYTHUA",
+    "name": "Coi dấu âm ngoài lũy thừa giống cơ số âm trong ngoặc.",
+    "description": "Coi dấu âm ngoài lũy thừa giống cơ số âm trong ngoặc.",
+    "applicable_problem_type_ids": [
+      "TINHLUYTHUACOCOSOAM"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHLUYTHUACOCOSOAM",
+        "problem_example": "So sánh −2² và (−2)².",
+        "correct_step": null,
+        "incorrect_step": "Ghi cả hai bằng 4."
+      }
+    ]
+  },
+  {
+    "error_id": "SAIDAULUYTHUA",
+    "name": "Xác định sai dấu của lũy thừa có cơ số âm theo tính chẵn lẻ của số mũ.",
+    "description": "Xác định sai dấu của lũy thừa có cơ số âm theo tính chẵn lẻ của số mũ.",
+    "applicable_problem_type_ids": [
+      "TINHLUYTHUACOCOSOAM",
+      "TINHLUYTHUACOCOSOLAPHANSO",
+      "SOSANHHAILUYTHUA",
+      "TINHGIATRIDATHUCTAIGIATRICHOTRUOCCUABIEN",
+      "KIEMTRAMOTSOCOLANGHIEMCUADATHUCHAYKHONG",
+      "TINHGIATRIDATHUCNHIEUBIEN",
+      "XACDINHHESOACUAHAMSOKHIBIETMOTDIEMKHACGOCTOADOTHUOCDOTHI",
+      "TINHGIATRIYKHIBIETX",
+      "KIEMTRADIEMCOTHUOCDOTHIHAMSOHAYKHONG",
+      "LAPBANGGIATRICUAHAMSO"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHLUYTHUACOCOSOAM",
+        "problem_example": "Tính (−2)^3.",
+        "correct_step": null,
+        "incorrect_step": "(−2)^3 = 8."
+      },
+      {
+        "problem_type_id": "TINHLUYTHUACOCOSOAM",
+        "problem_example": "Tính (−2)^4.",
+        "correct_step": null,
+        "incorrect_step": "(−2)^4 = −16."
+      },
+      {
+        "problem_type_id": "TINHLUYTHUACOCOSOLAPHANSO",
+        "problem_example": "Tính (−2/4)^3.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 8/64."
+      },
+      {
+        "problem_type_id": "SOSANHHAILUYTHUA",
+        "problem_example": "So sánh (−2)² và (−2)³.",
+        "correct_step": null,
+        "incorrect_step": "Coi cả hai dương, kết luận (−2)² < (−2)³."
+      },
+      {
+        "problem_type_id": "TINHGIATRIDATHUCTAIGIATRICHOTRUOCCUABIEN",
+        "problem_example": "Tính P(x) = 2x² − 3x + 1 tại x = −2.",
+        "correct_step": null,
+        "incorrect_step": "Thay (−2)² = −4; P(−2) = -1."
+      },
+      {
+        "problem_type_id": "KIEMTRAMOTSOCOLANGHIEMCUADATHUCHAYKHONG",
+        "problem_example": "Kiểm tra x=−2 có là nghiệm của P(x)=x²−4 hay không.",
+        "correct_step": null,
+        "incorrect_step": "Tính (−2)²=−4; P(−2)=−8, kết luận không phải nghiệm."
+      },
+      {
+        "problem_type_id": "TINHGIATRIDATHUCNHIEUBIEN",
+        "problem_example": "Tính 2ab²−2a² tại a=−1,b=−2.",
+        "correct_step": null,
+        "incorrect_step": "Tính sai (−2)²=−4, nhưng tính đúng (−1)²=1; thay vào được 2·(−1)·(−4)−2·1=6."
+      },
+      {
+        "problem_type_id": "TINHGIATRIDATHUCNHIEUBIEN",
+        "problem_example": "Tính 2x²y + 2xy tại x=−2, y=3.",
+        "correct_step": null,
+        "incorrect_step": "Dùng (−2)²=−4, được -36."
+      },
+      {
+        "problem_type_id": "XACDINHHESOACUAHAMSOKHIBIETMOTDIEMKHACGOCTOADOTHUOCDOTHI",
+        "problem_example": "Tìm a biết parabol y=ax² đi qua (−3;−18).",
+        "correct_step": null,
+        "incorrect_step": "Dùng (−3)²=−9, suy ra a=2."
+      },
+      {
+        "problem_type_id": "TINHGIATRIYKHIBIETX",
+        "problem_example": "Cho y=2x². Tính y tại x=−3.",
+        "correct_step": null,
+        "incorrect_step": "Ghi y=2·(−9)=−18."
+      },
+      {
+        "problem_type_id": "KIEMTRADIEMCOTHUOCDOTHIHAMSOHAYKHONG",
+        "problem_example": "Điểm (−2;−12) có thuộc y=3x² không?",
+        "correct_step": null,
+        "incorrect_step": "Tính (−2)²=−4, kết luận thuộc đồ thị."
+      },
+      {
+        "problem_type_id": "LAPBANGGIATRICUAHAMSO",
+        "problem_example": "Lập bảng y=2x² với x lần lượt −2,−1,0,1,2.",
+        "correct_step": null,
+        "incorrect_step": "Tính sai (−2)²=−4 tại x=−2; các giá trị còn lại tính đúng. Ghi y lần lượt −8,2,0,2,8."
+      },
+      {
+        "problem_type_id": "LAPBANGGIATRICUAHAMSO",
+        "problem_example": "Lập bảng y=−2x² tại x=−1,0,1.",
+        "correct_step": null,
+        "incorrect_step": "Ghi y=2,0,−2."
+      }
+    ]
+  },
+  {
+    "error_id": "LUYTHUATHIEUMAU",
+    "name": "Chỉ nâng tử số lên lũy thừa, giữ nguyên mẫu.",
+    "description": "Chỉ nâng tử số lên lũy thừa, giữ nguyên mẫu.",
+    "applicable_problem_type_ids": [
+      "TINHLUYTHUACOCOSOLAPHANSO",
+      "TINHLUYTHUACUAMOTTHUONG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHLUYTHUACOCOSOLAPHANSO",
+        "problem_example": "Tính (2/3)^2.",
+        "correct_step": null,
+        "incorrect_step": "(2/3)² = 4/3."
+      },
+      {
+        "problem_type_id": "TINHLUYTHUACUAMOTTHUONG",
+        "problem_example": "Rút gọn (x/2)^3.",
+        "correct_step": null,
+        "incorrect_step": "Ghi x³/2."
+      },
+      {
+        "problem_type_id": "TINHLUYTHUACUAMOTTHUONG",
+        "problem_example": "Viết (2/3)^2 dưới dạng thương hai lũy thừa.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 2²/3."
+      }
+    ]
+  },
+  {
+    "error_id": "NHANSOMUKHINHAN",
+    "name": "Nhân hai số mũ khi nhân hai lũy thừa cùng cơ số.",
+    "description": "Nhân hai số mũ khi nhân hai lũy thừa cùng cơ số.",
+    "applicable_problem_type_ids": [
+      "NHANHAILUYTHUACUNGCOSO",
+      "THUGONDONTHUC",
+      "NHANDONTHUC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "NHANHAILUYTHUACUNGCOSO",
+        "problem_example": "Rút gọn x^2 × x^3.",
+        "correct_step": null,
+        "incorrect_step": "x^6."
+      },
+      {
+        "problem_type_id": "NHANHAILUYTHUACUNGCOSO",
+        "problem_example": "Viết 2^2 × 2^3 dưới dạng một lũy thừa.",
+        "correct_step": null,
+        "incorrect_step": "2^(2×3) = 2^6."
+      },
+      {
+        "problem_type_id": "THUGONDONTHUC",
+        "problem_example": "Thu gọn 2x²y·3xy².",
+        "correct_step": null,
+        "incorrect_step": "Ghi 6x²y² (nhân các số mũ)."
+      },
+      {
+        "problem_type_id": "NHANDONTHUC",
+        "problem_example": "Nhân 2x³y² với 2x²y³.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 4x⁶y⁶."
+      }
+    ]
+  },
+  {
+    "error_id": "CONGSOMUKHICHIA",
+    "name": "Cộng hai số mũ khi chia hai lũy thừa cùng cơ số.",
+    "description": "Cộng hai số mũ khi chia hai lũy thừa cùng cơ số.",
+    "applicable_problem_type_ids": [
+      "CHIAHAILUYTHUACUNGCOSO",
+      "CHIADONTHUCCHODONTHUCTRUONGHOPPHEPCHIAHET"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CHIAHAILUYTHUACUNGCOSO",
+        "problem_example": "Rút gọn x^10 : x^8, với x ≠ 0.",
+        "correct_step": null,
+        "incorrect_step": "Ghi x^18."
+      },
+      {
+        "problem_type_id": "CHIADONTHUCCHODONTHUCTRUONGHOPPHEPCHIAHET",
+        "problem_example": "Chia 12x⁴y³ cho 4x²y, với x,y khác 0.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 3x⁶y⁴."
+      }
+    ]
+  },
+  {
+    "error_id": "CHIASOMUKHICHIA",
+    "name": "Chia số mũ thay vì trừ số mũ khi chia lũy thừa cùng cơ số.",
+    "description": "Chia số mũ thay vì trừ số mũ khi chia lũy thừa cùng cơ số.",
+    "applicable_problem_type_ids": [
+      "CHIAHAILUYTHUACUNGCOSO"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CHIAHAILUYTHUACUNGCOSO",
+        "problem_example": "Viết 2^7 : 2^2 dưới dạng lũy thừa.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 2^(7/2)."
+      }
+    ]
+  },
+  {
+    "error_id": "CONGSOMULUYTHUA",
+    "name": "Cộng số mũ khi tính lũy thừa của một lũy thừa.",
+    "description": "Cộng số mũ khi tính lũy thừa của một lũy thừa.",
+    "applicable_problem_type_ids": [
+      "TINHLUYTHUACUAMOTLUYTHUA"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHLUYTHUACUAMOTLUYTHUA",
+        "problem_example": "Rút gọn (2^2)^3.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 2^5."
+      },
+      {
+        "problem_type_id": "TINHLUYTHUACUAMOTLUYTHUA",
+        "problem_example": "Rút gọn (x^2)^3.",
+        "correct_step": null,
+        "incorrect_step": "Ghi x^5."
+      }
+    ]
+  },
+  {
+    "error_id": "LUYTHUATHIEUTHUASO",
+    "name": "Chỉ nâng một thừa số lên lũy thừa.",
+    "description": "Chỉ nâng một thừa số lên lũy thừa.",
+    "applicable_problem_type_ids": [
+      "TINHLUYTHUACUAMOTTICH"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHLUYTHUACUAMOTTICH",
+        "problem_example": "Tính (−2 × 2)^3.",
+        "correct_step": null,
+        "incorrect_step": "Tính (−2)^3 × 2 = −16."
+      },
+      {
+        "problem_type_id": "TINHLUYTHUACUAMOTTICH",
+        "problem_example": "Viết (2 × 3)^2 thành tích hai lũy thừa.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 2² × 3."
+      }
+    ]
+  },
+  {
+    "error_id": "SOSANHLUYTHUACOSONHOHON1",
+    "name": "Coi lũy thừa có cơ số giữa 0 và 1 tăng khi số mũ tăng.",
+    "description": "Coi lũy thừa có cơ số giữa 0 và 1 tăng khi số mũ tăng.",
+    "applicable_problem_type_ids": [
+      "SOSANHHAILUYTHUA"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "SOSANHHAILUYTHUA",
+        "problem_example": "So sánh (1/2)² và (1/2)³.",
+        "correct_step": null,
+        "incorrect_step": "Vì 2 < 3 nên kết luận (1/2)² < (1/2)³."
       }
     ]
   },
   {
     "error_id": "NHAMDAULONBE",
-    "name": "Nhầm dấu lớn hơn và nhỏ hơn",
-    "description": "Xác định đúng hai giá trị nhưng chọn dấu so sánh ngược.",
-    "applicable_problem_type_ids": ["SOSANHBIEUTHUC"],
+    "name": "Tính đúng giá trị cần so sánh nhưng ghi ngược chiều dấu so sánh, không có bằng chứng về một lỗi quy tắc so sánh cụ thể hơn.",
+    "description": "Tính đúng giá trị cần so sánh nhưng ghi ngược chiều dấu so sánh, không có bằng chứng về một lỗi quy tắc so sánh cụ thể hơn.",
+    "applicable_problem_type_ids": [
+      "SOSANHHAILUYTHUA",
+      "KIEMTRANGHIEMCUABATPHUONGTRINH",
+      "SOSANHGIATRICUAHAMSOTAICACGIATRIXCHOTRUOC"
+    ],
     "examples": [
       {
-        "problem_type_id": "SOSANHBIEUTHUC",
-        "correct_step": "Với A = 34 và B = 40, viết A < B.",
-        "incorrect_step": "Vẫn tính A = 34 và B = 40 nhưng viết A > B."
+        "problem_type_id": "SOSANHHAILUYTHUA",
+        "problem_example": "So sánh 2^3 và 2^5.",
+        "correct_step": null,
+        "incorrect_step": "Tính đúng 2³=8 và 2⁵=32 nhưng ghi nhầm dấu 8>32; kết luận 2³>2⁵."
+      },
+      {
+        "problem_type_id": "KIEMTRANGHIEMCUABATPHUONGTRINH",
+        "problem_example": "Kiểm tra x = 2 có thỏa 2x + 1 > 6 không.",
+        "correct_step": null,
+        "incorrect_step": "Thay vào được 5 > 6, kết luận có."
+      },
+      {
+        "problem_type_id": "SOSANHGIATRICUAHAMSOTAICACGIATRIXCHOTRUOC",
+        "problem_example": "So sánh f(−2) và f(3) với f(x)=−2x².",
+        "correct_step": null,
+        "incorrect_step": "Tính f(−2)=−8, f(3)=−18, nhưng ghi f(−2)<f(3)."
+      }
+    ]
+  },
+  {
+    "error_id": "SOSANHLUYTHUACHIDUAVAOSOMU",
+    "name": "So sánh hai lũy thừa khác cơ số chỉ dựa vào số mũ.",
+    "description": "So sánh hai lũy thừa khác cơ số chỉ dựa vào số mũ.",
+    "applicable_problem_type_ids": [
+      "SOSANHHAILUYTHUA"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "SOSANHHAILUYTHUA",
+        "problem_example": "So sánh 2^6 và 4^3.",
+        "correct_step": null,
+        "incorrect_step": "Chỉ nhìn 6>3 nên ghi 2^6>4^3."
+      }
+    ]
+  },
+  {
+    "error_id": "BINHPHUONGTHIEUHANGTU",
+    "name": "Dùng sai đẳng thức (A±B)²=A²+B², bỏ số hạng tích gấp đôi, kể cả khi biến đổi theo chiều ngược.",
+    "description": "Dùng sai đẳng thức (A±B)²=A²+B², bỏ số hạng tích gấp đôi, kể cả khi biến đổi theo chiều ngược.",
+    "applicable_problem_type_ids": [
+      "TINHGIATRIBIEUTHUCCHUALUYTHUA",
+      "KHAITRIENBINHPHUONGCUAMOTTONG",
+      "KHAITRIENBINHPHUONGCUAMOTHIEU",
+      "RUTGONBIEUTHUCBANGHANGDANGTHUC",
+      "TINHGIATRIBIEUTHUCBANGHANGDANGTHUC",
+      "TINHBIEUTHUCDOIXUNGTHEOHAINGHIEMBANGDINHLIVIETE",
+      "RUTGONBIEUTHUCCHUACANBACHAI"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHGIATRIBIEUTHUCCHUALUYTHUA",
+        "problem_example": "Tính (2+1)² − 2².",
+        "correct_step": null,
+        "incorrect_step": "(2+1)² = 4+1; hiệu bằng 1."
+      },
+      {
+        "problem_type_id": "KHAITRIENBINHPHUONGCUAMOTTONG",
+        "problem_example": "Khai triển (2a+2b)².",
+        "correct_step": null,
+        "incorrect_step": "Ghi 4a²+4b²."
+      },
+      {
+        "problem_type_id": "KHAITRIENBINHPHUONGCUAMOTTONG",
+        "problem_example": "Khai triển (x + 2)².",
+        "correct_step": null,
+        "incorrect_step": "Ghi x² + 4."
+      },
+      {
+        "problem_type_id": "KHAITRIENBINHPHUONGCUAMOTHIEU",
+        "problem_example": "Khai triển (2x − 2)².",
+        "correct_step": null,
+        "incorrect_step": "Ghi 4x² + 4."
+      },
+      {
+        "problem_type_id": "RUTGONBIEUTHUCBANGHANGDANGTHUC",
+        "problem_example": "Rút gọn (2x+2)²−4x².",
+        "correct_step": null,
+        "incorrect_step": "Ghi 4."
+      },
+      {
+        "problem_type_id": "RUTGONBIEUTHUCBANGHANGDANGTHUC",
+        "problem_example": "Rút gọn (x+2)² − (x−2)².",
+        "correct_step": null,
+        "incorrect_step": "Khai triển sai (x+2)²=x²+4; khai triển đúng (x−2)²=x²−4x+4. Lấy hiệu được 4x."
+      },
+      {
+        "problem_type_id": "TINHGIATRIBIEUTHUCBANGHANGDANGTHUC",
+        "problem_example": "Tính nhanh (102)².",
+        "correct_step": null,
+        "incorrect_step": "Tính 100²+2²=10004."
+      },
+      {
+        "problem_type_id": "TINHBIEUTHUCDOIXUNGTHEOHAINGHIEMBANGDINHLIVIETE",
+        "problem_example": "Cho x₁,x₂ là nghiệm của x²−11x+18=0. Tính x₁²+x₂².",
+        "correct_step": null,
+        "incorrect_step": "Dùng sai (x₁+x₂)²=x₁²+x₂², bỏ tích gấp đôi; từ x₁+x₂=11 suy ra x₁²+x₂²=121."
+      },
+      {
+        "problem_type_id": "RUTGONBIEUTHUCCHUACANBACHAI",
+        "problem_example": "Rút gọn (√2+2)²−2.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 2+4−2=4."
+      }
+    ]
+  },
+  {
+    "error_id": "RUTGONMOTPHAN",
+    "name": "Khi rút gọn phân số hoặc phân thức, chia chỉ tử hoặc chỉ mẫu cho một thừa số khác 0.",
+    "description": "Khi rút gọn phân số hoặc phân thức, chia chỉ tử hoặc chỉ mẫu cho một thừa số khác 0.",
+    "applicable_problem_type_ids": [
+      "RUTGONPHANSO"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "RUTGONPHANSO",
+        "problem_example": "Rút gọn 12/20 về phân số tối giản.",
+        "correct_step": null,
+        "incorrect_step": "Chia tử cho 4, giữ mẫu: 3/20."
+      }
+    ]
+  },
+  {
+    "error_id": "RUTGONKHONGTOIGIAN",
+    "name": "Dừng rút gọn khi tử và mẫu còn ước chung lớn hơn 1.",
+    "description": "Dừng rút gọn khi tử và mẫu còn ước chung lớn hơn 1.",
+    "applicable_problem_type_ids": [
+      "RUTGONPHANSO",
+      "CHUYENHONSOTHANHPHANSO"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "RUTGONPHANSO",
+        "problem_example": "Rút gọn −12/18 về phân số tối giản.",
+        "correct_step": null,
+        "incorrect_step": "Chia cả tử và mẫu cho 2, rồi kết luận −6/9 đã tối giản."
+      },
+      {
+        "problem_type_id": "CHUYENHONSOTHANHPHANSO",
+        "problem_example": "Đổi hỗn số 2 và 6/8 thành phân số tối giản.",
+        "correct_step": null,
+        "incorrect_step": "Đổi được 22/8 nhưng dừng lại, kết luận 22/8 là phân số tối giản."
+      }
+    ]
+  },
+  {
+    "error_id": "QUYDONGSAIHESO",
+    "name": "Nhân cả tử và mẫu với hai thừa số khác nhau khi quy đồng.",
+    "description": "Nhân cả tử và mẫu với hai thừa số khác nhau khi quy đồng.",
+    "applicable_problem_type_ids": [
+      "QUYDONGMAUSOCACPHANSO"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "QUYDONGMAUSOCACPHANSO",
+        "problem_example": "Quy đồng 2/2 và 1/4 với mẫu chung nhỏ nhất.",
+        "correct_step": null,
+        "incorrect_step": "Chọn đúng mẫu chung 4; với 2/2, nhân mẫu với 2 nhưng nhân tử với 3, được 6/4; giữ 1/4."
+      }
+    ]
+  },
+  {
+    "error_id": "NHANTUKHONGNHANMAU",
+    "name": "Nhân tử số hoặc tử thức với một thừa số khác 0 nhưng không nhân mẫu với cùng thừa số.",
+    "description": "Nhân tử số hoặc tử thức với một thừa số khác 0 nhưng không nhân mẫu với cùng thừa số.",
+    "applicable_problem_type_ids": [
+      "TIMPHANSOBANGPHANSOCHOTRUOC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TIMPHANSOBANGPHANSOCHOTRUOC",
+        "problem_example": "Tìm mẫu dương m biết 2/4 = 4/m.",
+        "correct_step": null,
+        "incorrect_step": "Giữ nguyên mẫu m = 4."
+      }
+    ]
+  },
+  {
+    "error_id": "PHANSOBANGNHAUSAIPHEPCONG",
+    "name": "Cộng cùng một số hoặc biểu thức khác 0 vào tử và mẫu rồi cho rằng phân số hoặc phân thức không đổi.",
+    "description": "Cộng cùng một số hoặc biểu thức khác 0 vào tử và mẫu rồi cho rằng phân số hoặc phân thức không đổi.",
+    "applicable_problem_type_ids": [
+      "TIMPHANSOBANGPHANSOCHOTRUOC",
+      "KIEMTRAHAIPHANTHUCCOBANGNHAUHAYKHONG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TIMPHANSOBANGPHANSOCHOTRUOC",
+        "problem_example": "Điền tử số để 3/10 = ?/30.",
+        "correct_step": null,
+        "incorrect_step": "Tử mới = 3 + 20 = 23."
+      },
+      {
+        "problem_type_id": "KIEMTRAHAIPHANTHUCCOBANGNHAUHAYKHONG",
+        "problem_example": "Hai phân thức (x+2)/(x−1) và (x+3)/x có bằng nhau trên miền chung không?",
+        "correct_step": null,
+        "incorrect_step": "Có, vì cộng 1 vào tử và mẫu."
+      }
+    ]
+  },
+  {
+    "error_id": "SOSANHMAUSAI",
+    "name": "So sánh phân số cùng tử dương theo chiều tăng của mẫu.",
+    "description": "So sánh phân số cùng tử dương theo chiều tăng của mẫu.",
+    "applicable_problem_type_ids": [
+      "SOSANHPHANSO"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "SOSANHPHANSO",
+        "problem_example": "So sánh 1/2 và 1/3.",
+        "correct_step": null,
+        "incorrect_step": "Vì 2 < 3 nên 1/2 < 1/3."
+      }
+    ]
+  },
+  {
+    "error_id": "CONGTUMAU",
+    "name": "Cộng trực tiếp các tử với nhau và các mẫu với nhau khi cộng phân số hoặc phân thức.",
+    "description": "Cộng trực tiếp các tử với nhau và các mẫu với nhau khi cộng phân số hoặc phân thức.",
+    "applicable_problem_type_ids": [
+      "CONGPHANSO",
+      "CONGPHANTHUC",
+      "RUTGONBIEUTHUCCHUANHIEUPHANTHUC",
+      "TINHBIEUTHUCDOIXUNGTHEOHAINGHIEMBANGDINHLIVIETE"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CONGPHANSO",
+        "problem_example": "Tính 1/2 + 2/3.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 3/5."
+      },
+      {
+        "problem_type_id": "CONGPHANSO",
+        "problem_example": "Tính 2/10 + 3/10.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 5/20."
+      },
+      {
+        "problem_type_id": "CONGPHANTHUC",
+        "problem_example": "Cộng 2/(x−1)+3/(x−1).",
+        "correct_step": null,
+        "incorrect_step": "Ghi 5/(2x−2)."
+      },
+      {
+        "problem_type_id": "CONGPHANTHUC",
+        "problem_example": "Tính 1/x + 2/(x+1).",
+        "correct_step": null,
+        "incorrect_step": "Ghi 3/(2x+1)."
+      },
+      {
+        "problem_type_id": "RUTGONBIEUTHUCCHUANHIEUPHANTHUC",
+        "problem_example": "Rút gọn (1/x+2/x)·x trên miền xác định.",
+        "correct_step": null,
+        "incorrect_step": "Cộng thành 3/(2x), nhân x được 3/2."
+      },
+      {
+        "problem_type_id": "TINHBIEUTHUCDOIXUNGTHEOHAINGHIEMBANGDINHLIVIETE",
+        "problem_example": "Cho x₁,x₂ là nghiệm x²−10x+9=0. Tính 1/x₁+1/x₂.",
+        "correct_step": null,
+        "incorrect_step": "Cộng cả tử và mẫu: 2/(x₁+x₂) = 2/10."
+      }
+    ]
+  },
+  {
+    "error_id": "TRUTUMAU",
+    "name": "Trừ trực tiếp các tử với nhau và các mẫu với nhau khi trừ phân số hoặc phân thức.",
+    "description": "Trừ trực tiếp các tử với nhau và các mẫu với nhau khi trừ phân số hoặc phân thức.",
+    "applicable_problem_type_ids": [
+      "TRUPHANSO",
+      "TRUPHANTHUC",
+      "RUTGONBIEUTHUCCHUANHIEUPHANTHUC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TRUPHANSO",
+        "problem_example": "Tính 3/10 − 1/11.",
+        "correct_step": null,
+        "incorrect_step": "Ghi (3−1)/(10−11) = −2."
+      },
+      {
+        "problem_type_id": "TRUPHANTHUC",
+        "problem_example": "Tính 2/x − 1/(x+1).",
+        "correct_step": null,
+        "incorrect_step": "Ghi (2−1)/(x−(x+1)) = -1."
+      },
+      {
+        "problem_type_id": "RUTGONBIEUTHUCCHUANHIEUPHANTHUC",
+        "problem_example": "Rút gọn 1/x + 2/x − 2/(x+1).",
+        "correct_step": null,
+        "incorrect_step": "Tính 3/x − 2/(x+1), rồi trừ trực tiếp tử và mẫu, được -1."
+      }
+    ]
+  },
+  {
+    "error_id": "NHANTUGIUMAU",
+    "name": "Nhân các tử nhưng chỉ giữ một mẫu khi nhân phân số hoặc phân thức.",
+    "description": "Nhân các tử nhưng chỉ giữ một mẫu khi nhân phân số hoặc phân thức.",
+    "applicable_problem_type_ids": [
+      "NHANPHANSO",
+      "NHANPHANTHUC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "NHANPHANSO",
+        "problem_example": "Tính 2/10 × 3/11.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 6/10."
+      },
+      {
+        "problem_type_id": "NHANPHANTHUC",
+        "problem_example": "Tính (2/x)·(2/(x+1)).",
+        "correct_step": null,
+        "incorrect_step": "Ghi 4/x."
+      }
+    ]
+  },
+  {
+    "error_id": "DAONGUOCSOBICHIA",
+    "name": "Đảo số bị chia thay vì số chia khi chuyển phép chia phân số thành phép nhân.",
+    "description": "Đảo số bị chia thay vì số chia khi chuyển phép chia phân số thành phép nhân.",
+    "applicable_problem_type_ids": [
+      "CHIAPHANSO"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CHIAPHANSO",
+        "problem_example": "Tính 2/10 : 3/11.",
+        "correct_step": null,
+        "incorrect_step": "Đảo số bị chia, nhân với số chia, được 15/11."
+      }
+    ]
+  },
+  {
+    "error_id": "HONSOSAICONG",
+    "name": "Cộng phần nguyên với tử số mà không nhân với mẫu.",
+    "description": "Cộng phần nguyên với tử số mà không nhân với mẫu.",
+    "applicable_problem_type_ids": [
+      "CHUYENHONSOTHANHPHANSO"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CHUYENHONSOTHANHPHANSO",
+        "problem_example": "Đổi hỗn số 10 và 3/7 thành phân số.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 13/7."
+      }
+    ]
+  },
+  {
+    "error_id": "HONSOSAIPHANDU",
+    "name": "Lấy sai phần dư hoặc dùng thương thay cho dư trong phần phân số.",
+    "description": "Lấy sai phần dư hoặc dùng thương thay cho dư trong phần phân số.",
+    "applicable_problem_type_ids": [
+      "CHUYENPHANSODUONGLONHON1THANHHONSO"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CHUYENPHANSODUONGLONHON1THANHHONSO",
+        "problem_example": "Đổi 17/5 thành hỗn số.",
+        "correct_step": null,
+        "incorrect_step": "Chia được thương 3, dư 2 nhưng ghi hỗn số 3 và 3/5."
+      }
+    ]
+  },
+  {
+    "error_id": "HONSOSAIMAU",
+    "name": "Dùng mẫu số khác mẫu ban đầu khi viết phần phân số.",
+    "description": "Dùng mẫu số khác mẫu ban đầu khi viết phần phân số.",
+    "applicable_problem_type_ids": [
+      "CHUYENPHANSODUONGLONHON1THANHHONSO"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CHUYENPHANSODUONGLONHON1THANHHONSO",
+        "problem_example": "Đổi 17/7 thành hỗn số.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 2 và 3/17."
+      }
+    ]
+  },
+  {
+    "error_id": "SAIDAUNGOAC",
+    "name": "Bỏ ngoặc có dấu trừ hoặc thừa số âm phía trước nhưng không đổi dấu đúng các số hạng.",
+    "description": "Bỏ ngoặc có dấu trừ hoặc thừa số âm phía trước nhưng không đổi dấu đúng các số hạng.",
+    "applicable_problem_type_ids": [
+      "TINHGIATRIBIEUTHUCPHANSO",
+      "TRUDATHUCMOTBIEN",
+      "GIAIPHUONGTRINHCODAUNGOACQUYVEBACNHAT",
+      "GIAIBATPHUONGTRINHCODAUNGOAC",
+      "TRUDATHUCNHIEUBIEN",
+      "TRUPHANTHUC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHGIATRIBIEUTHUCPHANSO",
+        "problem_example": "Tính 2/2 − (1/2 − 1/3).",
+        "correct_step": null,
+        "incorrect_step": "Ghi 2/2 − 1/2 − 1/3 = 1/6."
+      },
+      {
+        "problem_type_id": "TRUDATHUCMOTBIEN",
+        "problem_example": "Tính (2x² + 2x) − (x² − 3x + 1).",
+        "correct_step": null,
+        "incorrect_step": "Ghi x^2 − x + 1 do chỉ đổi dấu số hạng đầu của đa thức bị trừ."
+      },
+      {
+        "problem_type_id": "TRUDATHUCMOTBIEN",
+        "problem_example": "Tính (2x³+2x−4) − (−x³+2x−1).",
+        "correct_step": null,
+        "incorrect_step": "Ghi x³−5, do không đổi dấu −x³ và −1."
+      },
+      {
+        "problem_type_id": "GIAIPHUONGTRINHCODAUNGOACQUYVEBACNHAT",
+        "problem_example": "Giải 2(x+2)−3(x−1)=0.",
+        "correct_step": null,
+        "incorrect_step": "Khai triển thành 2x+4−3x−3=0; x=1."
+      },
+      {
+        "problem_type_id": "GIAIBATPHUONGTRINHCODAUNGOAC",
+        "problem_example": "Giải 2(x+2)−3(x−1)≥0.",
+        "correct_step": null,
+        "incorrect_step": "Khai triển thành −x+4−3≥0; x≤1."
+      },
+      {
+        "problem_type_id": "TRUDATHUCNHIEUBIEN",
+        "problem_example": "Trừ (2xy + 2x²) cho (xy − 3y²).",
+        "correct_step": null,
+        "incorrect_step": "Ghi 2·x^2 + x·y − 3·y^2."
+      },
+      {
+        "problem_type_id": "TRUDATHUCNHIEUBIEN",
+        "problem_example": "Tính (x²+2xy−y²)−(−x²+2xy+3y²).",
+        "correct_step": null,
+        "incorrect_step": "Ghi 0x²−4y² vì giữ nguyên dấu −x²."
+      },
+      {
+        "problem_type_id": "TRUPHANTHUC",
+        "problem_example": "Tính 2/(x+1) − (x−2)/(x+1).",
+        "correct_step": null,
+        "incorrect_step": "Ghi (2−x−2)/(x+1)."
+      }
+    ]
+  },
+  {
+    "error_id": "QUENNHANTUSO",
+    "name": "Chỉ chia cho mẫu mà quên nhân với tử.",
+    "description": "Chỉ chia cho mẫu mà quên nhân với tử.",
+    "applicable_problem_type_ids": [
+      "TIMGIATRIPHANSOCUAMOTSO"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TIMGIATRIPHANSOCUAMOTSO",
+        "problem_example": "Một lớp có 108 học sinh, 3/4 là nữ. Tính số nữ.",
+        "correct_step": null,
+        "incorrect_step": "Chia 108 cho mẫu 4, được 27; bỏ bước nhân với tử 3, kết luận 27 học sinh nữ."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMPHEPTOANNGUOC",
+    "name": "Đã có quan hệ đúng giữa các đại lượng nhưng chọn sai phép toán ngược để tìm thành phần chưa biết.",
+    "description": "Đã có quan hệ đúng giữa các đại lượng nhưng chọn sai phép toán ngược để tìm thành phần chưa biết.",
+    "applicable_problem_type_ids": [
+      "TIMGIATRIPHANSOCUAMOTSO",
+      "TIMMOTSOKHIBIETGIATRIMOTPHANSOCUASODO",
+      "TIMTHANHPHANCHUABIETTRONGPHEPTINHPHANSO",
+      "GIAIPHUONGTRINHDANGAXB0",
+      "GIAIBAITOANTHUCTEBANGPHUONGTRINHCHUAANOMAUQUYVEBACNHATVANDUNG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TIMGIATRIPHANSOCUAMOTSO",
+        "problem_example": "Tìm 2/3 của 105.",
+        "correct_step": null,
+        "incorrect_step": "Xác định cần tìm giá trị 2/3 của 105 nhưng dùng phép chia thay vì nhân với phân số: 105:(2/3)=315/2."
+      },
+      {
+        "problem_type_id": "TIMMOTSOKHIBIETGIATRIMOTPHANSOCUASODO",
+        "problem_example": "Tìm số N, biết 3/5 của N bằng 18.",
+        "correct_step": null,
+        "incorrect_step": "Lập đúng (3/5)N=18 nhưng dùng phép nhân với 3/5 thay vì chia cho 3/5; ghi N=18×3/5=54/5."
+      },
+      {
+        "problem_type_id": "TIMTHANHPHANCHUABIETTRONGPHEPTINHPHANSO",
+        "problem_example": "Tìm x: x × 2/10 = 3/5.",
+        "correct_step": null,
+        "incorrect_step": "x = 3/5 × 2/10 = 3/25."
+      },
+      {
+        "problem_type_id": "GIAIPHUONGTRINHDANGAXB0",
+        "problem_example": "Giải (3/4)x−2=0.",
+        "correct_step": null,
+        "incorrect_step": "Từ (3/4)x=2, nhân 2 với 3/4 được x=3/2."
+      },
+      {
+        "problem_type_id": "GIAIBAITOANTHUCTEBANGPHUONGTRINHCHUAANOMAUQUYVEBACNHATVANDUNG",
+        "problem_example": "Một vòi chảy đều 120 lít trong 4 phút. Gọi x là lưu lượng lít/phút. Lập phương trình thời gian và tìm x.",
+        "correct_step": null,
+        "incorrect_step": "Từ 120/x=4, suy ra x=480 lít/phút."
+      },
+      {
+        "problem_type_id": "GIAIBAITOANTHUCTEBANGPHUONGTRINHCHUAANOMAUQUYVEBACNHATVANDUNG",
+        "problem_example": "Đi 120 km với vận tốc x km/h mất 3 giờ. Lập phương trình chứa ẩn ở mẫu để tìm x.",
+        "correct_step": null,
+        "incorrect_step": "Từ 120/x=3 suy ra x=120×3=360 km/h."
+      }
+    ]
+  },
+  {
+    "error_id": "QUENCHIATUSO",
+    "name": "Nhân với mẫu mà không chia cho tử khi tìm số ban đầu.",
+    "description": "Nhân với mẫu mà không chia cho tử khi tìm số ban đầu.",
+    "applicable_problem_type_ids": [
+      "TIMMOTSOKHIBIETGIATRIMOTPHANSOCUASODO"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TIMMOTSOKHIBIETGIATRIMOTPHANSOCUASODO",
+        "problem_example": "Một đoạn dây dài chưa biết, 2/7 chiều dài bằng 12 m. Tính chiều dài.",
+        "correct_step": null,
+        "incorrect_step": "12 × 7 = 84 m."
       }
     ]
   },
   {
     "error_id": "CHUYENVEKHONGDOIDAU",
-    "name": "Chuyển vế không đổi dấu",
-    "description": "Chuyển một số hạng sang vế kia của phương trình mà giữ nguyên dấu.",
-    "applicable_problem_type_ids": ["TIMX"],
+    "name": "Chuyển số hạng cộng hoặc trừ sang vế kia của phương trình hoặc bất phương trình mà không đổi dấu.",
+    "description": "Chuyển số hạng cộng hoặc trừ sang vế kia của phương trình hoặc bất phương trình mà không đổi dấu.",
+    "applicable_problem_type_ids": [
+      "TIMTHANHPHANCHUABIETTRONGPHEPTINHPHANSO",
+      "TIMXTRONGDANGTHUCCHUAGIATRITUYETDOIDONGIANVANDUNG",
+      "TIMNGHIEMCUADATHUCDONGIAN",
+      "GIAIPHUONGTRINHDANGAXB0",
+      "GIAIPHUONGTRINHCOANOCAHAIVE",
+      "GIAIPHUONGTRINHCODAUNGOACQUYVEBACNHAT",
+      "TIMTHAMSODEPHUONGTRINHCONGHIEMCHOTRUOCVANDUNG",
+      "GIAIBATPHUONGTRINHDANGAXB0HOAC",
+      "TIMXKHIBIETGIATRIY",
+      "XACDINHGIAODIEMCUADOTHIVOICACTRUCTOADO",
+      "XACDINHHAMSOBACNHATKHIBIETHESOGOCVAMOTDIEMTHUOCDOTHI",
+      "TIMTOADOGIAODIEMCUAHAIDOTHIHAMSOBACNHATVANDUNG",
+      "GIAIPHUONGTRINHBACHAIKHUYETHESOB"
+    ],
     "examples": [
       {
-        "problem_type_id": "TIMX",
-        "correct_step": "Từ 3 × (x + 4) − 5 = 28, suy ra 3 × (x + 4) = 28 + 5 = 33.",
-        "incorrect_step": "Viết 3 × (x + 4) = 28 − 5 = 23."
+        "problem_type_id": "TIMTHANHPHANCHUABIETTRONGPHEPTINHPHANSO",
+        "problem_example": "Tìm x: x + 1/2 = 2/2.",
+        "correct_step": null,
+        "incorrect_step": "x = 2/2 + 1/2 = 3/2."
+      },
+      {
+        "problem_type_id": "TIMXTRONGDANGTHUCCHUAGIATRITUYETDOIDONGIANVANDUNG",
+        "problem_example": "Tìm x: |2x+2| = 5.",
+        "correct_step": null,
+        "incorrect_step": "Từ 2x+2=±5, ghi 2x=±5+2; kết luận x=7/2 hoặc x=-3/2."
+      },
+      {
+        "problem_type_id": "TIMNGHIEMCUADATHUCDONGIAN",
+        "problem_example": "Tìm nghiệm của P(x) = 2x − 10.",
+        "correct_step": null,
+        "incorrect_step": "2x = −10; x = −5."
+      },
+      {
+        "problem_type_id": "GIAIPHUONGTRINHDANGAXB0",
+        "problem_example": "Giải 2x + 4 = 0.",
+        "correct_step": null,
+        "incorrect_step": "2x = 4; x = 2."
+      },
+      {
+        "problem_type_id": "GIAIPHUONGTRINHCOANOCAHAIVE",
+        "problem_example": "Giải 10x + 2 = 7x + 11.",
+        "correct_step": null,
+        "incorrect_step": "(10+7)x = 9; x = 9/17."
+      },
+      {
+        "problem_type_id": "GIAIPHUONGTRINHCOANOCAHAIVE",
+        "problem_example": "Giải 2−2x = 4x+8.",
+        "correct_step": null,
+        "incorrect_step": "−2x−4x=8+2; x=-5/3."
+      },
+      {
+        "problem_type_id": "GIAIPHUONGTRINHCODAUNGOACQUYVEBACNHAT",
+        "problem_example": "Giải 2(x − 2) = 6.",
+        "correct_step": null,
+        "incorrect_step": "Chia hai vế cho 2, được x−2=3; chuyển vế sai thành x=3−2=1."
+      },
+      {
+        "problem_type_id": "TIMTHAMSODEPHUONGTRINHCONGHIEMCHOTRUOCVANDUNG",
+        "problem_example": "Tìm m để phương trình (m−1)x= 10 có nghiệm x=5.",
+        "correct_step": null,
+        "incorrect_step": "m−1=2, suy ra m=2−1=1."
+      },
+      {
+        "problem_type_id": "TIMTHAMSODEPHUONGTRINHCONGHIEMCHOTRUOCVANDUNG",
+        "problem_example": "Tìm m để x = 2 là nghiệm của 2x + m = 7.",
+        "correct_step": null,
+        "incorrect_step": "m = 7 + 4 = 11."
+      },
+      {
+        "problem_type_id": "GIAIBATPHUONGTRINHDANGAXB0HOAC",
+        "problem_example": "Giải 2x + 4 > 0.",
+        "correct_step": null,
+        "incorrect_step": "2x > 4; x > 2."
+      },
+      {
+        "problem_type_id": "TIMXKHIBIETGIATRIY",
+        "problem_example": "Cho y = 2x + 2. Tìm x khi y = 8.",
+        "correct_step": null,
+        "incorrect_step": "2x = 8+2; x = 5."
+      },
+      {
+        "problem_type_id": "XACDINHGIAODIEMCUADOTHIVOICACTRUCTOADO",
+        "problem_example": "Tìm giao điểm với Ox của y=−2x+2.",
+        "correct_step": null,
+        "incorrect_step": "−2x=2; ghi giao điểm (-1;0)."
+      },
+      {
+        "problem_type_id": "XACDINHHAMSOBACNHATKHIBIETHESOGOCVAMOTDIEMTHUOCDOTHI",
+        "problem_example": "Đường thẳng qua (−2;3), hệ số góc −2. Tìm tung độ gốc.",
+        "correct_step": null,
+        "incorrect_step": "3=4+b; ghi b=3+4=7."
+      },
+      {
+        "problem_type_id": "XACDINHHAMSOBACNHATKHIBIETHESOGOCVAMOTDIEMTHUOCDOTHI",
+        "problem_example": "Đường thẳng y=ax+b có a=2 và đi qua (2;7). Tìm b.",
+        "correct_step": null,
+        "incorrect_step": "b = 7 + 4 = 11."
+      },
+      {
+        "problem_type_id": "TIMTOADOGIAODIEMCUAHAIDOTHIHAMSOBACNHATVANDUNG",
+        "problem_example": "Tìm giao điểm y=−2x+10 và y=x+4.",
+        "correct_step": null,
+        "incorrect_step": "Từ −2x+10=x+4, chuyển x sang trái không đổi dấu: −2x+x=4−10; x=6. Thay vào y=x+4, được (6;10)."
+      },
+      {
+        "problem_type_id": "GIAIPHUONGTRINHBACHAIKHUYETHESOB",
+        "problem_example": "Giải 2x²+8=0 trong tập số thực.",
+        "correct_step": null,
+        "incorrect_step": "Chuyển +8 sang vế phải không đổi dấu: 2x²=8; x²=4; nhận x=±2."
       }
     ]
   },
   {
-    "error_id": "CHITRUMOTNHOM",
-    "name": "Chỉ trừ lượng bớt của một nhóm",
-    "description": "Coi số lượng bớt ở mỗi nhóm là số lượng bớt của tất cả các nhóm.",
-    "applicable_problem_type_ids": ["BAITOANNHIEUNHOM"],
+    "error_id": "GIATRITUYETDOIAM",
+    "name": "Bỏ dấu giá trị tuyệt đối của biểu thức âm mà giữ nguyên biểu thức đó.",
+    "description": "Bỏ dấu giá trị tuyệt đối của biểu thức âm mà giữ nguyên biểu thức đó.",
+    "applicable_problem_type_ids": [
+      "TINHGIATRITUYETDOICUAMOTSO",
+      "TINHGIATRIBIEUTHUCCHUADAUGIATRITUYETDOI",
+      "TINHCANBACHAICUAMOTBINHPHUONGAA",
+      "APDUNGQUYTACCANBACHAICUAMOTTHUONG",
+      "DUATHUASORANGOAIDAUCAN"
+    ],
     "examples": [
       {
-        "problem_type_id": "BAITOANNHIEUNHOM",
-        "correct_step": "Đã bán 3 × 5 = 15 chiếc bút, nên còn 60 − 15 = 45 chiếc.",
-        "incorrect_step": "Chỉ trừ 3 chiếc khỏi tổng 60, dẫn tới còn 57 chiếc."
+        "problem_type_id": "TINHGIATRITUYETDOICUAMOTSO",
+        "problem_example": "Tính |−2/3|.",
+        "correct_step": null,
+        "incorrect_step": "Ghi −2/3."
+      },
+      {
+        "problem_type_id": "TINHGIATRIBIEUTHUCCHUADAUGIATRITUYETDOI",
+        "problem_example": "Tính |−3| − |−2|.",
+        "correct_step": null,
+        "incorrect_step": "Ghi −3 − (−2) = -1."
+      },
+      {
+        "problem_type_id": "TINHCANBACHAICUAMOTBINHPHUONGAA",
+        "problem_example": "Rút gọn √((x−2)²) với x<2.",
+        "correct_step": null,
+        "incorrect_step": "Viết đúng √((x−2)²)=|x−2|, nhưng bỏ dấu giá trị tuyệt đối mà vẫn ghi x−2 khi x<2."
+      },
+      {
+        "problem_type_id": "APDUNGQUYTACCANBACHAICUAMOTTHUONG",
+        "problem_example": "Rút gọn √(9a²/16), với a<0.",
+        "correct_step": null,
+        "incorrect_step": "Rút đúng thành 3|a|/4, nhưng bỏ dấu giá trị tuyệt đối thành 3a/4 khi a<0."
+      },
+      {
+        "problem_type_id": "DUATHUASORANGOAIDAUCAN",
+        "problem_example": "Rút gọn √(12a²), với a<0.",
+        "correct_step": null,
+        "incorrect_step": "Rút đúng thành 2|a|√3, nhưng bỏ dấu giá trị tuyệt đối thành 2a√3 khi a<0."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMGTTDVOISODOI",
+    "name": "Thay giá trị tuyệt đối của một số bằng số đối của nó.",
+    "description": "Thay giá trị tuyệt đối của một số bằng số đối của nó.",
+    "applicable_problem_type_ids": [
+      "TINHGIATRITUYETDOICUAMOTSO"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHGIATRITUYETDOICUAMOTSO",
+        "problem_example": "Tính |3,75|.",
+        "correct_step": null,
+        "incorrect_step": "Cho rằng phải đổi dấu số trong dấu giá trị tuyệt đối, ghi −3,75."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMGIATRITUYETDOIZERO",
+    "name": "Cho rằng giá trị tuyệt đối luôn lớn hơn 0.",
+    "description": "Cho rằng giá trị tuyệt đối luôn lớn hơn 0.",
+    "applicable_problem_type_ids": [
+      "TINHGIATRITUYETDOICUAMOTSO",
+      "TIMXKHIBIETXA"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHGIATRITUYETDOICUAMOTSO",
+        "problem_example": "Tính |0|.",
+        "correct_step": null,
+        "incorrect_step": "Cho rằng kết quả phải dương nên ghi 1."
+      },
+      {
+        "problem_type_id": "TIMXKHIBIETXA",
+        "problem_example": "Tìm mọi x thực thỏa |x|=0.",
+        "correct_step": null,
+        "incorrect_step": "Kết luận vô nghiệm vì cho rằng giá trị tuyệt đối luôn dương."
+      }
+    ]
+  },
+  {
+    "error_id": "SOSANHBOQUAGTTD",
+    "name": "So sánh các biểu thức trong dấu giá trị tuyệt đối thay vì giá trị sau khi tính.",
+    "description": "So sánh các biểu thức trong dấu giá trị tuyệt đối thay vì giá trị sau khi tính.",
+    "applicable_problem_type_ids": [
+      "SOSANHCACGIATRITUYETDOI"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "SOSANHCACGIATRITUYETDOI",
+        "problem_example": "So sánh |−10| và |7|.",
+        "correct_step": null,
+        "incorrect_step": "Vì −10 < 7 nên |−10| < |7|."
+      },
+      {
+        "problem_type_id": "SOSANHCACGIATRITUYETDOI",
+        "problem_example": "So sánh |−2| và |−4|.",
+        "correct_step": null,
+        "incorrect_step": "Vì −2 > −4 nên ghi |−2| > |−4|."
+      }
+    ]
+  },
+  {
+    "error_id": "PHANPHOIGTTDSAI",
+    "name": "Coi giá trị tuyệt đối của hiệu bằng hiệu các giá trị tuyệt đối.",
+    "description": "Coi giá trị tuyệt đối của hiệu bằng hiệu các giá trị tuyệt đối.",
+    "applicable_problem_type_ids": [
+      "TINHGIATRIBIEUTHUCCHUADAUGIATRITUYETDOI"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHGIATRIBIEUTHUCCHUADAUGIATRITUYETDOI",
+        "problem_example": "Tính |2−(5)|.",
+        "correct_step": null,
+        "incorrect_step": "Ghi |2| − |5| = −3."
+      }
+    ]
+  },
+  {
+    "error_id": "QUENNHANHNGHIEMAM",
+    "name": "Chỉ xét nhánh A=a mà bỏ nhánh A=−a khi giải A²=a² hoặc |A|=a với a>0, hoặc khi tìm tất cả căn bậc hai của số dương.",
+    "description": "Chỉ xét nhánh A=a mà bỏ nhánh A=−a khi giải A²=a² hoặc |A|=a với a>0, hoặc khi tìm tất cả căn bậc hai của số dương.",
+    "applicable_problem_type_ids": [
+      "TIMXKHIBIETXA",
+      "TIMXTRONGDANGTHUCCHUAGIATRITUYETDOIDONGIANVANDUNG",
+      "GIAIPHUONGTRINHBACHAIKHUYETHESOB",
+      "TIMCACCANBACHAICUAMOTSOKHONGAM",
+      "TIMGIATRIXKHIBIETY",
+      "TIMTOADOGIAODIEMCUAPARABOLVOIDUONGTHANGVANDUNG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TIMXKHIBIETXA",
+        "problem_example": "Tìm mọi x thực thỏa |x| = 2.",
+        "correct_step": null,
+        "incorrect_step": "Chỉ ghi x = 2."
+      },
+      {
+        "problem_type_id": "TIMXTRONGDANGTHUCCHUAGIATRITUYETDOIDONGIANVANDUNG",
+        "problem_example": "Tìm mọi x thỏa |x−2| = 3.",
+        "correct_step": null,
+        "incorrect_step": "Chỉ xét nhánh x−2=3, được x=5; bỏ nhánh x−2=−3."
+      },
+      {
+        "problem_type_id": "GIAIPHUONGTRINHBACHAIKHUYETHESOB",
+        "problem_example": "Giải x² − 16=0.",
+        "correct_step": null,
+        "incorrect_step": "Chỉ ghi x=4."
+      },
+      {
+        "problem_type_id": "TIMCACCANBACHAICUAMOTSOKHONGAM",
+        "problem_example": "Tìm các căn bậc hai của 16.",
+        "correct_step": null,
+        "incorrect_step": "Chỉ ghi 4."
+      },
+      {
+        "problem_type_id": "TIMCACCANBACHAICUAMOTSOKHONGAM",
+        "problem_example": "Tìm mọi căn bậc hai của 16/9.",
+        "correct_step": null,
+        "incorrect_step": "Chỉ lấy 4/3."
+      },
+      {
+        "problem_type_id": "TIMGIATRIXKHIBIETY",
+        "problem_example": "Cho y=2x². Tìm mọi x khi y=18.",
+        "correct_step": null,
+        "incorrect_step": "Từ x²=9, chỉ nhận x=3."
+      },
+      {
+        "problem_type_id": "TIMTOADOGIAODIEMCUAPARABOLVOIDUONGTHANGVANDUNG",
+        "problem_example": "Tìm giao điểm y=2x² với y=8.",
+        "correct_step": null,
+        "incorrect_step": "Giải x²=4, chỉ lấy (2;8)."
+      }
+    ]
+  },
+  {
+    "error_id": "GTTDCHAPNHANAM",
+    "name": "Chấp nhận vế phải âm của phương trình giá trị tuyệt đối.",
+    "description": "Chấp nhận vế phải âm của phương trình giá trị tuyệt đối.",
+    "applicable_problem_type_ids": [
+      "TIMXKHIBIETXA"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TIMXKHIBIETXA",
+        "problem_example": "Tìm mọi x thực thỏa |x| = −2.",
+        "correct_step": null,
+        "incorrect_step": "Ghi x = ±2."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMGTTDBANGZERO",
+    "name": "Kết luận phương trình giá trị tuyệt đối bằng 0 có vô số nghiệm mà không xét biểu thức bên trong.",
+    "description": "Kết luận phương trình giá trị tuyệt đối bằng 0 có vô số nghiệm mà không xét biểu thức bên trong.",
+    "applicable_problem_type_ids": [
+      "TIMXTRONGDANGTHUCCHUAGIATRITUYETDOIDONGIANVANDUNG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TIMXTRONGDANGTHUCCHUAGIATRITUYETDOIDONGIANVANDUNG",
+        "problem_example": "Tìm mọi x thực thỏa |2x−1|=0.",
+        "correct_step": null,
+        "incorrect_step": "Kết luận vô số nghiệm vì vế phải bằng 0."
+      }
+    ]
+  },
+  {
+    "error_id": "GOPSAISOHANG",
+    "name": "Gộp các số hạng không đồng dạng.",
+    "description": "Gộp các số hạng không đồng dạng.",
+    "applicable_problem_type_ids": [
+      "THUGONDATHUCMOTBIEN",
+      "CONGDATHUCMOTBIEN",
+      "NHANBIETVACONGTRUCACDONTHUCDONGDANG",
+      "THUGONDATHUCNHIEUBIEN",
+      "CONGDATHUCNHIEUBIEN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "THUGONDATHUCMOTBIEN",
+        "problem_example": "Thu gọn 2x² + 3x − x² + 2x.",
+        "correct_step": null,
+        "incorrect_step": "Gộp tất cả hệ số, ghi 6x²."
+      },
+      {
+        "problem_type_id": "THUGONDATHUCMOTBIEN",
+        "problem_example": "Thu gọn 2x³ − 2x³ + 2x − 5.",
+        "correct_step": null,
+        "incorrect_step": "Gộp 2x và −5 thành −3x."
+      },
+      {
+        "problem_type_id": "CONGDATHUCMOTBIEN",
+        "problem_example": "Tính (2x² + 2x) + (3x² − 5).",
+        "correct_step": null,
+        "incorrect_step": "Gộp 2x và −5 thành −3x, được 5·x^2 − 3·x."
+      },
+      {
+        "problem_type_id": "NHANBIETVACONGTRUCACDONTHUCDONGDANG",
+        "problem_example": "Thu gọn 2xy² + 3x²y + 2xy².",
+        "correct_step": null,
+        "incorrect_step": "Ghi 7xy²."
+      },
+      {
+        "problem_type_id": "NHANBIETVACONGTRUCACDONTHUCDONGDANG",
+        "problem_example": "Tính 2a²b−3ab²+2a²b.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 1a²b."
+      },
+      {
+        "problem_type_id": "THUGONDATHUCNHIEUBIEN",
+        "problem_example": "Thu gọn 2xy + 2x² − 3xy + 4y².",
+        "correct_step": null,
+        "incorrect_step": "Gộp toàn bộ thành 5xy."
+      },
+      {
+        "problem_type_id": "THUGONDATHUCNHIEUBIEN",
+        "problem_example": "Thu gọn 2xy−2xy+3x²y−2xy².",
+        "correct_step": null,
+        "incorrect_step": "Ghi x²y vì gộp 3x²y và −2xy²."
+      },
+      {
+        "problem_type_id": "CONGDATHUCNHIEUBIEN",
+        "problem_example": "Cộng (2xy + x²) và (3xy − y²).",
+        "correct_step": null,
+        "incorrect_step": "Gộp x² − y² thành 0, ghi 5xy."
+      }
+    ]
+  },
+  {
+    "error_id": "SAPXEPSAIBAC",
+    "name": "Sắp xếp số hạng theo hệ số thay vì số mũ hoặc sai chiều.",
+    "description": "Sắp xếp số hạng theo hệ số thay vì số mũ hoặc sai chiều.",
+    "applicable_problem_type_ids": [
+      "SAPXEPDATHUCTHEOSOMUCUABIEN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "SAPXEPDATHUCTHEOSOMUCUABIEN",
+        "problem_example": "Sắp xếp theo lũy thừa giảm dần: 2 + 2x³ − 4x + x².",
+        "correct_step": null,
+        "incorrect_step": "Ghi 2 − 4x + x² + 2x³."
+      },
+      {
+        "problem_type_id": "SAPXEPDATHUCTHEOSOMUCUABIEN",
+        "problem_example": "Sắp xếp theo lũy thừa tăng dần: x⁴ − 2x + 5 + 2x³.",
+        "correct_step": null,
+        "incorrect_step": "Ghi x⁴ + 2x³ − 2x + 5."
+      }
+    ]
+  },
+  {
+    "error_id": "BACQUENTHUGON",
+    "name": "Xác định bậc trước khi thu gọn các số hạng triệt tiêu.",
+    "description": "Xác định bậc trước khi thu gọn các số hạng triệt tiêu.",
+    "applicable_problem_type_ids": [
+      "XACDINHBACCUADATHUC",
+      "XACDINHBACCUADATHUCNHIEUBIENKHAC0"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "XACDINHBACCUADATHUC",
+        "problem_example": "Tìm bậc của 2x² + 5x³ − 5x³ + 1.",
+        "correct_step": null,
+        "incorrect_step": "Bậc 3 vì thấy x³ trong biểu thức ban đầu."
+      },
+      {
+        "problem_type_id": "XACDINHBACCUADATHUC",
+        "problem_example": "Xác định bậc của đa thức (x+2)(x−2) − x² + 2x.",
+        "correct_step": null,
+        "incorrect_step": "Kết luận bậc 2 do thấy x²."
+      },
+      {
+        "problem_type_id": "XACDINHBACCUADATHUC",
+        "problem_example": "Xác định bậc của đa thức 2x²−2x².",
+        "correct_step": null,
+        "incorrect_step": "Ghi bậc 2 mà không nhận ra đa thức 0."
+      },
+      {
+        "problem_type_id": "XACDINHBACCUADATHUCNHIEUBIENKHAC0",
+        "problem_example": "Tìm bậc đa thức 2x³y³−2x³y³+x²y+1.",
+        "correct_step": null,
+        "incorrect_step": "Ghi bậc 6."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMHESOBAC",
+    "name": "Xác định hệ số theo giá trị hoặc vị trí xuất hiện thay vì dựa vào số mũ của biến tương ứng.",
+    "description": "Xác định hệ số theo giá trị hoặc vị trí xuất hiện thay vì dựa vào số mũ của biến tương ứng.",
+    "applicable_problem_type_ids": [
+      "XACDINHHESOCAONHATVAHESOTUDO",
+      "XACDINHCACHESOCUAPHUONGTRINHBACHAI"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "XACDINHHESOCAONHATVAHESOTUDO",
+        "problem_example": "Cho P(x)=−2x³ + 7x² − 5. Xác định hệ số cao nhất, hệ số tự do.",
+        "correct_step": null,
+        "incorrect_step": "Chọn 7 là hệ số cao nhất, −5 là hệ số tự do."
+      },
+      {
+        "problem_type_id": "XACDINHHESOCAONHATVAHESOTUDO",
+        "problem_example": "Xác định hệ số cao nhất và hệ số tự do của 2 − 3x² + 5x.",
+        "correct_step": null,
+        "incorrect_step": "Chọn hệ số cao nhất theo số hạng đứng đầu (2) và hệ số tự do theo số hạng thứ hai (−3), thay vì xét bậc."
+      },
+      {
+        "problem_type_id": "XACDINHCACHESOCUAPHUONGTRINHBACHAI",
+        "problem_example": "Xác định hệ số a,b,c của phương trình 2−4x²=0.",
+        "correct_step": null,
+        "incorrect_step": "Ghi a=2, b=0, c=−4 theo thứ tự xuất hiện."
+      }
+    ]
+  },
+  {
+    "error_id": "CONGTRUSAI",
+    "name": "Thực hiện đúng quy tắc cộng hoặc trừ nhưng tính sai kết quả số học, không có lỗi quy tắc cụ thể hơn trong bước đó.",
+    "description": "Thực hiện đúng quy tắc cộng hoặc trừ nhưng tính sai kết quả số học, không có lỗi quy tắc cụ thể hơn trong bước đó.",
+    "applicable_problem_type_ids": [
+      "CONGDATHUCMOTBIEN",
+      "GIAIHEPHUONGTRINHBANGPHUONGPHAPCONGDAISO"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CONGDATHUCMOTBIEN",
+        "problem_example": "Cộng P(x)=x³−2x+1 và Q(x)=−x³+2x+4.",
+        "correct_step": null,
+        "incorrect_step": "Cho 1+4=6; kết quả 6."
+      },
+      {
+        "problem_type_id": "GIAIHEPHUONGTRINHBANGPHUONGPHAPCONGDAISO",
+        "problem_example": "Giải hệ bằng cộng: x+y=10; 2x−y=11.",
+        "correct_step": null,
+        "incorrect_step": "Cộng hai phương trình, triệt tiêu y đúng nhưng tính nhầm 1+2=2 khi cộng hệ số của x: 2x=21, x=21/2; thay vào x+y=10, được y=−1/2."
+      }
+    ]
+  },
+  {
+    "error_id": "CHIATHIEUSOHANG",
+    "name": "Chia một tổng hoặc hiệu cho một số hay đơn thức nhưng chỉ chia một phần các số hạng, giữ nguyên các số hạng còn lại.",
+    "description": "Chia một tổng hoặc hiệu cho một số hay đơn thức nhưng chỉ chia một phần các số hạng, giữ nguyên các số hạng còn lại.",
+    "applicable_problem_type_ids": [
+      "CHIADATHUCMOTBIEN",
+      "CHIADATHUCCHODONTHUCTRUONGHOPPHEPCHIAHET",
+      "RUTGONPHANTHUC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CHIADATHUCMOTBIEN",
+        "problem_example": "Chia 10x³ − 20x² cho 5x.",
+        "correct_step": null,
+        "incorrect_step": "Chỉ chia số hạng đầu: (10x³)/(5x) − 20x² = 2x² − 20x² = −18x²."
+      },
+      {
+        "problem_type_id": "CHIADATHUCCHODONTHUCTRUONGHOPPHEPCHIAHET",
+        "problem_example": "Chia 12x³y + 8xy² cho 4xy, với xy ≠ 0.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 3·x^2 + 8·x·y^2."
+      },
+      {
+        "problem_type_id": "RUTGONPHANTHUC",
+        "problem_example": "Rút gọn (2x²+4x)/(6x), với x≠0.",
+        "correct_step": null,
+        "incorrect_step": "Chỉ chia số hạng 2x² cho 6x rồi giữ 4x, ghi x/3+4x."
+      }
+    ]
+  },
+  {
+    "error_id": "CHIADATHUCDUNGQUASOM",
+    "name": "Dừng phép chia đa thức trước khi xác định đầy đủ các số hạng của thương.",
+    "description": "Dừng phép chia đa thức trước khi xác định đầy đủ các số hạng của thương.",
+    "applicable_problem_type_ids": [
+      "CHIADATHUCMOTBIEN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CHIADATHUCMOTBIEN",
+        "problem_example": "Chia x² + (2+2)x + 4 cho x+2.",
+        "correct_step": null,
+        "incorrect_step": "Lấy x²:x=x, kết luận thương x."
+      }
+    ]
+  },
+  {
+    "error_id": "BOQUAPHANDU",
+    "name": "Xác định được thương của phép chia đa thức nhưng bỏ phần dư khác 0.",
+    "description": "Xác định được thương của phép chia đa thức nhưng bỏ phần dư khác 0.",
+    "applicable_problem_type_ids": [
+      "XACDINHTHUONGVADUCUAPHEPCHIADATHUC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "XACDINHTHUONGVADUCUAPHEPCHIADATHUC",
+        "problem_example": "Tìm thương và dư khi chia x² + 2x + 1 cho x−1.",
+        "correct_step": null,
+        "incorrect_step": "Ghi thương x+3, dư 0."
+      },
+      {
+        "problem_type_id": "XACDINHTHUONGVADUCUAPHEPCHIADATHUC",
+        "problem_example": "Tìm thương và dư khi chia x² + 2x + 3 cho x.",
+        "correct_step": null,
+        "incorrect_step": "Thương x + 2, dư 0."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMNGHIEMVOIGIATRI",
+    "name": "Dùng sai điều kiện P(x)=0 để xác định một số có phải nghiệm của đa thức hay không.",
+    "description": "Dùng sai điều kiện P(x)=0 để xác định một số có phải nghiệm của đa thức hay không.",
+    "applicable_problem_type_ids": [
+      "KIEMTRAMOTSOCOLANGHIEMCUADATHUCHAYKHONG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "KIEMTRAMOTSOCOLANGHIEMCUADATHUCHAYKHONG",
+        "problem_example": "Kiểm tra x = 2 có là nghiệm của P(x)=x−2 hay không.",
+        "correct_step": null,
+        "incorrect_step": "P(2) = 0 nên kết luận 2 không phải nghiệm."
+      }
+    ]
+  },
+  {
+    "error_id": "QUENNHANTU",
+    "name": "Chỉ cho một nhân tử bằng 0, bỏ nghiệm từ nhân tử còn lại.",
+    "description": "Chỉ cho một nhân tử bằng 0, bỏ nghiệm từ nhân tử còn lại.",
+    "applicable_problem_type_ids": [
+      "TIMNGHIEMCUADATHUCDONGIAN",
+      "GIAIPHUONGTRINHTICHCOCACNHANTUBACNHAT",
+      "GIAIPHUONGTRINHBACHAIBANGCACHPHANTICHTHANHNHANTU"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TIMNGHIEMCUADATHUCDONGIAN",
+        "problem_example": "Tìm mọi nghiệm của P(x)=x(x+2).",
+        "correct_step": null,
+        "incorrect_step": "Chỉ lấy x=−2, bỏ x=0."
+      },
+      {
+        "problem_type_id": "GIAIPHUONGTRINHTICHCOCACNHANTUBACNHAT",
+        "problem_example": "Giải (2x+2)(3x−6)=0.",
+        "correct_step": null,
+        "incorrect_step": "Chỉ giải 3x−6=0, kết luận x=2."
+      },
+      {
+        "problem_type_id": "GIAIPHUONGTRINHTICHCOCACNHANTUBACNHAT",
+        "problem_example": "Giải (x−2)²(3x+1)=0.",
+        "correct_step": null,
+        "incorrect_step": "Chỉ giải (x−2)²=0, kết luận x=2; bỏ nghiệm −1/3."
+      },
+      {
+        "problem_type_id": "GIAIPHUONGTRINHBACHAIBANGCACHPHANTICHTHANHNHANTU",
+        "problem_example": "Giải x² − 11x + 18=0 bằng phân tích nhân tử.",
+        "correct_step": null,
+        "incorrect_step": "Từ (x−9)(x−2)=0 chỉ lấy x=9."
+      }
+    ]
+  },
+  {
+    "error_id": "KIEMTRAMOTVE",
+    "name": "Kiểm tra nghiệm bằng cách chỉ xét một vế, không so sánh giá trị hai vế.",
+    "description": "Kiểm tra nghiệm bằng cách chỉ xét một vế, không so sánh giá trị hai vế.",
+    "applicable_problem_type_ids": [
+      "KIEMTRANGHIEMCUAPHUONGTRINHBACNHAT"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "KIEMTRANGHIEMCUAPHUONGTRINHBACNHAT",
+        "problem_example": "Kiểm tra x = 2 có là nghiệm của 2x + 3 = 7 không.",
+        "correct_step": null,
+        "incorrect_step": "Tính đúng vế trái bằng 7 nhưng chỉ kiểm tra vế trái có bằng 0 hay không; kết luận x=2 không phải nghiệm."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMVONGHIEMVOSONGHIEM",
+    "name": "Nhầm đẳng thức luôn đúng 0=0 với đẳng thức vô lý 0=b (b khác 0), dẫn đến kết luận sai trường hợp vô nghiệm hoặc vô số nghiệm của phương trình hay hệ phương trình.",
+    "description": "Nhầm đẳng thức luôn đúng 0=0 với đẳng thức vô lý 0=b (b khác 0), dẫn đến kết luận sai trường hợp vô nghiệm hoặc vô số nghiệm của phương trình hay hệ phương trình.",
+    "applicable_problem_type_ids": [
+      "XACDINHTRUONGHOPPHUONGTRINHQUYVE0XBVONGHIEMHOACVOSONGHIEM",
+      "XACDINHTRUONGHOPHECONGHIEMDUYNHATVONGHIEMHOACVOSONGHIEM"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "XACDINHTRUONGHOPPHUONGTRINHQUYVE0XBVONGHIEMHOACVOSONGHIEM",
+        "problem_example": "Giải 2(x + 2) = 2x + 5.",
+        "correct_step": null,
+        "incorrect_step": "Thu được 0x = 1 rồi kết luận vô số nghiệm."
+      },
+      {
+        "problem_type_id": "XACDINHTRUONGHOPPHUONGTRINHQUYVE0XBVONGHIEMHOACVOSONGHIEM",
+        "problem_example": "Giải 2(x − 1) = 2x − 2.",
+        "correct_step": null,
+        "incorrect_step": "Thu được 0x = 0 rồi kết luận vô nghiệm."
+      },
+      {
+        "problem_type_id": "XACDINHTRUONGHOPHECONGHIEMDUYNHATVONGHIEMHOACVOSONGHIEM",
+        "problem_example": "Xác định số nghiệm hệ x+2y=2; 2x+4y=4.",
+        "correct_step": null,
+        "incorrect_step": "Lấy phương trình thứ hai trừ hai lần phương trình thứ nhất, được 0=0, nhưng kết luận hệ vô nghiệm."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMDAUBANGBPT",
+    "name": "Nhầm bất đẳng thức nghiêm ngặt với bất đẳng thức không nghiêm ngặt.",
+    "description": "Nhầm bất đẳng thức nghiêm ngặt với bất đẳng thức không nghiêm ngặt.",
+    "applicable_problem_type_ids": [
+      "KIEMTRANGHIEMCUABATPHUONGTRINH",
+      "GIAIBATPHUONGTRINHDANGAXB0HOAC",
+      "GIAIBATPHUONGTRINHCOHESOCUAANAM",
+      "TIMNGHIEMNGUYENCUABATPHUONGTRINHTRONGPHAMVICHOTRUOC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "KIEMTRANGHIEMCUABATPHUONGTRINH",
+        "problem_example": "Kiểm tra x=2 có thỏa 3x−4 ≤ 2 không.",
+        "correct_step": null,
+        "incorrect_step": "Hai vế bằng nhau nên kết luận không thỏa dấu ≤."
+      },
+      {
+        "problem_type_id": "GIAIBATPHUONGTRINHDANGAXB0HOAC",
+        "problem_example": "Giải 3x−12 ≤ 0.",
+        "correct_step": null,
+        "incorrect_step": "Ghi x < 4, bỏ giá trị biên."
+      },
+      {
+        "problem_type_id": "GIAIBATPHUONGTRINHDANGAXB0HOAC",
+        "problem_example": "Giải 3x+6≤6.",
+        "correct_step": null,
+        "incorrect_step": "Từ 3x≤0, ghi x<0, bỏ nghiệm x=0."
+      },
+      {
+        "problem_type_id": "GIAIBATPHUONGTRINHCOHESOCUAANAM",
+        "problem_example": "Giải −2x ≥ 6.",
+        "correct_step": null,
+        "incorrect_step": "Đổi chiều đúng nhưng bỏ dấu bằng, ghi x < −3."
+      },
+      {
+        "problem_type_id": "TIMNGHIEMNGUYENCUABATPHUONGTRINHTRONGPHAMVICHOTRUOC",
+        "problem_example": "Liệt kê nghiệm nguyên của x > 2 và x ≤ 5.",
+        "correct_step": null,
+        "incorrect_step": "Liệt kê 2, 3, 4, 5."
+      },
+      {
+        "problem_type_id": "TIMNGHIEMNGUYENCUABATPHUONGTRINHTRONGPHAMVICHOTRUOC",
+        "problem_example": "Tìm nghiệm nguyên âm của x ≥ −2.",
+        "correct_step": null,
+        "incorrect_step": "Chỉ lấy các số nguyên từ −1 đến −1, bỏ −2."
+      }
+    ]
+  },
+  {
+    "error_id": "KHONGDOICHIEUBPT",
+    "name": "Không đảo chiều bất phương trình khi chia hoặc nhân hai vế với số âm.",
+    "description": "Không đảo chiều bất phương trình khi chia hoặc nhân hai vế với số âm.",
+    "applicable_problem_type_ids": [
+      "GIAIBATPHUONGTRINHCOHESOCUAANAM",
+      "GIAIBATPHUONGTRINHCOANOCAHAIVE",
+      "TIMDIEUKIENXACDINHCUACANTHUCBACHAI"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "GIAIBATPHUONGTRINHCOHESOCUAANAM",
+        "problem_example": "Giải 2−2x < 0.",
+        "correct_step": null,
+        "incorrect_step": "−2x<−2, suy ra x<1."
+      },
+      {
+        "problem_type_id": "GIAIBATPHUONGTRINHCOHESOCUAANAM",
+        "problem_example": "Giải −2x ≥ 6.",
+        "correct_step": null,
+        "incorrect_step": "Chia hai vế cho −2, ghi x ≥ −3."
+      },
+      {
+        "problem_type_id": "GIAIBATPHUONGTRINHCOANOCAHAIVE",
+        "problem_example": "Giải 2x + 3 < 4x + 9.",
+        "correct_step": null,
+        "incorrect_step": "−2x < 6; x < −3."
+      },
+      {
+        "problem_type_id": "GIAIBATPHUONGTRINHCOANOCAHAIVE",
+        "problem_example": "Giải 2x+2 ≥ 5x−4.",
+        "correct_step": null,
+        "incorrect_step": "−3x≥−6, ghi x≥2."
+      },
+      {
+        "problem_type_id": "TIMDIEUKIENXACDINHCUACANTHUCBACHAI",
+        "problem_example": "Tìm ĐKXĐ của √(2−x).",
+        "correct_step": null,
+        "incorrect_step": "Từ −x≥−2, ghi x≥2."
+      }
+    ]
+  },
+  {
+    "error_id": "KHUMAUTHIEUSOHANG",
+    "name": "Khi khử mẫu phương trình hoặc bất phương trình, bỏ qua việc nhân một số hạng hoặc một vế với mẫu thức chung hay thừa số tương ứng.",
+    "description": "Khi khử mẫu phương trình hoặc bất phương trình, bỏ qua việc nhân một số hạng hoặc một vế với mẫu thức chung hay thừa số tương ứng.",
+    "applicable_problem_type_ids": [
+      "GIAIBATPHUONGTRINHCOMAUSOLAHANGSO",
+      "GIAIHEPHUONGTRINHCOMAUSOLAHANGSO",
+      "QUYDONGVAKHUMAUCHUAAN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "GIAIBATPHUONGTRINHCOMAUSOLAHANGSO",
+        "problem_example": "Giải x/2−2/3 ≤ 1.",
+        "correct_step": null,
+        "incorrect_step": "Nhân hai vế với 6 nhưng quên nhân vế phải: 3x−4≤1; suy ra x≤5/3."
+      },
+      {
+        "problem_type_id": "GIAIHEPHUONGTRINHCOMAUSOLAHANGSO",
+        "problem_example": "Giải hệ (x+2)/2+y=5; x−y=1.",
+        "correct_step": null,
+        "incorrect_step": "Khử mẫu thành x+2+y=10, rồi lấy x−y=1 suy ra x=9/2."
+      },
+      {
+        "problem_type_id": "GIAIHEPHUONGTRINHCOMAUSOLAHANGSO",
+        "problem_example": "Giải hệ x/2+y/3=2; x−y=0.",
+        "correct_step": null,
+        "incorrect_step": "Khử mẫu thành 3x+2y=2, rồi lấy x=y=2/5."
+      },
+      {
+        "problem_type_id": "QUYDONGVAKHUMAUCHUAAN",
+        "problem_example": "Khử mẫu (x+2)/(x−1) − 3/(x+1)=0, với x≠±1.",
+        "correct_step": null,
+        "incorrect_step": "Ghi tử là x+2−3=0 thay vì nhân từng tử với mẫu còn lại."
+      },
+      {
+        "problem_type_id": "QUYDONGVAKHUMAUCHUAAN",
+        "problem_example": "Khử mẫu phương trình 1/(x−2) + 2 = 3/(x−2), với x≠2.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 1+2=3 thay vì nhân 2 với (x−2)."
+      }
+    ]
+  },
+  {
+    "error_id": "LAMTRONSAINGUYEN",
+    "name": "Làm tròn lên khi cần chọn số nguyên lớn nhất không vượt quá giới hạn.",
+    "description": "Làm tròn lên khi cần chọn số nguyên lớn nhất không vượt quá giới hạn.",
+    "applicable_problem_type_ids": [
+      "GIAIBAITOANTHUCTEBANGCACHLAPBATPHUONGTRINH"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "GIAIBAITOANTHUCTEBANGCACHLAPBATPHUONGTRINH",
+        "problem_example": "Có 105 nghìn đồng, mỗi vở 10 nghìn. Mua tối đa bao nhiêu vở?",
+        "correct_step": null,
+        "incorrect_step": "Giải 10x ≤ 105, rồi chọn x = 11."
+      }
+    ]
+  },
+  {
+    "error_id": "QUENDAILUONGCODINH",
+    "name": "Bỏ giá trị ban đầu hoặc khoản cố định khi biểu diễn đại lượng bằng một biểu thức toán học.",
+    "description": "Bỏ giá trị ban đầu hoặc khoản cố định khi biểu diễn đại lượng bằng một biểu thức toán học.",
+    "applicable_problem_type_ids": [
+      "GIAIBAITOANTHUCTEBANGCACHLAPBATPHUONGTRINH",
+      "LAPVASUDUNGHAMSOBACNHATTRONGBAITOANTHUCTE"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "GIAIBAITOANTHUCTEBANGCACHLAPBATPHUONGTRINH",
+        "problem_example": "Một xe chở tối đa 230 kg. Mỗi kiện nặng 20 kg. Xe chở sẵn 30 kg hàng. Hỏi chở thêm tối đa bao nhiêu kiện?",
+        "correct_step": null,
+        "incorrect_step": "Lập 20x≤230, bỏ 30 kg đã chở; chọn 11 kiện."
+      },
+      {
+        "problem_type_id": "LAPVASUDUNGHAMSOBACNHATTRONGBAITOANTHUCTE",
+        "problem_example": "Phí giao hàng gồm 10 nghìn đồng cố định và 3 nghìn mỗi km. Lập hàm chi phí y theo x km.",
+        "correct_step": null,
+        "incorrect_step": "y=3x, bỏ phí cố định 10."
+      }
+    ]
+  },
+  {
+    "error_id": "QUENDIEUKIENHESOA",
+    "name": "Bỏ điều kiện hệ số của x khác 0 khi nhận dạng hàm số.",
+    "description": "Bỏ điều kiện hệ số của x khác 0 khi nhận dạng hàm số.",
+    "applicable_problem_type_ids": [
+      "NHANBIETHAMSOBACNHATYAXBAKHAC0"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "NHANBIETHAMSOBACNHATYAXBAKHAC0",
+        "problem_example": "Hàm số y = 0x + 2 có phải hàm số bậc nhất không?",
+        "correct_step": null,
+        "incorrect_step": "Có, vì biểu thức có dạng ax + b."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMDANGHAMSO",
+    "name": "Nhận diện hàm số bậc nhất chỉ dựa vào việc có x mà bỏ dạng biểu thức.",
+    "description": "Nhận diện hàm số bậc nhất chỉ dựa vào việc có x mà bỏ dạng biểu thức.",
+    "applicable_problem_type_ids": [
+      "NHANBIETHAMSOBACNHATYAXBAKHAC0"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "NHANBIETHAMSOBACNHATYAXBAKHAC0",
+        "problem_example": "Hàm số y=2/x + 1 (x≠0) có là hàm số bậc nhất không?",
+        "correct_step": null,
+        "incorrect_step": "Có, vì có x và hằng số."
+      }
+    ]
+  },
+  {
+    "error_id": "BOQUAHESOTUDO",
+    "name": "Bỏ số hạng tự do khi thay giá trị vào hàm số bậc nhất đã cho.",
+    "description": "Bỏ số hạng tự do khi thay giá trị vào hàm số bậc nhất đã cho.",
+    "applicable_problem_type_ids": [
+      "KIEMTRAMOTDIEMCOTHUOCDOTHIHAMSOHAYKHONG",
+      "XACDINHTOADOCACDIEMDEVEDOTHIHAMSO"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "KIEMTRAMOTDIEMCOTHUOCDOTHIHAMSOHAYKHONG",
+        "problem_example": "Điểm A(2; 4) có thuộc đồ thị y = 2x + 3 không?",
+        "correct_step": null,
+        "incorrect_step": "Thay x = 2, bỏ số hạng tự do 3; ghi y = 4, kết luận thuộc đồ thị."
+      },
+      {
+        "problem_type_id": "XACDINHTOADOCACDIEMDEVEDOTHIHAMSO",
+        "problem_example": "Cho y = 2x + 2. Tính tọa độ hai điểm ứng với x=0 và x=1.",
+        "correct_step": null,
+        "incorrect_step": "Ghi (0;0), (1;2)."
+      }
+    ]
+  },
+  {
+    "error_id": "DOITOADO",
+    "name": "Đảo hoành độ và tung độ của điểm.",
+    "description": "Đảo hoành độ và tung độ của điểm.",
+    "applicable_problem_type_ids": [
+      "KIEMTRAMOTDIEMCOTHUOCDOTHIHAMSOHAYKHONG",
+      "XACDINHNGHIEMCUAHEQUAGIAODIEMHAIDUONGTHANGVANDUNG",
+      "XACDINHCACDIEMDEVEDOTHIPARABOL"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "KIEMTRAMOTDIEMCOTHUOCDOTHIHAMSOHAYKHONG",
+        "problem_example": "Điểm A(2; 4) có thuộc đồ thị y=x+2 không?",
+        "correct_step": null,
+        "incorrect_step": "Thay x=4, tính y=6 rồi so với 2, kết luận không thuộc đồ thị."
+      },
+      {
+        "problem_type_id": "XACDINHNGHIEMCUAHEQUAGIAODIEMHAIDUONGTHANGVANDUNG",
+        "problem_example": "Hai đường thẳng y=x+2 và y=−x+6 cắt nhau ở đâu? Suy ra nghiệm hệ.",
+        "correct_step": null,
+        "incorrect_step": "Tính x=2, y=4 rồi ghi nghiệm (4;2)."
+      },
+      {
+        "problem_type_id": "XACDINHNGHIEMCUAHEQUAGIAODIEMHAIDUONGTHANGVANDUNG",
+        "problem_example": "Hai đường y=2x+2, y=−x+11 cắt nhau ở đâu?",
+        "correct_step": null,
+        "incorrect_step": "Tính x=3, y=8; ghi (8;3)."
+      },
+      {
+        "problem_type_id": "XACDINHCACDIEMDEVEDOTHIPARABOL",
+        "problem_example": "Tìm tọa độ hai điểm ứng với x=−2 và x=2 của y=−2x².",
+        "correct_step": null,
+        "incorrect_step": "Ghi (−8;−2) và (−8;2)."
+      }
+    ]
+  },
+  {
+    "error_id": "DAOHESOGOCVATUNGDO",
+    "name": "Đảo hệ số góc và tung độ gốc.",
+    "description": "Đảo hệ số góc và tung độ gốc.",
+    "applicable_problem_type_ids": [
+      "XACDINHHESOGOCVATUNGDOGOC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "XACDINHHESOGOCVATUNGDOGOC",
+        "problem_example": "Tìm hệ số góc và tung độ gốc của y = 2x − 3.",
+        "correct_step": null,
+        "incorrect_step": "Hệ số góc −3, tung độ gốc 2."
+      },
+      {
+        "problem_type_id": "XACDINHHESOGOCVATUNGDOGOC",
+        "problem_example": "Viết hệ số góc và tung độ gốc của y=5−2x.",
+        "correct_step": null,
+        "incorrect_step": "Ghi hệ số góc 5, tung độ gốc −2."
+      },
+      {
+        "problem_type_id": "XACDINHHESOGOCVATUNGDOGOC",
+        "problem_example": "Xác định hệ số góc và tung độ gốc của y=−x.",
+        "correct_step": null,
+        "incorrect_step": "Ghi hệ số góc 0, tung độ gốc −1."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMTRUCTOADO",
+    "name": "Nhầm điều kiện x=0 trên Oy và y=0 trên Ox.",
+    "description": "Nhầm điều kiện x=0 trên Oy và y=0 trên Ox.",
+    "applicable_problem_type_ids": [
+      "XACDINHGIAODIEMCUADOTHIVOICACTRUCTOADO"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "XACDINHGIAODIEMCUADOTHIVOICACTRUCTOADO",
+        "problem_example": "Tìm giao điểm với hai trục của y = 2x − 4.",
+        "correct_step": null,
+        "incorrect_step": "Ghi giao Ox tại (0;−4), giao Oy tại (2;0)."
+      }
+    ]
+  },
+  {
+    "error_id": "DAOCHIEUTHUONGHESOGOC",
+    "name": "Đảo thương độ biến thiên của tung độ và hoành độ khi tìm hệ số góc.",
+    "description": "Đảo thương độ biến thiên của tung độ và hoành độ khi tìm hệ số góc.",
+    "applicable_problem_type_ids": [
+      "XACDINHHAMSOBACNHATKHIBIETHAIDIEMTHUOCDOTHIVANDUNG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "XACDINHHAMSOBACNHATKHIBIETHAIDIEMTHUOCDOTHIVANDUNG",
+        "problem_example": "Tìm y=ax+b qua (−1;11) và (2;5).",
+        "correct_step": null,
+        "incorrect_step": "a=3/(−6)=−1/2, rồi tính b=21/2."
+      }
+    ]
+  },
+  {
+    "error_id": "QUENTUNGDOHESOGOC",
+    "name": "Tính hệ số góc mà bỏ qua tung độ gốc khác 0.",
+    "description": "Tính hệ số góc mà bỏ qua tung độ gốc khác 0.",
+    "applicable_problem_type_ids": [
+      "XACDINHHAMSOBACNHATKHIBIETHAIDIEMTHUOCDOTHIVANDUNG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "XACDINHHAMSOBACNHATKHIBIETHAIDIEMTHUOCDOTHIVANDUNG",
+        "problem_example": "Tìm y=ax+b biết đồ thị cắt Oy tại (0;−3) và đi qua (4;5).",
+        "correct_step": null,
+        "incorrect_step": "Lấy a=5/4 do bỏ tung độ gốc khi tính hệ số góc, ghi y=(5/4)x−3."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMDAILUONGTHAYDOI",
+    "name": "Dùng dấu trừ thay cho dấu cộng hoặc ngược lại khi biểu diễn sự tăng, giảm hoặc phần chênh lệch của một đại lượng.",
+    "description": "Dùng dấu trừ thay cho dấu cộng hoặc ngược lại khi biểu diễn sự tăng, giảm hoặc phần chênh lệch của một đại lượng.",
+    "applicable_problem_type_ids": [
+      "LAPVASUDUNGHAMSOBACNHATTRONGBAITOANTHUCTE",
+      "GIAIBAITOANVESOBANGCACHLAPPHUONGTRINHBACNHAT",
+      "GIAIBAITOANCHUYENDONGBANGCACHLAPPHUONGTRINHBACNHAT",
+      "GIAIBAITOANNANGSUATCONGVIECBANGCACHLAPPHUONGTRINHBACNHAT"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "LAPVASUDUNGHAMSOBACNHATTRONGBAITOANTHUCTE",
+        "problem_example": "Bể có 20 lít nước, mỗi phút xả 2 lít. Lập hàm lượng nước còn lại y theo t phút trước khi hết nước.",
+        "correct_step": null,
+        "incorrect_step": "y=20+2t, nhầm xả nước thành thêm nước."
+      },
+      {
+        "problem_type_id": "GIAIBAITOANVESOBANGCACHLAPPHUONGTRINHBACNHAT",
+        "problem_example": "Tổng hai số là 10, số lớn gấp đôi số nhỏ cộng 1. Tìm hai số bằng phương trình.",
+        "correct_step": null,
+        "incorrect_step": "Gọi số nhỏ x, số lớn 2x−1; lập 3x−1=10, được x=11/3."
+      },
+      {
+        "problem_type_id": "GIAIBAITOANCHUYENDONGBANGCACHLAPPHUONGTRINHBACNHAT",
+        "problem_example": "Xe đi 120 km, lúc về tăng vận tốc từ x lên x+10 km/h và đi trong 2 giờ. Tìm vận tốc lúc đi.",
+        "correct_step": null,
+        "incorrect_step": "Lập 2(x−10)=120; được x=70 km/h."
+      },
+      {
+        "problem_type_id": "GIAIBAITOANNANGSUATCONGVIECBANGCACHLAPPHUONGTRINHBACNHAT",
+        "problem_example": "Một tổ dự kiến làm 120 sản phẩm trong 6 ngày. Mỗi ngày thực tế làm thêm 10 sản phẩm. Tìm số ngày thực tế.",
+        "correct_step": null,
+        "incorrect_step": "Gọi số ngày x, lập (20−10)x=120; x=12 ngày."
+      }
+    ]
+  },
+  {
+    "error_id": "BACDONTHUCLAYMAX",
+    "name": "Lấy số mũ lớn nhất thay cho tổng số mũ trong đơn thức.",
+    "description": "Lấy số mũ lớn nhất thay cho tổng số mũ trong đơn thức.",
+    "applicable_problem_type_ids": [
+      "XACDINHHESOPHANBIENVABACCUADONTHUC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "XACDINHHESOPHANBIENVABACCUADONTHUC",
+        "problem_example": "Xác định bậc và hệ số của 2x³y²z.",
+        "correct_step": null,
+        "incorrect_step": "Hệ số 2, bậc 3."
+      },
+      {
+        "problem_type_id": "XACDINHHESOPHANBIENVABACCUADONTHUC",
+        "problem_example": "Xác định hệ số, phần biến và bậc của −2x²y³.",
+        "correct_step": null,
+        "incorrect_step": "Hệ số −2; phần biến x²y³; bậc 3."
+      }
+    ]
+  },
+  {
+    "error_id": "SAIDAUHANGDANGTHUC",
+    "name": "Dùng sai dấu của một số hạng trong công thức hằng đẳng thức, không kể nhầm toàn bộ cấu trúc công thức.",
+    "description": "Dùng sai dấu của một số hạng trong công thức hằng đẳng thức, không kể nhầm toàn bộ cấu trúc công thức.",
+    "applicable_problem_type_ids": [
+      "KHAITRIENBINHPHUONGCUAMOTTONG",
+      "KHAITRIENBINHPHUONGCUAMOTHIEU",
+      "APDUNGHIEUHAIBINHPHUONG",
+      "KHAITRIENLAPPHUONGCUAMOTHIEU",
+      "APDUNGTONGHAILAPPHUONG",
+      "APDUNGHIEUHAILAPPHUONG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "KHAITRIENBINHPHUONGCUAMOTTONG",
+        "problem_example": "Khai triển (x + 2)².",
+        "correct_step": null,
+        "incorrect_step": "Ghi x²−4x+4."
+      },
+      {
+        "problem_type_id": "KHAITRIENBINHPHUONGCUAMOTHIEU",
+        "problem_example": "Khai triển (x − 2)².",
+        "correct_step": null,
+        "incorrect_step": "Ghi x² − 4x − 4."
+      },
+      {
+        "problem_type_id": "APDUNGHIEUHAIBINHPHUONG",
+        "problem_example": "Tính (x+2)(x−2).",
+        "correct_step": null,
+        "incorrect_step": "Ghi x² + 4."
+      },
+      {
+        "problem_type_id": "KHAITRIENLAPPHUONGCUAMOTHIEU",
+        "problem_example": "Khai triển (x−2y)³.",
+        "correct_step": null,
+        "incorrect_step": "Ghi x³−6x²y−12xy²−8y³."
+      },
+      {
+        "problem_type_id": "APDUNGTONGHAILAPPHUONG",
+        "problem_example": "Phân tích 8a³+125b³ thành nhân tử.",
+        "correct_step": null,
+        "incorrect_step": "Ghi (2a+5b)(4a²+10ab+25b²)."
+      },
+      {
+        "problem_type_id": "APDUNGTONGHAILAPPHUONG",
+        "problem_example": "Phân tích (x−1)³+8 thành nhân tử.",
+        "correct_step": null,
+        "incorrect_step": "Ghi (x+1)[(x−1)²+2(x−1)+4] do nhầm dấu của số hạng giữa."
+      },
+      {
+        "problem_type_id": "APDUNGHIEUHAILAPPHUONG",
+        "problem_example": "Phân tích 27x³−125 thành nhân tử.",
+        "correct_step": null,
+        "incorrect_step": "Ghi (3x−5)(9x²−15x+25)."
+      },
+      {
+        "problem_type_id": "APDUNGHIEUHAILAPPHUONG",
+        "problem_example": "Phân tích a⁶−b³ thành nhân tử.",
+        "correct_step": null,
+        "incorrect_step": "Ghi (a²−b)(a⁴−a²b+b²)."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMHIEUHAIBINHPHUONG",
+    "name": "Coi hiệu hai bình phương bằng bình phương của một tổng hoặc hiệu thay vì tích của tổng và hiệu.",
+    "description": "Coi hiệu hai bình phương bằng bình phương của một tổng hoặc hiệu thay vì tích của tổng và hiệu.",
+    "applicable_problem_type_ids": [
+      "APDUNGHIEUHAIBINHPHUONG",
+      "TINHGIATRIBIEUTHUCBANGHANGDANGTHUC",
+      "PHANTICHDATHUCTHANHNHANTUBANGCACHPHOIHOPNHIEUPHUONGPHAP",
+      "GIAIPHUONGTRINHBACHAIBANGCACHPHANTICHTHANHNHANTU"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "APDUNGHIEUHAIBINHPHUONG",
+        "problem_example": "Phân tích 4x²−16y² thành nhân tử.",
+        "correct_step": null,
+        "incorrect_step": "Ghi (2x+4y)²."
+      },
+      {
+        "problem_type_id": "TINHGIATRIBIEUTHUCBANGHANGDANGTHUC",
+        "problem_example": "Tính nhanh 102² − 98².",
+        "correct_step": null,
+        "incorrect_step": "Tính nhanh 102² − 98² = 4²"
+      },
+      {
+        "problem_type_id": "PHANTICHDATHUCTHANHNHANTUBANGCACHPHOIHOPNHIEUPHUONGPHAP",
+        "problem_example": "Phân tích 2x³ − 8x thành nhân tử.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 2x(x−2)²."
+      },
+      {
+        "problem_type_id": "GIAIPHUONGTRINHBACHAIBANGCACHPHANTICHTHANHNHANTU",
+        "problem_example": "Giải 2x²−18=0 bằng phân tích thành nhân tử.",
+        "correct_step": null,
+        "incorrect_step": "Phân tích sai thành 2(x−3)²=0; chỉ lấy x=3."
+      }
+    ]
+  },
+  {
+    "error_id": "LAPPHUONGTHIEUHANGTU",
+    "name": "Khai triển lập phương của tổng hoặc hiệu chỉ bằng lập phương từng số hạng, bỏ các số hạng hỗn hợp.",
+    "description": "Khai triển lập phương của tổng hoặc hiệu chỉ bằng lập phương từng số hạng, bỏ các số hạng hỗn hợp.",
+    "applicable_problem_type_ids": [
+      "KHAITRIENLAPPHUONGCUAMOTTONG",
+      "KHAITRIENLAPPHUONGCUAMOTHIEU"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "KHAITRIENLAPPHUONGCUAMOTTONG",
+        "problem_example": "Khai triển (2x+2)³.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 8x³+8."
+      },
+      {
+        "problem_type_id": "KHAITRIENLAPPHUONGCUAMOTTONG",
+        "problem_example": "Khai triển (a²+2b)³.",
+        "correct_step": null,
+        "incorrect_step": "Ghi a⁶+8b³, bỏ các số hạng hỗn hợp."
+      },
+      {
+        "problem_type_id": "KHAITRIENLAPPHUONGCUAMOTHIEU",
+        "problem_example": "Khai triển (x − 2)³.",
+        "correct_step": null,
+        "incorrect_step": "Ghi x³ − 8."
+      }
+    ]
+  },
+  {
+    "error_id": "DATNHANTUCHUNGSAI",
+    "name": "Đặt nhân tử chung nhưng chia sai một số hạng cho nhân tử chung.",
+    "description": "Đặt nhân tử chung nhưng chia sai một số hạng cho nhân tử chung.",
+    "applicable_problem_type_ids": [
+      "PHANTICHDATHUCTHANHNHANTUBANGCACHDATNHANTUCHUNG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "PHANTICHDATHUCTHANHNHANTUBANGCACHDATNHANTUCHUNG",
+        "problem_example": "Phân tích 12x² + 24x thành nhân tử.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 12x(x + 8)."
+      },
+      {
+        "problem_type_id": "PHANTICHDATHUCTHANHNHANTUBANGCACHDATNHANTUCHUNG",
+        "problem_example": "Phân tích −10xy²+20x²y thành nhân tử với nhân tử chung −10xy.",
+        "correct_step": null,
+        "incorrect_step": "Ghi −10xy(y+2x)."
+      }
+    ]
+  },
+  {
+    "error_id": "BOSOHANGKHIBIENDOI",
+    "name": "Bỏ mất một số hạng khi sao chép hoặc thu gọn tổng các số hạng, không kể trường hợp áp dụng sai quy tắc phân phối.",
+    "description": "Bỏ mất một số hạng khi sao chép hoặc thu gọn tổng các số hạng, không kể trường hợp áp dụng sai quy tắc phân phối.",
+    "applicable_problem_type_ids": [
+      "PHANTICHDATHUCTHANHNHANTUBANGCACHPHOIHOPNHIEUPHUONGPHAP",
+      "GIAIBAITOANCODAILUONGHINHHOCBANGCACHLAPPHUONGTRINHBACNHAT"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "PHANTICHDATHUCTHANHNHANTUBANGCACHPHOIHOPNHIEUPHUONGPHAP",
+        "problem_example": "Phân tích 2x²+4xy+2y² thành nhân tử.",
+        "correct_step": null,
+        "incorrect_step": "Đặt nhân tử chung đúng: 2(x²+2xy+y²). Sau đó bỏ mất số hạng 2xy, ghi 2(x²+y²)."
+      },
+      {
+        "problem_type_id": "GIAIBAITOANCODAILUONGHINHHOCBANGCACHLAPPHUONGTRINHBACNHAT",
+        "problem_example": "Một tam giác có chu vi 13 cm, ba cạnh lần lượt x+2, 2x và 2x+1 cm. Tìm x.",
+        "correct_step": null,
+        "incorrect_step": "Lập đúng (x+2)+2x+(2x+1)=13; khi thu gọn bỏ mất số hạng 2, ghi 5x+1=13, suy ra x=12/5."
+      }
+    ]
+  },
+  {
+    "error_id": "DKXDXETTU",
+    "name": "Xét tử số thay cho mẫu số khi tìm điều kiện xác định.",
+    "description": "Xét tử số thay cho mẫu số khi tìm điều kiện xác định.",
+    "applicable_problem_type_ids": [
+      "TIMDIEUKIENXACDINHCUAPHANTHUC",
+      "TIMDIEUKIENXACDINHCUAPHUONGTRINH"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TIMDIEUKIENXACDINHCUAPHANTHUC",
+        "problem_example": "Tìm ĐKXĐ của (x−2)/[(x−2)(x+1)].",
+        "correct_step": null,
+        "incorrect_step": "Xét nhầm tử x−2≠0 thay cho mẫu (x−2)(x+1)≠0; chỉ ghi x≠2."
+      },
+      {
+        "problem_type_id": "TIMDIEUKIENXACDINHCUAPHANTHUC",
+        "problem_example": "Tìm điều kiện xác định của (x+1)/(x−2).",
+        "correct_step": null,
+        "incorrect_step": "Ghi x ≠ −1."
+      },
+      {
+        "problem_type_id": "TIMDIEUKIENXACDINHCUAPHUONGTRINH",
+        "problem_example": "Tìm ĐKXĐ của (x+1)/(x−2) = 2/(x+3).",
+        "correct_step": null,
+        "incorrect_step": "Chỉ ghi x≠−1 và bỏ các giá trị làm mẫu bằng 0."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMBINHPHUONGAM",
+    "name": "Cho rằng phương trình A²=−a với a>0 có nghiệm thực.",
+    "description": "Cho rằng phương trình A²=−a với a>0 có nghiệm thực.",
+    "applicable_problem_type_ids": [
+      "TIMDIEUKIENXACDINHCUAPHANTHUC",
+      "TIMGIATRIXKHIBIETY"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TIMDIEUKIENXACDINHCUAPHANTHUC",
+        "problem_example": "Tìm ĐKXĐ của 3/(x²+1), x thực.",
+        "correct_step": null,
+        "incorrect_step": "Đặt mẫu bằng 0: x²+1=0, suy ra x²=−1. Nhận sai x=±1 là nghiệm của phương trình này; kết luận ĐKXĐ là x≠±1."
+      },
+      {
+        "problem_type_id": "TIMGIATRIXKHIBIETY",
+        "problem_example": "Cho y=−2x². Tìm mọi x thực khi y=2.",
+        "correct_step": null,
+        "incorrect_step": "Từ x²=−1, bỏ dấu âm rồi kết luận x=±1."
+      }
+    ]
+  },
+  {
+    "error_id": "SOSANHPHANTHUCQUAHINHTHUC",
+    "name": "Kết luận hai phân thức không bằng nhau chỉ vì khác hình thức biểu diễn hoặc khác bậc của tử hay mẫu.",
+    "description": "Kết luận hai phân thức không bằng nhau chỉ vì khác hình thức biểu diễn hoặc khác bậc của tử hay mẫu.",
+    "applicable_problem_type_ids": [
+      "KIEMTRAHAIPHANTHUCCOBANGNHAUHAYKHONG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "KIEMTRAHAIPHANTHUCCOBANGNHAUHAYKHONG",
+        "problem_example": "Hai phân thức (x²−16)/(x−4) và x+4 có bằng nhau trên miền chung không?",
+        "correct_step": null,
+        "incorrect_step": "Kết luận không bằng vì hai tử khác bậc."
+      }
+    ]
+  },
+  {
+    "error_id": "TRIETTIEUSAI",
+    "name": "Triệt tiêu các số hạng trong tổng hoặc hiệu thay vì nhân tử chung.",
+    "description": "Triệt tiêu các số hạng trong tổng hoặc hiệu thay vì nhân tử chung.",
+    "applicable_problem_type_ids": [
+      "RUTGONPHANTHUC",
+      "NHANPHANTHUC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "RUTGONPHANTHUC",
+        "problem_example": "Rút gọn (x+2)/(x+3), với x ≠ −3.",
+        "correct_step": null,
+        "incorrect_step": "Gạch x ở tử và mẫu, được 2/3."
+      },
+      {
+        "problem_type_id": "NHANPHANTHUC",
+        "problem_example": "Nhân (x+2)/x với x/(x−2), trên miền xác định.",
+        "correct_step": null,
+        "incorrect_step": "Sau khi rút x, gạch x trong tổng và hiệu, được −1."
+      }
+    ]
+  },
+  {
+    "error_id": "QUENDKXD",
+    "name": "Bỏ qua toàn bộ hoặc một phần điều kiện xác định của biểu thức khi tìm miền xác định, biến đổi, tính giá trị hoặc kết luận nghiệm; không kể lỗi xét nhầm tử thay cho mẫu.",
+    "description": "Bỏ qua toàn bộ hoặc một phần điều kiện xác định của biểu thức khi tìm miền xác định, biến đổi, tính giá trị hoặc kết luận nghiệm; không kể lỗi xét nhầm tử thay cho mẫu.",
+    "applicable_problem_type_ids": [
+      "RUTGONPHANTHUC",
+      "TINHGIATRIPHANTHUCHOACBIEUTHUCPHANTHUCTAIGIATRICHOTRUOCCUABIEN",
+      "TIMGIATRICUABIENDEPHANTHUCBANG0",
+      "TIMDIEUKIENXACDINHCUAPHUONGTRINH",
+      "DOICHIEUDIEUKIENXACDINHVALOAINGHIEMKHONGTHOAMAN",
+      "TIMDIEUKIENXACDINHCUACANTHUCBACHAI"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "RUTGONPHANTHUC",
+        "problem_example": "Rút gọn (x²−16)/(x−4) trên miền xác định và nêu điều kiện.",
+        "correct_step": null,
+        "incorrect_step": "Rút gọn x+4 rồi ghi xác định với mọi x thực."
+      },
+      {
+        "problem_type_id": "TINHGIATRIPHANTHUCHOACBIEUTHUCPHANTHUCTAIGIATRICHOTRUOCCUABIEN",
+        "problem_example": "Tính (x²−16)/(x+4) tại x=−4.",
+        "correct_step": null,
+        "incorrect_step": "Rút gọn x−4, thay x=−4 được −8."
+      },
+      {
+        "problem_type_id": "TIMGIATRICUABIENDEPHANTHUCBANG0",
+        "problem_example": "Tìm x để (x−2)/(x−2) bằng 0.",
+        "correct_step": null,
+        "incorrect_step": "Cho tử bằng 0, kết luận x=2 dù mẫu bằng 0."
+      },
+      {
+        "problem_type_id": "TIMDIEUKIENXACDINHCUAPHUONGTRINH",
+        "problem_example": "Tìm ĐKXĐ của 1/[(x−2)(x+2)] = 3/(x+2).",
+        "correct_step": null,
+        "incorrect_step": "Chỉ nêu x≠−2, bỏ x≠2."
+      },
+      {
+        "problem_type_id": "TIMDIEUKIENXACDINHCUAPHUONGTRINH",
+        "problem_example": "Tìm ĐKXĐ của 1/(x²−9)=2/(x−3).",
+        "correct_step": null,
+        "incorrect_step": "Chỉ loại x=3, bỏ x=−3."
+      },
+      {
+        "problem_type_id": "DOICHIEUDIEUKIENXACDINHVALOAINGHIEMKHONGTHOAMAN",
+        "problem_example": "Giải (x²−16)/(x−4)=2·4.",
+        "correct_step": null,
+        "incorrect_step": "Rút gọn x+4=2·4, nhận x=4 dù bị loại."
+      },
+      {
+        "problem_type_id": "DOICHIEUDIEUKIENXACDINHVALOAINGHIEMKHONGTHOAMAN",
+        "problem_example": "Giải (x−2)/(x−2)=0.",
+        "correct_step": null,
+        "incorrect_step": "Cho tử bằng 0, lấy x=2 dù mẫu bằng 0."
+      },
+      {
+        "problem_type_id": "DOICHIEUDIEUKIENXACDINHVALOAINGHIEMKHONGTHOAMAN",
+        "problem_example": "Giải (x²−1)/(x−1)=x+1.",
+        "correct_step": null,
+        "incorrect_step": "Rút gọn hai vế bằng nhau, kết luận mọi số thực đều là nghiệm, kể cả x=1."
+      },
+      {
+        "problem_type_id": "TIMDIEUKIENXACDINHCUACANTHUCBACHAI",
+        "problem_example": "Tìm điều kiện để 1/√(x−2) xác định.",
+        "correct_step": null,
+        "incorrect_step": "Chỉ xét điều kiện dưới căn x−2≥0, quên điều kiện mẫu khác 0; kết luận x≥2."
+      }
+    ]
+  },
+  {
+    "error_id": "DOIDAUMOTPHAN",
+    "name": "Đổi dấu tử hoặc mẫu của phân thức mà không đổi dấu tương ứng để bảo toàn giá trị.",
+    "description": "Đổi dấu tử hoặc mẫu của phân thức mà không đổi dấu tương ứng để bảo toàn giá trị.",
+    "applicable_problem_type_ids": [
+      "DOIDAUTUTHUCVAMAUTHUC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "DOIDAUTUTHUCVAMAUTHUC",
+        "problem_example": "Viết 1/(x−2) với mẫu 2−x.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 1/(2−x)."
+      }
+    ]
+  },
+  {
+    "error_id": "DOIDAUTHUA",
+    "name": "Đổi dấu cả tử và mẫu nhưng thêm dấu âm trước phân thức, làm thay đổi giá trị.",
+    "description": "Đổi dấu cả tử và mẫu nhưng thêm dấu âm trước phân thức, làm thay đổi giá trị.",
+    "applicable_problem_type_ids": [
+      "DOIDAUTUTHUCVAMAUTHUC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "DOIDAUTUTHUCVAMAUTHUC",
+        "problem_example": "Viết (x−2)/(x−3) với tử 2−x và mẫu 3−x.",
+        "correct_step": null,
+        "incorrect_step": "Đổi dấu cả tử và mẫu rồi thêm dấu trừ trước phân thức: −(2−x)/(3−x)."
+      }
+    ]
+  },
+  {
+    "error_id": "CHIACHOZEROBANGZERO",
+    "name": "Cho rằng thương của một số khác 0 chia cho 0 bằng 0.",
+    "description": "Cho rằng thương của một số khác 0 chia cho 0 bằng 0.",
+    "applicable_problem_type_ids": [
+      "TINHGIATRIPHANTHUCHOACBIEUTHUCPHANTHUCTAIGIATRICHOTRUOCCUABIEN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHGIATRIPHANTHUCHOACBIEUTHUCPHANTHUCTAIGIATRICHOTRUOCCUABIEN",
+        "problem_example": "Tính (x+2)/(x−2) tại x=2.",
+        "correct_step": null,
+        "incorrect_step": "Thay x=2 được 4/0; áp dụng sai quy tắc cho rằng số khác 0 chia cho 0 bằng 0, kết luận giá trị bằng 0."
+      }
+    ]
+  },
+  {
+    "error_id": "PHANTHUCZEROXETMAU",
+    "name": "Cho mẫu thức bằng 0 thay vì tử thức khi tìm nghiệm của phân thức bằng 0.",
+    "description": "Cho mẫu thức bằng 0 thay vì tử thức khi tìm nghiệm của phân thức bằng 0.",
+    "applicable_problem_type_ids": [
+      "TIMGIATRICUABIENDEPHANTHUCBANG0"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TIMGIATRICUABIENDEPHANTHUCBANG0",
+        "problem_example": "Tìm x để (2x−10)/(x+1)=0.",
+        "correct_step": null,
+        "incorrect_step": "Cho mẫu bằng 0, lấy x=−1."
+      }
+    ]
+  },
+  {
+    "error_id": "CHIAANMATNGHIEM",
+    "name": "Chia hai vế cho biểu thức chứa ẩn mà không xét trường hợp biểu thức bằng 0.",
+    "description": "Chia hai vế cho biểu thức chứa ẩn mà không xét trường hợp biểu thức bằng 0.",
+    "applicable_problem_type_ids": [
+      "GIAIPHUONGTRINHDUADUOCVEDANGPHUONGTRINHTICH",
+      "GIAIPHUONGTRINHBACHAIKHUYETHESOC",
+      "TIMTOADOGIAODIEMCUAPARABOLVOIDUONGTHANGVANDUNG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "GIAIPHUONGTRINHDUADUOCVEDANGPHUONGTRINHTICH",
+        "problem_example": "Giải (x−2)²=4(x−2).",
+        "correct_step": null,
+        "incorrect_step": "Chia cho x−2, được x−2=4; chỉ lấy x=6."
+      },
+      {
+        "problem_type_id": "GIAIPHUONGTRINHDUADUOCVEDANGPHUONGTRINHTICH",
+        "problem_example": "Giải (x+1)(x−2)=3(x+1).",
+        "correct_step": null,
+        "incorrect_step": "Chia hai vế cho x+1, nhận x=5 và bỏ x=−1."
+      },
+      {
+        "problem_type_id": "GIAIPHUONGTRINHBACHAIKHUYETHESOC",
+        "problem_example": "Giải 2x²+10x=0.",
+        "correct_step": null,
+        "incorrect_step": "Chia cho 2x, chỉ lấy x=−5."
+      },
+      {
+        "problem_type_id": "GIAIPHUONGTRINHBACHAIKHUYETHESOC",
+        "problem_example": "Giải (1/2)x²−(3/4)x=0.",
+        "correct_step": null,
+        "incorrect_step": "Chia hai vế cho x, được x=3/2; bỏ nghiệm x=0."
+      },
+      {
+        "problem_type_id": "TIMTOADOGIAODIEMCUAPARABOLVOIDUONGTHANGVANDUNG",
+        "problem_example": "Tìm giao điểm y=2x² và y=2x.",
+        "correct_step": null,
+        "incorrect_step": "Chia cho 2x, chỉ lấy x=1; ghi (1;2), bỏ gốc tọa độ."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMTHUTUQUANHE",
+    "name": "Đổi thứ tự các thao tác trong quan hệ được mô tả bằng lời khi lập biểu thức, chẳng hạn cộng trước rồi nhân thay vì nhân trước rồi cộng.",
+    "description": "Đổi thứ tự các thao tác trong quan hệ được mô tả bằng lời khi lập biểu thức, chẳng hạn cộng trước rồi nhân thay vì nhân trước rồi cộng.",
+    "applicable_problem_type_ids": [
+      "GIAIBAITOANVESOBANGCACHLAPPHUONGTRINHBACNHAT"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "GIAIBAITOANVESOBANGCACHLAPPHUONGTRINHBACNHAT",
+        "problem_example": "Tổng hai số bằng 14. Số thứ hai bằng 4 lần số thứ nhất cộng 4. Tìm hai số.",
+        "correct_step": null,
+        "incorrect_step": "Gọi số thứ nhất x; nhầm “4 lần số thứ nhất cộng 4” thành “cộng 4 rồi nhân 4”, lập x+4(x+4)=14, được x=−2/5."
+      }
+    ]
+  },
+  {
+    "error_id": "QUENTHOIGIANTUOI",
+    "name": "Không cộng thời gian đã trôi qua vào tuổi khi lập phương trình.",
+    "description": "Không cộng thời gian đã trôi qua vào tuổi khi lập phương trình.",
+    "applicable_problem_type_ids": [
+      "GIAIBAITOANVETUOIBANGCACHLAPPHUONGTRINHBACNHAT"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "GIAIBAITOANVETUOIBANGCACHLAPPHUONGTRINHBACNHAT",
+        "problem_example": "Hiện nay bố hơn con 30 tuổi. Sau 2 năm tuổi bố gấp 3 lần tuổi con. Tìm tuổi con hiện nay.",
+        "correct_step": null,
+        "incorrect_step": "Lập x+30=3x, được 15 tuổi; bỏ qua 2 năm."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMTONGHIEUDAILUONG",
+    "name": "Dùng tổng thay cho hiệu hoặc ngược lại khi biểu diễn quan hệ giữa các đại lượng không thuộc công thức chuyển động chuyên biệt.",
+    "description": "Dùng tổng thay cho hiệu hoặc ngược lại khi biểu diễn quan hệ giữa các đại lượng không thuộc công thức chuyển động chuyên biệt.",
+    "applicable_problem_type_ids": [
+      "GIAIBAITOANVETUOIBANGCACHLAPPHUONGTRINHBACNHAT"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "GIAIBAITOANVETUOIBANGCACHLAPPHUONGTRINHBACNHAT",
+        "problem_example": "Mẹ hơn con 24 tuổi, hiện nay tuổi mẹ gấp 13 lần tuổi con. Tính tuổi con.",
+        "correct_step": null,
+        "incorrect_step": "Gọi tuổi con x, tuổi mẹ (13)x; lập (13)x+x=24 thay cho hiệu; x=12/7."
+      }
+    ]
+  },
+  {
+    "error_id": "CONGPHANSOCUNGTUGIU",
+    "name": "Cộng các phân số cùng tử bằng cách giữ nguyên tử và cộng các mẫu.",
+    "description": "Cộng các phân số cùng tử bằng cách giữ nguyên tử và cộng các mẫu.",
+    "applicable_problem_type_ids": [
+      "GIAIBAITOANCHUYENDONGBANGCACHLAPPHUONGTRINHBACNHAT"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "GIAIBAITOANCHUYENDONGBANGCACHLAPPHUONGTRINHBACNHAT",
+        "problem_example": "Đi từ A đến B với 40 km/h, về với 60 km/h. Tổng thời gian 10 giờ. Tìm AB bằng phương trình.",
+        "correct_step": null,
+        "incorrect_step": "Gọi AB=x. Lập đúng x/40+x/60=10 nhưng cộng sai hai phân số cùng tử thành x/(40+60)=10; được x=1000 km."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMTONGVATHANHPHAN",
+    "name": "Dùng tổng đại lượng thay cho phần còn lại khi biểu diễn một thành phần của tổng.",
+    "description": "Dùng tổng đại lượng thay cho phần còn lại khi biểu diễn một thành phần của tổng.",
+    "applicable_problem_type_ids": [
+      "GIAIBAITOANNANGSUATCONGVIECBANGCACHLAPPHUONGTRINHBACNHAT"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "GIAIBAITOANNANGSUATCONGVIECBANGCACHLAPPHUONGTRINHBACNHAT",
+        "problem_example": "Tổ làm 30 sản phẩm/ngày trong 2 ngày đầu, sau đó làm 40 sản phẩm/ngày. Tổng sản phẩm 180. Tính tổng số ngày.",
+        "correct_step": null,
+        "incorrect_step": "Gọi x là tổng số ngày. Dùng nhầm x thay cho x−2 ở chặng sau: 30·2+40x=180; kết luận 3 ngày."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMGOCPHANTRAM",
+    "name": "Tính phần trăm dựa trên đại lượng không phải giá trị gốc.",
+    "description": "Tính phần trăm dựa trên đại lượng không phải giá trị gốc.",
+    "applicable_problem_type_ids": [
+      "GIAIBAITOANPHANTRAMMUABANBANGCACHLAPPHUONGTRINHBACNHAT"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "GIAIBAITOANPHANTRAMMUABANBANGCACHLAPPHUONGTRINHBACNHAT",
+        "problem_example": "Sau khi giảm giá 20%, một món hàng còn 160 nghìn đồng. Tính giá ban đầu.",
+        "correct_step": null,
+        "incorrect_step": "Lấy 160 × 1,2 = 192 nghìn đồng."
+      },
+      {
+        "problem_type_id": "GIAIBAITOANPHANTRAMMUABANBANGCACHLAPPHUONGTRINHBACNHAT",
+        "problem_example": "Sau khi tăng 10%, giá một món đồ là 220 nghìn đồng. Tìm giá cũ.",
+        "correct_step": null,
+        "incorrect_step": "Lấy giá mới giảm 10%: 220·0,9=198 nghìn đồng."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMCHUVIVOINUACHUVI",
+    "name": "Coi chu vi hình chữ nhật bằng tổng chiều dài và chiều rộng thay vì hai lần tổng đó.",
+    "description": "Coi chu vi hình chữ nhật bằng tổng chiều dài và chiều rộng thay vì hai lần tổng đó.",
+    "applicable_problem_type_ids": [
+      "GIAIBAITOANCODAILUONGHINHHOCBANGCACHLAPPHUONGTRINHBACNHAT",
+      "BAITOANCODAILUONGHINHHOC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "GIAIBAITOANCODAILUONGHINHHOCBANGCACHLAPPHUONGTRINHBACNHAT",
+        "problem_example": "Hình chữ nhật có chu vi 16 cm, chiều dài hơn chiều rộng 4 cm. Tìm hai kích thước.",
+        "correct_step": null,
+        "incorrect_step": "Gọi rộng x, dài x+4; lập 2x+4=16, được x=6."
+      },
+      {
+        "problem_type_id": "BAITOANCODAILUONGHINHHOC",
+        "problem_example": "Hình chữ nhật có chu vi 16 cm, chiều dài gấp 3 lần chiều rộng. Tìm chiều dài và rộng.",
+        "correct_step": null,
+        "incorrect_step": "Lập x+y=16, x=3y; được dài 12, rộng 4."
+      },
+      {
+        "problem_type_id": "BAITOANCODAILUONGHINHHOC",
+        "problem_example": "Hình chữ nhật có chu vi 20 cm, dài hơn rộng 6 cm. Tìm kích thước bằng hệ.",
+        "correct_step": null,
+        "incorrect_step": "Lập x+y=20, x−y=6, bỏ chia chu vi cho 2."
+      }
+    ]
+  },
+  {
+    "error_id": "BODAUHESO",
+    "name": "Bỏ dấu âm khi đọc hoặc xác định giá trị của hệ số.",
+    "description": "Bỏ dấu âm khi đọc hoặc xác định giá trị của hệ số.",
+    "applicable_problem_type_ids": [
+      "XACDINHCACHESOCUAPHUONGTRINHBACHAI",
+      "TINHTONGVATICHHAINGHIEMTHEODINHLIVIETEKHICONGHIEMTHUC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "XACDINHCACHESOCUAPHUONGTRINHBACHAI",
+        "problem_example": "Xác định a,b,c của phương trình 2x² − 3x + 5 = 0.",
+        "correct_step": null,
+        "incorrect_step": "Ghi a=2, b=3, c=5, bỏ dấu âm của hệ số b."
+      },
+      {
+        "problem_type_id": "TINHTONGVATICHHAINGHIEMTHEODINHLIVIETEKHICONGHIEMTHUC",
+        "problem_example": "Tính tổng và tích hai nghiệm của −2x²+3x+2=0.",
+        "correct_step": null,
+        "incorrect_step": "Đọc nhầm a=2 thay vì −2 (b=3, c=2); áp dụng hệ thức Viète với các hệ số đã đọc, được S=−3/2, P=1."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMDELTABANGZERO",
+    "name": "Nhầm trường hợp biệt thức bằng 0 với vô nghiệm.",
+    "description": "Nhầm trường hợp biệt thức bằng 0 với vô nghiệm.",
+    "applicable_problem_type_ids": [
+      "TINHBIETTHUCDELTAVAXACDINHSONGHIEM"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHBIETTHUCDELTAVAXACDINHSONGHIEM",
+        "problem_example": "Tính Δ và số nghiệm thực của x²−4x+4=0.",
+        "correct_step": null,
+        "incorrect_step": "Δ=0 nhưng kết luận phương trình vô nghiệm."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMDELTAAM",
+    "name": "Kết luận phương trình bậc hai có nghiệm thực dù biệt thức delta âm.",
+    "description": "Kết luận phương trình bậc hai có nghiệm thực dù biệt thức delta âm.",
+    "applicable_problem_type_ids": [
+      "TINHBIETTHUCDELTAVAXACDINHSONGHIEM",
+      "TIMHAISOBIETTONGVATICH"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHBIETTHUCDELTAVAXACDINHSONGHIEM",
+        "problem_example": "Tính Δ và số nghiệm thực của x²+2x+5=0.",
+        "correct_step": null,
+        "incorrect_step": "Δ=−16 nhưng kết luận phương trình có hai nghiệm thực."
+      },
+      {
+        "problem_type_id": "TIMHAISOBIETTONGVATICH",
+        "problem_example": "Tìm hai số thực có tổng 10 và tích 26.",
+        "correct_step": null,
+        "incorrect_step": "Lập phương trình t²−10t+26=0, tính Δ=−4 nhưng vẫn kết luận phương trình có nghiệm thực nên tồn tại hai số thực thỏa mãn yêu cầu."
+      }
+    ]
+  },
+  {
+    "error_id": "SAIDAUCONGTHUCDELTA",
+    "name": "Dùng phép cộng thay cho phép trừ trong công thức Δ=b²−4ac.",
+    "description": "Dùng phép cộng thay cho phép trừ trong công thức Δ=b²−4ac.",
+    "applicable_problem_type_ids": [
+      "GIAIPHUONGTRINHBACHAIBANGCONGTHUCNGHIEM"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "GIAIPHUONGTRINHBACHAIBANGCONGTHUCNGHIEM",
+        "problem_example": "Giải x² − 10x + 9=0 bằng công thức nghiệm.",
+        "correct_step": null,
+        "incorrect_step": "Xác định đúng a=1, b=−10, c=9 nhưng dùng Δ=b²+4ac=136; nhận x=5±√34."
+      }
+    ]
+  },
+  {
+    "error_id": "CONGTHUCNGHIEMSAIDAUB",
+    "name": "Dùng b thay vì −b trong tử của công thức nghiệm phương trình bậc hai.",
+    "description": "Dùng b thay vì −b trong tử của công thức nghiệm phương trình bậc hai.",
+    "applicable_problem_type_ids": [
+      "GIAIPHUONGTRINHBACHAIBANGCONGTHUCNGHIEM"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "GIAIPHUONGTRINHBACHAIBANGCONGTHUCNGHIEM",
+        "problem_example": "Giải x² − 10x + 9=0 bằng công thức nghiệm.",
+        "correct_step": null,
+        "incorrect_step": "Δ=(8)²; x=[−10±8]/2, được x=−1 hoặc −9."
+      }
+    ]
+  },
+  {
+    "error_id": "QUENCANTRONGCONGTHUCNGHIEM",
+    "name": "Dùng Δ thay vì √Δ trong công thức nghiệm phương trình bậc hai.",
+    "description": "Dùng Δ thay vì √Δ trong công thức nghiệm phương trình bậc hai.",
+    "applicable_problem_type_ids": [
+      "GIAIPHUONGTRINHBACHAIBANGCONGTHUCNGHIEM"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "GIAIPHUONGTRINHBACHAIBANGCONGTHUCNGHIEM",
+        "problem_example": "Giải x²−2x−1=0 bằng công thức nghiệm.",
+        "correct_step": null,
+        "incorrect_step": "Tính Δ=8 rồi ghi x=(2±8)/2=5 hoặc −3."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMBPHAYVOIB",
+    "name": "Dùng b thay cho b′=b/2 khi tính biệt thức thu gọn hoặc áp dụng công thức nghiệm thu gọn.",
+    "description": "Dùng b thay cho b′=b/2 khi tính biệt thức thu gọn hoặc áp dụng công thức nghiệm thu gọn.",
+    "applicable_problem_type_ids": [
+      "GIAIPHUONGTRINHBACHAIBANGCONGTHUCNGHIEMTHUGON"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "GIAIPHUONGTRINHBACHAIBANGCONGTHUCNGHIEMTHUGON",
+        "problem_example": "Giải 2x²−12x+18=0 bằng Δ′.",
+        "correct_step": null,
+        "incorrect_step": "Lấy b′=−12, Δ′=144−36=108; kết luận hai nghiệm phân biệt."
+      },
+      {
+        "problem_type_id": "GIAIPHUONGTRINHBACHAIBANGCONGTHUCNGHIEMTHUGON",
+        "problem_example": "Giải x² − 10x + 24=0 bằng Δ′.",
+        "correct_step": null,
+        "incorrect_step": "Lấy b′=−10 thay vì −5; Δ′=100−24=76; dùng công thức nghiệm thu gọn, nhận x=10±√76."
+      }
+    ]
+  },
+  {
+    "error_id": "VIETETHIEUHESOA",
+    "name": "Bỏ hệ số a ở mẫu của hệ thức tổng hoặc tích hai nghiệm theo Viète.",
+    "description": "Bỏ hệ số a ở mẫu của hệ thức tổng hoặc tích hai nghiệm theo Viète.",
+    "applicable_problem_type_ids": [
+      "TINHTONGVATICHHAINGHIEMTHEODINHLIVIETEKHICONGHIEMTHUC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHTONGVATICHHAINGHIEMTHEODINHLIVIETEKHICONGHIEMTHUC",
+        "problem_example": "Cho phương trình 3x²−12x+9=0. Tìm tổng, tích hai nghiệm.",
+        "correct_step": null,
+        "incorrect_step": "Tính tổng sai S=−b=12 vì quên chia cho a; tính tích đúng P=c/a=3."
+      }
+    ]
+  },
+  {
+    "error_id": "VIETESAIDAU",
+    "name": "Dùng b/a thay vì −b/a khi tính hoặc nhẩm tổng hai nghiệm theo Viète.",
+    "description": "Dùng b/a thay vì −b/a khi tính hoặc nhẩm tổng hai nghiệm theo Viète.",
+    "applicable_problem_type_ids": [
+      "TINHTONGVATICHHAINGHIEMTHEODINHLIVIETEKHICONGHIEMTHUC",
+      "NHAMNGHIEMBANGDINHLIVIETE"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHTONGVATICHHAINGHIEMTHEODINHLIVIETEKHICONGHIEMTHUC",
+        "problem_example": "Tính tổng và tích nghiệm của 2x² − 10x + 12=0.",
+        "correct_step": null,
+        "incorrect_step": "S=b/a=−5; P=c/a=6."
+      },
+      {
+        "problem_type_id": "NHAMNGHIEMBANGDINHLIVIETE",
+        "problem_example": "Nhẩm nghiệm x² + 10x + 9=0.",
+        "correct_step": null,
+        "incorrect_step": "Chọn 1 và 9 vì tổng bằng 10 và tích bằng 9."
+      },
+      {
+        "problem_type_id": "NHAMNGHIEMBANGDINHLIVIETE",
+        "problem_example": "Nhẩm nghiệm x²−1x−2=0.",
+        "correct_step": null,
+        "incorrect_step": "Chọn x=1 hoặc x=−2 do nhầm dấu tổng nghiệm."
+      }
+    ]
+  },
+  {
+    "error_id": "VIETENGUOCSAIDAU",
+    "name": "Dùng t²+St+P=0 thay vì t²−St+P=0 khi lập phương trình từ tổng S và tích P của hai nghiệm.",
+    "description": "Dùng t²+St+P=0 thay vì t²−St+P=0 khi lập phương trình từ tổng S và tích P của hai nghiệm.",
+    "applicable_problem_type_ids": [
+      "TIMHAISOBIETTONGVATICH"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TIMHAISOBIETTONGVATICH",
+        "problem_example": "Tìm hai số thực có tổng 10 và tích 21.",
+        "correct_step": null,
+        "incorrect_step": "Lập t²+10t+21=0, được hai số −7 và −3."
+      },
+      {
+        "problem_type_id": "TIMHAISOBIETTONGVATICH",
+        "problem_example": "Tìm hai số thực có tổng −6 và tích 9.",
+        "correct_step": null,
+        "incorrect_step": "Lập t²−6t+9=0, nhận hai số 3 và 3."
+      }
+    ]
+  },
+  {
+    "error_id": "QUENDIEUKIENAN",
+    "name": "Nhận nghiệm đại số không thỏa điều kiện thực tế của đại lượng cần tìm.",
+    "description": "Nhận nghiệm đại số không thỏa điều kiện thực tế của đại lượng cần tìm.",
+    "applicable_problem_type_ids": [
+      "GIAIBAITOANTHUCTEBANGCACHLAPPHUONGTRINHBACHAI"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "GIAIBAITOANTHUCTEBANGCACHLAPPHUONGTRINHBACHAI",
+        "problem_example": "Hình chữ nhật có chiều dài hơn chiều rộng 3 cm, diện tích 10 cm². Tìm kích thước.",
+        "correct_step": null,
+        "incorrect_step": "Giải x(x+3)=10, giữ cả chiều rộng x=2 và x=−5."
+      },
+      {
+        "problem_type_id": "GIAIBAITOANTHUCTEBANGCACHLAPPHUONGTRINHBACHAI",
+        "problem_example": "Tích hai số tự nhiên liên tiếp bằng 12. Tìm hai số.",
+        "correct_step": null,
+        "incorrect_step": "Giải x(x+1)=12, giữ cặp −4, −3 dù yêu cầu số tự nhiên."
+      }
+    ]
+  },
+  {
+    "error_id": "THAYTHIEUAN",
+    "name": "Bỏ một số hạng chứa biến khi thay giá trị các biến để kiểm tra nghiệm.",
+    "description": "Bỏ một số hạng chứa biến khi thay giá trị các biến để kiểm tra nghiệm.",
+    "applicable_problem_type_ids": [
+      "KIEMTRACAPSOCOLANGHIEMCUAPHUONGTRINHBACNHATHAIANHAYKHONG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "KIEMTRACAPSOCOLANGHIEMCUAPHUONGTRINHBACNHATHAIANHAYKHONG",
+        "problem_example": "Kiểm tra cặp (2;2) có thỏa 2x+3y=10 không.",
+        "correct_step": null,
+        "incorrect_step": "Bỏ số hạng 3y, chỉ tính 2·2=4; kết luận không thỏa."
+      }
+    ]
+  },
+  {
+    "error_id": "KIEMTRAMOTPHUONGTRINH",
+    "name": "Chỉ kiểm tra một phương trình trong hệ rồi kết luận nghiệm của cả hệ.",
+    "description": "Chỉ kiểm tra một phương trình trong hệ rồi kết luận nghiệm của cả hệ.",
+    "applicable_problem_type_ids": [
+      "KIEMTRACAPSOCOLANGHIEMCUAHEPHUONGTRINHHAYKHONG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "KIEMTRACAPSOCOLANGHIEMCUAHEPHUONGTRINHHAYKHONG",
+        "problem_example": "Kiểm tra (2;2) có là nghiệm hệ x+y=4; x−y=3 không.",
+        "correct_step": null,
+        "incorrect_step": "Thỏa x+y=4 nên kết luận cặp (2;2) là nghiệm hệ."
+      }
+    ]
+  },
+  {
+    "error_id": "DAONGUOCTILE",
+    "name": "Đảo vai trò hai đại lượng trong quan hệ gấp hoặc tỉ lệ được cho.",
+    "description": "Đảo vai trò hai đại lượng trong quan hệ gấp hoặc tỉ lệ được cho.",
+    "applicable_problem_type_ids": [
+      "BAITOANTIMHAISO",
+      "BAITOANNANGSUATVACONGVIECCHUNGRIENG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "BAITOANTIMHAISO",
+        "problem_example": "Tổng hai số là 10; số lớn gấp 4 lần số nhỏ. Tìm hai số bằng hệ.",
+        "correct_step": null,
+        "incorrect_step": "Gọi x lớn, y nhỏ, lập x+y=10, y=4x; kết luận số lớn 2, số nhỏ 8."
+      },
+      {
+        "problem_type_id": "BAITOANNANGSUATVACONGVIECCHUNGRIENG",
+        "problem_example": "Hai tổ cùng làm 20 sản phẩm/giờ; tổ A làm gấp 4 lần tổ B. Tìm năng suất từng tổ.",
+        "correct_step": null,
+        "incorrect_step": "Lập a+b=20, b=4a; kết luận A=4, B=16 sản phẩm/giờ."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMHIEUTUOITHAYDOI",
+    "name": "Cho rằng hiệu số tuổi của hai người thay đổi theo thời gian mặc dù cả hai cùng tăng tuổi như nhau.",
+    "description": "Cho rằng hiệu số tuổi của hai người thay đổi theo thời gian mặc dù cả hai cùng tăng tuổi như nhau.",
+    "applicable_problem_type_ids": [
+      "BAITOANVETUOI"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "BAITOANVETUOI",
+        "problem_example": "Tổng tuổi bố và con là 36. Sau 4 năm bố vẫn hơn con 28 tuổi. Tính tuổi hiện nay.",
+        "correct_step": null,
+        "incorrect_step": "Lấy hiệu tuổi hiện tại là 28−4=24, suy ra tuổi bố 30, con 6."
+      }
+    ]
+  },
+  {
+    "error_id": "DAOCHIEUHIEUDAILUONG",
+    "name": "Đảo thứ tự hai đại lượng trong hiệu khi lập mô hình toán học.",
+    "description": "Đảo thứ tự hai đại lượng trong hiệu khi lập mô hình toán học.",
+    "applicable_problem_type_ids": [
+      "BAITOANVETUOI"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "BAITOANVETUOI",
+        "problem_example": "Tổng tuổi hai người là 34. Người lớn hơn người nhỏ 24 tuổi. Tìm tuổi bằng hệ.",
+        "correct_step": null,
+        "incorrect_step": "Đặt tuổi lớn x, nhỏ y nhưng lập x+y=34, y−x=24; được x=5, y=29."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMHESODAILUONG",
+    "name": "Gán hệ số, số lượng hoặc đơn giá của đại lượng này cho đại lượng khác khi lập biểu thức.",
+    "description": "Gán hệ số, số lượng hoặc đơn giá của đại lượng này cho đại lượng khác khi lập biểu thức.",
+    "applicable_problem_type_ids": [
+      "BAITOANMUABANGIATIENVASOLUONG"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "BAITOANMUABANGIATIENVASOLUONG",
+        "problem_example": "Mua 2 bút và 3 vở hết 19 nghìn; 3 bút và 1 vở hết 11 nghìn. Tìm giá mỗi loại.",
+        "correct_step": null,
+        "incorrect_step": "Gọi x là giá bút, y là giá vở nhưng lập 3x+2y=19 và 3x+y=11."
+      },
+      {
+        "problem_type_id": "BAITOANMUABANGIATIENVASOLUONG",
+        "problem_example": "Vé người lớn 20 nghìn, vé trẻ em 10 nghìn. Có 12 vé, thu 200 nghìn. Tìm số vé mỗi loại.",
+        "correct_step": null,
+        "incorrect_step": "Gọi x vé lớn, y vé trẻ em; lập x+y=12, 10x+20y=200, nhầm giá vé; kết luận 4 vé lớn và 8 vé trẻ em."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMCANBACHAISOHOC",
+    "name": "Nhầm căn bậc hai số học không âm với cả hai căn bậc hai.",
+    "description": "Nhầm căn bậc hai số học không âm với cả hai căn bậc hai.",
+    "applicable_problem_type_ids": [
+      "TINHCANBACHAISOHOC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHCANBACHAISOHOC",
+        "problem_example": "Tính căn bậc hai số học √16.",
+        "correct_step": null,
+        "incorrect_step": "√16=±4."
+      },
+      {
+        "problem_type_id": "TINHCANBACHAISOHOC",
+        "problem_example": "Tính √(16/16).",
+        "correct_step": null,
+        "incorrect_step": "Ghi ±1."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMCANZERO",
+    "name": "Cho rằng căn của số 0 không xác định.",
+    "description": "Cho rằng căn của số 0 không xác định.",
+    "applicable_problem_type_ids": [
+      "TINHCANBACHAISOHOC",
+      "TINHCANBACBACUASODUONGSOAMVASO0"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHCANBACHAISOHOC",
+        "problem_example": "Tính √0.",
+        "correct_step": null,
+        "incorrect_step": "Nhầm căn bậc hai số học chỉ tồn tại với số dương nên kết luận không xác định."
+      },
+      {
+        "problem_type_id": "TINHCANBACBACUASODUONGSOAMVASO0",
+        "problem_example": "Tính ∛0.",
+        "correct_step": null,
+        "incorrect_step": "Kết luận không xác định vì nhầm căn bậc ba chỉ tồn tại với số khác 0."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMBINHPHUONGKHONGAM",
+    "name": "Kết luận bất đẳng thức A²≥−a với a>0 vô nghiệm vì vế phải âm, thay vì nhận ra bất đẳng thức luôn đúng trên miền xác định.",
+    "description": "Kết luận bất đẳng thức A²≥−a với a>0 vô nghiệm vì vế phải âm, thay vì nhận ra bất đẳng thức luôn đúng trên miền xác định.",
+    "applicable_problem_type_ids": [
+      "TIMDIEUKIENXACDINHCUACANTHUCBACHAI"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TIMDIEUKIENXACDINHCUACANTHUCBACHAI",
+        "problem_example": "Tìm ĐKXĐ của √(x²+1), x thực.",
+        "correct_step": null,
+        "incorrect_step": "Lập đúng x²≥−1 nhưng cho rằng bình phương không thể lớn hơn hoặc bằng số âm, kết luận vô nghiệm."
+      }
+    ]
+  },
+  {
+    "error_id": "CANCUABINHPHUONGBOGTTD",
+    "name": "Dùng trực tiếp √(A²)=A mà không xét giá trị tuyệt đối của A.",
+    "description": "Dùng trực tiếp √(A²)=A mà không xét giá trị tuyệt đối của A.",
+    "applicable_problem_type_ids": [
+      "TINHCANBACHAICUAMOTBINHPHUONGAA",
+      "TINHGIATRIBIEUTHUCCHUACANTAIGIATRICHOTRUOCCUABIEN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHCANBACHAICUAMOTBINHPHUONGAA",
+        "problem_example": "Tính √((−2)²).",
+        "correct_step": null,
+        "incorrect_step": "Ghi −2 vì cho rằng √(A²)=A với mọi A."
+      },
+      {
+        "problem_type_id": "TINHGIATRIBIEUTHUCCHUACANTAIGIATRICHOTRUOCCUABIEN",
+        "problem_example": "Tính √((x−2)²) tại x=-1.",
+        "correct_step": null,
+        "incorrect_step": "Bỏ căn và bình phương, ghi x−2=−3."
+      },
+      {
+        "problem_type_id": "TINHGIATRIBIEUTHUCCHUACANTAIGIATRICHOTRUOCCUABIEN",
+        "problem_example": "Tính √((x−3)²) tại x=0.",
+        "correct_step": null,
+        "incorrect_step": "Bỏ căn và bình phương, ghi x−3=−3."
+      },
+      {
+        "problem_type_id": "TINHGIATRIBIEUTHUCCHUACANTAIGIATRICHOTRUOCCUABIEN",
+        "problem_example": "Tính √(x²+10x+25) tại x=−7.",
+        "correct_step": null,
+        "incorrect_step": "Nhận đúng x²+10x+25=(x+5)² nhưng dùng √((x+5)²)=x+5; thay x=−7 được −2."
+      }
+    ]
+  },
+  {
+    "error_id": "CANTICHTHANHTONG",
+    "name": "Nhầm căn của tích với tổng các căn.",
+    "description": "Nhầm căn của tích với tổng các căn.",
+    "applicable_problem_type_ids": [
+      "APDUNGQUYTACCANBACHAICUAMOTTICH"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "APDUNGQUYTACCANBACHAICUAMOTTICH",
+        "problem_example": "Tính √(16·9).",
+        "correct_step": null,
+        "incorrect_step": "Ghi √16+√9=7."
+      },
+      {
+        "problem_type_id": "APDUNGQUYTACCANBACHAICUAMOTTICH",
+        "problem_example": "Tính √(4·16·3).",
+        "correct_step": null,
+        "incorrect_step": "Ghi 2+4+√3."
+      }
+    ]
+  },
+  {
+    "error_id": "CANTHUONGTHANHHIEU",
+    "name": "Biến căn bậc hai của một thương hoặc thương của hai căn thành hiệu của hai căn tương ứng.",
+    "description": "Biến căn bậc hai của một thương hoặc thương của hai căn thành hiệu của hai căn tương ứng.",
+    "applicable_problem_type_ids": [
+      "APDUNGQUYTACCANBACHAICUAMOTTHUONG",
+      "NHANCHIACACBIEUTHUCCHUACANBACHAI"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "APDUNGQUYTACCANBACHAICUAMOTTHUONG",
+        "problem_example": "Tính √(16/9).",
+        "correct_step": null,
+        "incorrect_step": "Ghi √16−√9=1."
+      },
+      {
+        "problem_type_id": "NHANCHIACACBIEUTHUCCHUACANBACHAI",
+        "problem_example": "Tính (2√6)/(2√3).",
+        "correct_step": null,
+        "incorrect_step": "Ghi (2/2)(√6−√3)."
+      }
+    ]
+  },
+  {
+    "error_id": "DUATHUASORASAI",
+    "name": "Đưa thừa số ra ngoài căn mà không lấy căn của thừa số chính phương.",
+    "description": "Đưa thừa số ra ngoài căn mà không lấy căn của thừa số chính phương.",
+    "applicable_problem_type_ids": [
+      "DUATHUASORANGOAIDAUCAN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "DUATHUASORANGOAIDAUCAN",
+        "problem_example": "Đưa thừa số ra ngoài căn: √(162).",
+        "correct_step": null,
+        "incorrect_step": "Ghi 81√2."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMCANTICHVOITHUONG",
+    "name": "Nhầm căn của tích với căn của thương.",
+    "description": "Nhầm căn của tích với căn của thương.",
+    "applicable_problem_type_ids": [
+      "DUATHUASORANGOAIDAUCAN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "DUATHUASORANGOAIDAUCAN",
+        "problem_example": "Đưa thừa số ra ngoài căn: √(162).",
+        "correct_step": null,
+        "incorrect_step": "Tách căn thành √(81)/√2, ghi 9/√2."
+      }
+    ]
+  },
+  {
+    "error_id": "DUATHUASOVAOSAI",
+    "name": "Đưa thừa số vào căn mà không bình phương thừa số.",
+    "description": "Đưa thừa số vào căn mà không bình phương thừa số.",
+    "applicable_problem_type_ids": [
+      "DUATHUASOKHONGAMVAOTRONGDAUCAN",
+      "SOSANHCACBIEUTHUCCHUACANBACHAI"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "DUATHUASOKHONGAMVAOTRONGDAUCAN",
+        "problem_example": "Đưa 10 vào dấu căn trong biểu thức 10√5.",
+        "correct_step": null,
+        "incorrect_step": "Ghi √50."
+      },
+      {
+        "problem_type_id": "DUATHUASOKHONGAMVAOTRONGDAUCAN",
+        "problem_example": "Đưa thừa số vào căn trong a√2, với a≥0.",
+        "correct_step": null,
+        "incorrect_step": "Ghi √(2a) thay vì bình phương a."
+      },
+      {
+        "problem_type_id": "SOSANHCACBIEUTHUCCHUACANBACHAI",
+        "problem_example": "So sánh 2√2 và √(5).",
+        "correct_step": null,
+        "incorrect_step": "Coi 2√2=√4, từ đó kết luận 2√2<√(5)."
+      }
+    ]
+  },
+  {
+    "error_id": "CONGTRUCANSAI",
+    "name": "Gộp các biểu thức lấy căn bằng phép cộng hoặc trừ dưới một dấu căn khi cộng hoặc trừ các căn bậc hai.",
+    "description": "Gộp các biểu thức lấy căn bằng phép cộng hoặc trừ dưới một dấu căn khi cộng hoặc trừ các căn bậc hai.",
+    "applicable_problem_type_ids": [
+      "CONGTRUCACBIEUTHUCCHUACANBACHAI",
+      "RUTGONBIEUTHUCCHUACANBACHAI"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "CONGTRUCACBIEUTHUCCHUACANBACHAI",
+        "problem_example": "Tính 2√2 + 3√2.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 5√4 = 10."
+      },
+      {
+        "problem_type_id": "CONGTRUCACBIEUTHUCCHUACANBACHAI",
+        "problem_example": "Tính √(162)+√8.",
+        "correct_step": null,
+        "incorrect_step": "Cộng dưới căn: √(170)."
+      },
+      {
+        "problem_type_id": "RUTGONBIEUTHUCCHUACANBACHAI",
+        "problem_example": "Rút gọn √(162) − √8.",
+        "correct_step": null,
+        "incorrect_step": "Gộp dưới một dấu căn: √(162−8)."
+      }
+    ]
+  },
+  {
+    "error_id": "NHANCANSAI",
+    "name": "Cộng biểu thức dưới căn thay vì nhân khi nhân hai căn.",
+    "description": "Cộng biểu thức dưới căn thay vì nhân khi nhân hai căn.",
+    "applicable_problem_type_ids": [
+      "NHANCHIACACBIEUTHUCCHUACANBACHAI"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "NHANCHIACACBIEUTHUCCHUACANBACHAI",
+        "problem_example": "Tính (2√2)(3√3).",
+        "correct_step": null,
+        "incorrect_step": "Ghi 6√5 thay cho căn của tích 2·3."
+      }
+    ]
+  },
+  {
+    "error_id": "CANTHUONGQUENCANMAU",
+    "name": "Chỉ lấy căn bậc hai của tử mà giữ nguyên mẫu khi tính căn bậc hai của một thương.",
+    "description": "Chỉ lấy căn bậc hai của tử mà giữ nguyên mẫu khi tính căn bậc hai của một thương.",
+    "applicable_problem_type_ids": [
+      "KHUMAUCUABIEUTHUCLAYCAN"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "KHUMAUCUABIEUTHUCLAYCAN",
+        "problem_example": "Khử mẫu của biểu thức lấy căn √(2/16).",
+        "correct_step": null,
+        "incorrect_step": "Ghi √2/16."
+      },
+      {
+        "problem_type_id": "KHUMAUCUABIEUTHUCLAYCAN",
+        "problem_example": "Khử mẫu của biểu thức lấy căn √(3/2).",
+        "correct_step": null,
+        "incorrect_step": "Ghi √3/2, không lấy căn của mẫu."
+      }
+    ]
+  },
+  {
+    "error_id": "SAIDAUCANBACBA",
+    "name": "Ghi căn bậc ba của một số âm thành số dương.",
+    "description": "Ghi căn bậc ba của một số âm thành số dương.",
+    "applicable_problem_type_ids": [
+      "TINHCANBACBACUASODUONGSOAMVASO0",
+      "TINHGIATRIBIEUTHUCCHUACANBACBA"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHCANBACBACUASODUONGSOAMVASO0",
+        "problem_example": "Tính căn bậc ba ∛(−125).",
+        "correct_step": null,
+        "incorrect_step": "Ghi ∛(−125)=5."
+      },
+      {
+        "problem_type_id": "TINHGIATRIBIEUTHUCCHUACANBACBA",
+        "problem_example": "Tính ∛(125) + ∛(−8).",
+        "correct_step": null,
+        "incorrect_step": "Ghi 5+2=7."
+      },
+      {
+        "problem_type_id": "TINHGIATRIBIEUTHUCCHUACANBACBA",
+        "problem_example": "Tính ∛(−125)·∛8.",
+        "correct_step": null,
+        "incorrect_step": "Ghi 5·2=10."
+      }
+    ]
+  },
+  {
+    "error_id": "CANBACBACOHAIGIATRI",
+    "name": "Cho rằng căn bậc ba của một số khác 0 có hai giá trị đối nhau.",
+    "description": "Cho rằng căn bậc ba của một số khác 0 có hai giá trị đối nhau.",
+    "applicable_problem_type_ids": [
+      "TINHCANBACBACUASODUONGSOAMVASO0"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TINHCANBACBACUASODUONGSOAMVASO0",
+        "problem_example": "Tính ∛(125/8).",
+        "correct_step": null,
+        "incorrect_step": "Ghi ±5/2."
+      }
+    ]
+  },
+  {
+    "error_id": "QUENBINHPHUONGX",
+    "name": "Bỏ phép bình phương biến khi thay giá trị hoặc biến đổi công thức chứa bình phương.",
+    "description": "Bỏ phép bình phương biến khi thay giá trị hoặc biến đổi công thức chứa bình phương.",
+    "applicable_problem_type_ids": [
+      "XACDINHHESOACUAHAMSOKHIBIETMOTDIEMKHACGOCTOADOTHUOCDOTHI",
+      "TINHGIATRIYKHIBIETX",
+      "KIEMTRADIEMCOTHUOCDOTHIHAMSOHAYKHONG",
+      "XACDINHCACDIEMDEVEDOTHIPARABOL",
+      "VANDUNGHAMSOYAXVAOBAITOANTHUCTE"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "XACDINHHESOACUAHAMSOKHIBIETMOTDIEMKHACGOCTOADOTHUOCDOTHI",
+        "problem_example": "Đồ thị y=ax² đi qua (2;12). Tìm a.",
+        "correct_step": null,
+        "incorrect_step": "a=12/2=6."
+      },
+      {
+        "problem_type_id": "TINHGIATRIYKHIBIETX",
+        "problem_example": "Cho y=−2x². Tính y khi x=1/2.",
+        "correct_step": null,
+        "incorrect_step": "Ghi y=−2/2."
+      },
+      {
+        "problem_type_id": "KIEMTRADIEMCOTHUOCDOTHIHAMSOHAYKHONG",
+        "problem_example": "Điểm (2;10) có thuộc đồ thị y=5x² không?",
+        "correct_step": null,
+        "incorrect_step": "Tính 5·2=10, kết luận thuộc đồ thị."
+      },
+      {
+        "problem_type_id": "XACDINHCACDIEMDEVEDOTHIPARABOL",
+        "problem_example": "Tìm điểm trên đồ thị y=2x² có hoành độ 1/2 và −1/2.",
+        "correct_step": null,
+        "incorrect_step": "Ghi (1/2;1) và (−1/2;-1)."
+      },
+      {
+        "problem_type_id": "VANDUNGHAMSOYAXVAOBAITOANTHUCTE",
+        "problem_example": "Quãng đường rơi theo mô hình s=2t² (m). Sau 3 giây, quãng đường bằng bao nhiêu?",
+        "correct_step": null,
+        "incorrect_step": "Ghi s=2·3=6 m."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMBINHPHUONGZERO",
+    "name": "Cho rằng bình phương của mọi số luôn lớn hơn 0.",
+    "description": "Cho rằng bình phương của mọi số luôn lớn hơn 0.",
+    "applicable_problem_type_ids": [
+      "TIMGIATRIXKHIBIETY"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "TIMGIATRIXKHIBIETY",
+        "problem_example": "Cho y=−3x². Tìm x khi y=0.",
+        "correct_step": null,
+        "incorrect_step": "Kết luận không có x vì cho rằng bình phương luôn dương."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMTRUCDOIXUNG",
+    "name": "Nhầm trục hoành với trục tung khi xác định trục đối xứng.",
+    "description": "Nhầm trục hoành với trục tung khi xác định trục đối xứng.",
+    "applicable_problem_type_ids": [
+      "XACDINHCHIEUMOVATRUCDOIXUNGCUAPARABOL"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "XACDINHCHIEUMOVATRUCDOIXUNGCUAPARABOL",
+        "problem_example": "Cho parabol y=2x². Xác định chiều mở và trục đối xứng.",
+        "correct_step": null,
+        "incorrect_step": "Mở lên và đối xứng qua Ox."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMCHIEUMOPARABOL",
+    "name": "Nhầm chiều mở của parabol theo dấu hệ số a.",
+    "description": "Nhầm chiều mở của parabol theo dấu hệ số a.",
+    "applicable_problem_type_ids": [
+      "XACDINHCHIEUMOVATRUCDOIXUNGCUAPARABOL"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "XACDINHCHIEUMOVATRUCDOIXUNGCUAPARABOL",
+        "problem_example": "Xác định chiều mở và trục đối xứng của y=−2x².",
+        "correct_step": null,
+        "incorrect_step": "Ghi parabol mở lên, trục đối xứng Oy."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMTINHDONGBIEN",
+    "name": "Áp dụng tính đơn điệu của hàm số sai miền, chẳng hạn coi y=ax² với a>0 đồng biến trên toàn bộ tập số thực.",
+    "description": "Áp dụng tính đơn điệu của hàm số sai miền, chẳng hạn coi y=ax² với a>0 đồng biến trên toàn bộ tập số thực.",
+    "applicable_problem_type_ids": [
+      "SOSANHGIATRICUAHAMSOTAICACGIATRIXCHOTRUOC"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "SOSANHGIATRICUAHAMSOTAICACGIATRIXCHOTRUOC",
+        "problem_example": "So sánh f(−3) và f(−1) với f(x)=2x².",
+        "correct_step": null,
+        "incorrect_step": "Cho rằng y=2x² đồng biến trên toàn bộ tập số thực; vì −3<−1 nên kết luận f(−3)<f(−1)."
+      }
+    ]
+  },
+  {
+    "error_id": "NHAMTILETHUANBINHPHUONG",
+    "name": "Cho rằng khi biến tăng k lần thì đại lượng tỉ lệ với bình phương của biến cũng tăng k lần thay vì k² lần.",
+    "description": "Cho rằng khi biến tăng k lần thì đại lượng tỉ lệ với bình phương của biến cũng tăng k lần thay vì k² lần.",
+    "applicable_problem_type_ids": [
+      "VANDUNGHAMSOYAXVAOBAITOANTHUCTE"
+    ],
+    "examples": [
+      {
+        "problem_type_id": "VANDUNGHAMSOYAXVAOBAITOANTHUCTE",
+        "problem_example": "Một hình vuông có cạnh x cm, diện tích S=x². Khi cạnh tăng từ 2 lên 4 cm, diện tích tăng bao nhiêu lần?",
+        "correct_step": null,
+        "incorrect_step": "Cạnh tăng 2 lần nên diện tích cũng tăng 2 lần."
       }
     ]
   }

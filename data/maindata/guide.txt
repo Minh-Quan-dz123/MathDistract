@@ -1,0 +1,276 @@
+Dữ liệu cần thu thập đóng vai trò giả lập dữ liệu thu thập của
+các học sinh của một trường THCS và THPT X trong năm ngoái.
+
+Ta dùng dữ liệu này để sinh các đáp án đánh lừa để giúp luyện tập
+cho các học sinh các khóa sau.
+
+Phạm vi: môn Toán, mạch Số, Đại số và Một số yếu tố giải tích, từ Toán lớp 5 đến Toán lớp 9.
+Các chủ đề và dạng bài tập được thu thập là:
+
+1. Số thập phân (SOTHAPPHAN)
+    1.1. Đổi đơn vị đo
+    1.2. Làm tròn số thập phân
+    1.3. Nhân với lũy thừa của 10
+    1.4. Chia với lũy thừa của 10
+    1.5. Cộng số thập phân
+    1.6. Trừ số thập phân
+    1.7. Nhân số thập phân
+    1.8. Chia số thập phân
+    1.9. Chuyển phân số thành số thập phân
+    1.10. So sánh số thập phân
+    1.11. Tính giá trị biểu thức số thập phân
+
+2. Vận tốc, chuyển động và thời gian (CHUYENDONGTHOIGIAN)
+    2.1. Đổi đơn vị đo thời gian
+    2.2. Cộng số đo thời gian
+    2.3. Trừ số đo thời gian
+    2.4. Nhân số đo thời gian
+    2.5. Đổi đơn vị vận tốc
+    2.6. Tính vận tốc
+    2.7. Tính quãng đường
+    2.8. Tính thời gian chuyển động
+    2.9. Tính thời điểm xuất phát hoặc đến nơi
+    2.10. Tính vận tốc trung bình (tổng quãng đường chia tổng thời gian)
+    2.11. Chuyển động cùng chiều
+    2.12. Chuyển động ngược chiều
+    2.13. Chuyển động xuôi dòng, ngược dòng
+    2.14. Chuyển động thay đổi vận tốc
+    2.15. Chuyển động có thời gian nghỉ
+    2.16. Chia số đo thời gian với một số
+
+3. Lũy thừa (LUYTHUA) — lớp 6–7
+    3.1. Tính giá trị lũy thừa với số mũ tự nhiên
+    3.2. Tính lũy thừa có cơ số âm
+    3.3. Tính lũy thừa có cơ số là phân số
+    3.4. Nhân hai lũy thừa cùng cơ số
+    3.5. Chia hai lũy thừa cùng cơ số
+    3.6. Tính lũy thừa của một lũy thừa
+    3.7. Tính lũy thừa của một tích
+    3.8. Tính lũy thừa của một thương
+    3.9. So sánh hai lũy thừa
+    3.10. Tìm cơ số hoặc số mũ chưa biết
+    3.11. Tính giá trị biểu thức chứa lũy thừa
+
+4. Phân số (PHANSO) — lớp 5–7
+    4.1. Rút gọn phân số
+    4.2. Quy đồng mẫu số các phân số
+    4.3. Tìm phân số bằng phân số cho trước
+    4.4. So sánh phân số
+    4.5. Cộng phân số
+    4.6. Trừ phân số
+    4.7. Nhân phân số
+    4.8. Chia phân số
+    4.9. Chuyển hỗn số thành phân số
+    4.10. Chuyển phân số dương lớn hơn 1 thành hỗn số
+    4.11. Tính giá trị biểu thức phân số
+    4.12. Tìm giá trị phân số của một số
+    4.13. Tìm một số khi biết giá trị một phân số của số đó
+    4.14. Tìm thành phần chưa biết trong phép tính phân số
+    4.15. Chuyển số thập phân hữu hạn thành phân số
+
+5. Giá trị tuyệt đối (GIATRITUYETDOI) — lớp 7
+    5.1. Tính giá trị tuyệt đối của một số
+    5.2. So sánh các giá trị tuyệt đối
+    5.3. Tính giá trị biểu thức chứa dấu giá trị tuyệt đối
+    5.4. Tìm x khi biết |x| = a
+    5.5. Tìm x trong đẳng thức chứa giá trị tuyệt đối đơn giản (vận dụng)
+
+6. Đa thức một biến (DATHUCMOTBIEN) — lớp 7
+    6.1. Thu gọn đa thức một biến
+    6.2. Sắp xếp đa thức theo số mũ của biến
+    6.3. Xác định bậc của đa thức
+    6.4. Xác định hệ số cao nhất và hệ số tự do
+    6.5. Tính giá trị đa thức tại giá trị cho trước của biến
+    6.6. Cộng đa thức một biến
+    6.7. Trừ đa thức một biến
+    6.8. Nhân đa thức một biến
+    6.9. Chia đa thức một biến
+    6.10. Xác định thương và dư của phép chia đa thức
+    6.11. Kiểm tra một số có là nghiệm của đa thức hay không
+    6.12. Tìm nghiệm của đa thức đơn giản
+
+7. Phương trình bậc nhất một ẩn (PHUONGTRINHBACNHAT) — lớp 8–9
+    7.1. Kiểm tra nghiệm của phương trình bậc nhất
+    7.2. Giải phương trình dạng ax + b = 0
+    7.3. Giải phương trình có ẩn ở cả hai vế
+    7.4. Giải phương trình có dấu ngoặc quy về bậc nhất
+    7.5. Giải phương trình có mẫu số là hằng số quy về bậc nhất
+    7.6. Xác định trường hợp phương trình quy về 0x = b (vô nghiệm hoặc vô số nghiệm)
+    7.7. Tìm tham số để phương trình có nghiệm cho trước (vận dụng)
+
+8. Bất phương trình bậc nhất một ẩn (BATPHUONGTRINHBACNHAT) — lớp 9
+    8.1. Kiểm tra nghiệm của bất phương trình
+    8.2. Giải bất phương trình dạng ax + b > 0 (hoặc <, ≥, ≤)
+    8.3. Giải bất phương trình có hệ số của ẩn âm
+    8.4. Giải bất phương trình có ẩn ở cả hai vế
+    8.5. Giải bất phương trình có dấu ngoặc
+    8.6. Giải bất phương trình có mẫu số là hằng số
+    8.7. Tìm nghiệm nguyên của bất phương trình trong phạm vi cho trước
+    8.8. Giải bài toán thực tế bằng cách lập bất phương trình
+
+9. Hàm số bậc nhất (HAMSOBACNHAT) — lớp 8
+    9.1. Nhận biết hàm số bậc nhất y = ax + b (a khác 0)
+    9.2. Tính giá trị hàm số tại giá trị cho trước của x
+    9.3. Tìm x khi biết giá trị y
+    9.4. Kiểm tra một điểm có thuộc đồ thị hàm số hay không
+    9.5. Xác định hệ số góc và tung độ gốc
+    9.6. Xác định giao điểm của đồ thị với các trục tọa độ
+    9.7. Xác định tọa độ các điểm để vẽ đồ thị hàm số
+    9.8. Xác định hàm số bậc nhất khi biết hệ số góc và một điểm thuộc đồ thị
+    9.9. Xác định hàm số bậc nhất khi biết hai điểm thuộc đồ thị (vận dụng)
+    9.10. Xác định điều kiện để hai đường thẳng song song hoặc cắt nhau
+    9.11. Tìm tọa độ giao điểm của hai đồ thị hàm số bậc nhất (vận dụng)
+    9.12. Lập và sử dụng hàm số bậc nhất trong bài toán thực tế
+
+10. Đơn thức và đa thức nhiều biến (DATHUCNHIEUBIEN) — lớp 8
+    10.1. Thu gọn đơn thức
+    10.2. Xác định hệ số, phần biến và bậc của đơn thức
+    10.3. Nhận biết và cộng, trừ các đơn thức đồng dạng
+    10.4. Nhân đơn thức
+    10.5. Chia đơn thức cho đơn thức (trường hợp phép chia hết)
+    10.6. Thu gọn đa thức nhiều biến
+    10.7. Xác định bậc của đa thức nhiều biến khác 0
+    10.8. Tính giá trị đa thức nhiều biến
+    10.9. Cộng đa thức nhiều biến
+    10.10. Trừ đa thức nhiều biến
+    10.11. Nhân đơn thức với đa thức
+    10.12. Nhân đa thức với đa thức
+    10.13. Chia đa thức cho đơn thức (trường hợp phép chia hết)
+
+11. Hằng đẳng thức và phân tích đa thức thành nhân tử (HANGDANGTHUC) — lớp 8–9
+    11.1. Khai triển bình phương của một tổng
+    11.2. Khai triển bình phương của một hiệu
+    11.3. Áp dụng hiệu hai bình phương
+    11.4. Khai triển lập phương của một tổng
+    11.5. Khai triển lập phương của một hiệu
+    11.6. Áp dụng tổng hai lập phương
+    11.7. Áp dụng hiệu hai lập phương
+    11.8. Rút gọn biểu thức bằng hằng đẳng thức
+    11.9. Tính giá trị biểu thức bằng hằng đẳng thức
+    11.10. Phân tích đa thức thành nhân tử bằng cách đặt nhân tử chung
+    11.11. Phân tích đa thức thành nhân tử bằng hằng đẳng thức
+    11.12. Phân tích đa thức thành nhân tử bằng cách nhóm hạng tử
+    11.13. Phân tích đa thức thành nhân tử bằng cách phối hợp nhiều phương pháp
+
+12. Phân thức đại số (PHANTHUCDAISO) — lớp 8–9
+    12.1. Tìm điều kiện xác định của phân thức
+    12.2. Kiểm tra hai phân thức có bằng nhau hay không
+    12.3. Rút gọn phân thức
+    12.4. Quy đồng mẫu thức các phân thức
+    12.5. Cộng phân thức
+    12.6. Trừ phân thức
+    12.7. Nhân phân thức
+    12.8. Chia phân thức
+    12.9. Đổi dấu tử thức và mẫu thức
+    12.10. Rút gọn biểu thức chứa nhiều phân thức
+    12.11. Tính giá trị phân thức hoặc biểu thức phân thức tại giá trị cho trước của biến
+    12.12. Tìm giá trị của biến để phân thức bằng 0
+
+13. Phương trình và bài toán lập phương trình (PHUONGTRINH) — lớp 8–9
+    13.1. Giải phương trình tích có các nhân tử bậc nhất
+    13.2. Giải phương trình đưa được về dạng phương trình tích
+    13.3. Giải bài toán về số bằng cách lập phương trình bậc nhất
+    13.4. Giải bài toán về tuổi bằng cách lập phương trình bậc nhất
+    13.5. Giải bài toán chuyển động bằng cách lập phương trình bậc nhất
+    13.6. Giải bài toán năng suất, công việc bằng cách lập phương trình bậc nhất
+    13.7. Giải bài toán phần trăm, mua bán bằng cách lập phương trình bậc nhất
+    13.8. Giải bài toán có đại lượng hình học bằng cách lập phương trình bậc nhất
+
+14. Phương trình bậc hai một ẩn (PHUONGTRINHBACHAI) — lớp 9
+    14.1. Xác định các hệ số của phương trình bậc hai
+    14.2. Giải phương trình bậc hai khuyết hệ số b
+    14.3. Giải phương trình bậc hai khuyết hệ số c
+    14.4. Giải phương trình bậc hai bằng cách phân tích thành nhân tử
+    14.5. Tính biệt thức delta và xác định số nghiệm
+    14.6. Giải phương trình bậc hai bằng công thức nghiệm
+    14.7. Giải phương trình bậc hai bằng công thức nghiệm thu gọn
+    14.8. Tính tổng và tích hai nghiệm theo định lí Viète (khi có nghiệm thực)
+    14.9. Nhẩm nghiệm bằng định lí Viète
+    14.10. Tìm hai số biết tổng và tích
+    14.11. Tính biểu thức đối xứng theo hai nghiệm bằng định lí Viète
+    14.12. Giải bài toán thực tế bằng cách lập phương trình bậc hai
+
+15. Hệ hai phương trình bậc nhất hai ẩn (HEPHUONGTRINHBACNHAT) — lớp 9
+    15.1. Kiểm tra cặp số có là nghiệm của phương trình bậc nhất hai ẩn hay không
+    15.2. Kiểm tra cặp số có là nghiệm của hệ phương trình hay không
+    15.3. Giải hệ phương trình bằng phương pháp thế
+    15.4. Giải hệ phương trình bằng phương pháp cộng đại số
+    15.5. Giải hệ phương trình có dấu ngoặc
+    15.6. Giải hệ phương trình có mẫu số là hằng số
+    15.7. Xác định trường hợp hệ có nghiệm duy nhất, vô nghiệm hoặc vô số nghiệm
+    15.8. Xác định nghiệm của hệ qua giao điểm hai đường thẳng (vận dụng)
+
+16. Giải bài toán bằng cách lập hệ hai phương trình bậc nhất hai ẩn (LAPHEPHUONGTRINH) — lớp 9
+    16.1. Bài toán tìm hai số
+    16.2. Bài toán về số có hai chữ số
+    16.3. Bài toán về tuổi
+    16.4. Bài toán chuyển động cùng chiều, ngược chiều
+    16.5. Bài toán chuyển động xuôi dòng, ngược dòng
+    16.6. Bài toán năng suất và công việc chung, riêng
+    16.7. Bài toán mua bán, giá tiền và số lượng
+    16.8. Bài toán tỉ số phần trăm
+    16.9. Bài toán pha trộn, nồng độ
+    16.10. Bài toán có đại lượng hình học
+
+17. Phương trình chứa ẩn ở mẫu (PHUONGTRINHCHUAANOMAU) — lớp 9
+    17.1. Tìm điều kiện xác định của phương trình
+    17.2. Quy đồng và khử mẫu chứa ẩn
+    17.3. Giải phương trình chứa ẩn ở mẫu quy về phương trình bậc nhất
+    17.4. Đối chiếu điều kiện xác định và loại nghiệm không thỏa mãn
+    17.5. Giải bài toán thực tế bằng phương trình chứa ẩn ở mẫu quy về bậc nhất (vận dụng)
+
+18. Bất phương trình bậc hai một ẩn (BATPHUONGTRINHBACHAI) — ngoài phạm vi chính
+    Nội dung này thuộc chương trình lớp 10; giữ mục để mở rộng sau, không đưa vào thống kê lớp 5–9 chính khóa.
+    18.1. Xét dấu tam thức bậc hai
+    18.2. Giải bất phương trình bậc hai có hai nghiệm phân biệt
+    18.3. Giải bất phương trình bậc hai có nghiệm kép
+    18.4. Giải bất phương trình bậc hai khi tam thức không có nghiệm thực
+    18.5. Giải bất phương trình quy về bất phương trình bậc hai
+
+19. Căn bậc hai và căn bậc ba (CANBACHAIBACBA) — lớp 7, 9
+    19.1. Tính căn bậc hai số học
+    19.2. Tìm các căn bậc hai của một số không âm
+    19.3. Tìm điều kiện xác định của căn thức bậc hai
+    19.4. Tính căn bậc hai của một bình phương (√(A²) = |A|)
+    19.5. Áp dụng quy tắc căn bậc hai của một tích
+    19.6. Áp dụng quy tắc căn bậc hai của một thương
+    19.7. Đưa thừa số ra ngoài dấu căn
+    19.8. Đưa thừa số không âm vào trong dấu căn
+    19.9. Cộng, trừ các biểu thức chứa căn bậc hai
+    19.10. Nhân, chia các biểu thức chứa căn bậc hai
+    19.11. Khử mẫu của biểu thức lấy căn
+    19.12. Trục căn thức ở mẫu
+    19.13. Rút gọn biểu thức chứa căn bậc hai
+    19.14. So sánh các biểu thức chứa căn bậc hai
+    19.15. Tính giá trị biểu thức chứa căn tại giá trị cho trước của biến
+    19.16. Tính căn bậc ba của số dương, số âm và số 0
+    19.17. Tính giá trị biểu thức chứa căn bậc ba
+
+20. Hàm số y = ax² (a khác 0) (HAMSOAX2) — lớp 9
+    20.1. Xác định hệ số a của hàm số khi biết một điểm khác gốc tọa độ thuộc đồ thị
+    20.2. Tính giá trị y khi biết x
+    20.3. Tìm giá trị x khi biết y
+    20.4. Kiểm tra điểm có thuộc đồ thị hàm số hay không
+    20.5. Lập bảng giá trị của hàm số
+    20.6. Xác định các điểm để vẽ đồ thị parabol
+    20.7. Xác định chiều mở và trục đối xứng của parabol
+    20.8. So sánh giá trị của hàm số tại các giá trị x cho trước
+    20.9. Tìm tọa độ giao điểm của parabol với đường thẳng (vận dụng)
+    20.10. Vận dụng hàm số y = ax² vào bài toán thực tế
+
+GHI CHÚ PHẠM VI VÀ THU THẬP
+- Danh mục là cách phân loại đề xuất cho dataset, tham chiếu CT GDPT 2018 và SGK Kết nối tri thức; các dạng vận dụng có thể không mang tên riêng trong SGK. Mục 1–2 giữ nội dung đã chọn; bổ sung phép chia số đo thời gian ở 2.16.
+- Tách mục 6 và 10 thành đa thức một biến (lớp 7) và đa thức nhiều biến (lớp 8). Mục 13 dành cho phương trình tích và lập phương trình để hạn chế trùng với mục 7, 14, 17.
+- Mục 18 là phần mở rộng lớp 10, không tính vào phạm vi chính. Mục 20 giới hạn ở y = ax²; hàm số bậc hai tổng quát y = ax² + bx + c thuộc lớp 10.
+- Lớp 5 thuộc cấp tiểu học. Giả định trường X có nguồn dữ liệu lớp 5 từ cấp tiểu học liên kết hoặc là trường liên cấp có tiểu học.
+- Danh mục không nhằm bao phủ toàn bộ mạch Số và Đại số: các chủ đề như số nguyên, tính chia hết, tỉ số và tỉ lệ thức chưa được bổ sung vì không có trong danh sách đã chọn.
+- Một số bài toán có thể thuộc nhiều chủ đề. Khi thống kê, chọn dạng bài chính theo yêu cầu và phương pháp giải được khảo sát; không đếm trùng cùng một lượt làm bài khi tổng hợp.
+- Dữ liệu giả lập phải được đánh dấu là synthetic/simulated; không trình bày số đếm giả lập như tần suất lỗi đã quan sát thực tế tại trường X.
+- Với mỗi dạng bài nên lưu câu hỏi, lời giải chuẩn, đáp án đúng, lời giải sai giả lập, đáp án sai, nhãn lỗi và số lượt giả lập; tổng hợp số lượt làm sai và tổng số lượt làm để tính tỷ lệ nhất quán.
+
+NGUỒN THAM CHIẾU
+- Chương trình GDPT 2018 môn Toán, ban hành kèm Thông tư 32/2018/TT-BGDĐT (bản đăng lại): https://accgroup.vn/thong-tu-32-2018-tt-bgddt-ve-mon-toan
+- Mục lục SGK Toán 5 Kết nối tri thức: https://www.thivien.org/toan-5-kn/index.jsp
+- Mục lục SGK Toán 8 Kết nối tri thức: https://thivien.org/toan-8-kn/index.jsp
+- SGK Toán 7, đa thức một biến: https://loigiaihay.com/bai-25-da-thuc-mot-bien-trang-25-sgk-toan-7-ket-noi-tri-thuc-e26518.html
+- Mục lục SGK Toán 9 Kết nối tri thức: https://loigiaihay.com/sgk-toan-9-ket-noi-tri-thuc-c1748.html

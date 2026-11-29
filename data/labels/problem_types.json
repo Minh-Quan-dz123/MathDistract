@@ -1,44 +1,2240 @@
 [
   {
-    "problem_type_id": "TINHGIATRIBIEUTHUC",
-    "topic_id": "BIEUTHUCSO",
-    "topic": "Biểu thức số",
-    "name": "Tính giá trị biểu thức",
-    "description": "Tính kết quả của biểu thức số theo thứ tự các phép tính.",
+    "problem_type_id": "DOIDONVI",
+    "topic_id": "SOTHAPPHAN",
+    "topic": "Số thập phân",
+    "name": "Đổi đơn vị đo",
+    "description": "Đổi đơn vị đo",
     "examples": [
-      "Tính 72 − 3 × (8 + 4) ÷ 2.",
-      "Tính 4 + 5 × 6."
+      "Đổi 2 m 7 cm sang mét.",
+      "Đổi 2 kg 14 g sang kg.",
+      "Đổi 2 m² 22 dm² sang m².",
+      "Đổi 0,035 m³ sang dm³.",
+      "Đổi 4,08 km sang m.",
+      "Đổi 3,45 m sang mét và xăng-ti-mét."
     ]
   },
   {
-    "problem_type_id": "SOSANHBIEUTHUC",
-    "topic_id": "BIEUTHUCSO",
-    "topic": "Biểu thức số",
-    "name": "So sánh biểu thức",
-    "description": "So sánh giá trị của hai biểu thức và chọn dấu <, > hoặc =.",
+    "problem_type_id": "LAMTRONSOTHAPPHAN",
+    "topic_id": "SOTHAPPHAN",
+    "topic": "Số thập phân",
+    "name": "Làm tròn số thập phân",
+    "description": "Làm tròn số thập phân",
     "examples": [
-      "So sánh A = 4 + 5 × 6 và B = 40."
+      "Làm tròn 2,567 đến hàng phần mười.",
+      "Làm tròn 2,995 đến hàng phần trăm.",
+      "Làm tròn 13,241 đến hàng phần mười.",
+      "Làm tròn 9,8 đến hàng đơn vị.",
+      "Làm tròn 0,00049 đến hàng phần nghìn.",
+      "Làm tròn −3,76 đến hàng phần mười."
     ]
   },
   {
-    "problem_type_id": "TIMX",
-    "topic_id": "PHUONGTRINH",
-    "topic": "Phương trình một ẩn",
-    "name": "Tìm x",
-    "description": "Tìm giá trị của x thỏa mãn một phương trình bậc nhất một ẩn.",
+    "problem_type_id": "NHANLUYTHUA10",
+    "topic_id": "SOTHAPPHAN",
+    "topic": "Số thập phân",
+    "name": "Nhân với lũy thừa của 10",
+    "description": "Nhân với lũy thừa của 10",
     "examples": [
-      "Tìm x, biết 3 × (x + 4) − 5 = 28.",
-      "Tìm x, biết 2x + 7 = 19."
+      "Tính 2,37 × 10.",
+      "Tính 0,002 × 100.",
+      "Tính 2,37 × 1000.",
+      "Tính 4,5 × 0,01."
     ]
   },
   {
-    "problem_type_id": "BAITOANNHIEUNHOM",
-    "topic_id": "TOANCOLOIVAN",
-    "topic": "Toán có lời văn",
-    "name": "Tính tổng số lượng của các nhóm bằng nhau",
-    "description": "Tính tổng số lượng khi có nhiều nhóm giống nhau và mỗi nhóm thay đổi cùng một lượng.",
+    "problem_type_id": "CHIALUYTHUA10",
+    "topic_id": "SOTHAPPHAN",
+    "topic": "Số thập phân",
+    "name": "Chia với lũy thừa của 10",
+    "description": "Chia với lũy thừa của 10",
     "examples": [
-      "Một cửa hàng có 5 hộp bút, mỗi hộp có 12 chiếc. Cửa hàng bán 3 chiếc ở mỗi hộp. Hỏi còn lại bao nhiêu chiếc bút?"
+      "Tính 2,37 : 10.",
+      "Tính 2,37 : 1000.",
+      "Tính 2 : 0,001.",
+      "Tính 0,48 : 0,01."
+    ]
+  },
+  {
+    "problem_type_id": "CONGSOTHAPPHAN",
+    "topic_id": "SOTHAPPHAN",
+    "topic": "Số thập phân",
+    "name": "Cộng số thập phân",
+    "description": "Cộng số thập phân",
+    "examples": [
+      "Tính (−2,5) + 2,8.",
+      "Tính 2,5 + 0,75.",
+      "Tính 2,8 + 2,7.",
+      "Tính (−3,75) + (−0,8).",
+      "Tính 9,98 + 0,07."
+    ]
+  },
+  {
+    "problem_type_id": "TRUSOTHAPPHAN",
+    "topic_id": "SOTHAPPHAN",
+    "topic": "Số thập phân",
+    "name": "Trừ số thập phân",
+    "description": "Trừ số thập phân",
+    "examples": [
+      "Tính 2,2 − 0,8.",
+      "Tính 2,5 − (−1,2).",
+      "Tính 2,5 − 0,27.",
+      "Tính 1,004 − 0,89.",
+      "Tính 0,35 − 1,2."
+    ]
+  },
+  {
+    "problem_type_id": "NHANSOTHAPPHAN",
+    "topic_id": "SOTHAPPHAN",
+    "topic": "Số thập phân",
+    "name": "Nhân số thập phân",
+    "description": "Nhân số thập phân",
+    "examples": [
+      "Tính (−2,25) × (−2).",
+      "Tính 2,2 × 0,3.",
+      "Tính 0,04 × 0,006."
+    ]
+  },
+  {
+    "problem_type_id": "CHIASOTHAPPHAN",
+    "topic_id": "SOTHAPPHAN",
+    "topic": "Số thập phân",
+    "name": "Chia số thập phân",
+    "description": "Chia số thập phân",
+    "examples": [
+      "Tính (−12,6) : 3.",
+      "Tính 12,6 : 0,3.",
+      "Tính 2,2 : 4.",
+      "Tính 3 : 8."
+    ]
+  },
+  {
+    "problem_type_id": "PHANSOSANGTHAPPHAN",
+    "topic_id": "SOTHAPPHAN",
+    "topic": "Số thập phân",
+    "name": "Chuyển phân số thành số thập phân",
+    "description": "Chuyển phân số thành số thập phân",
+    "examples": [
+      "Viết 11/8 dưới dạng số thập phân.",
+      "Viết 2/20 dưới dạng số thập phân.",
+      "Viết phân số 2/100 dưới dạng số thập phân.",
+      "Viết −7/40 dưới dạng số thập phân."
+    ]
+  },
+  {
+    "problem_type_id": "SOSANHSOTHAPPHAN",
+    "topic_id": "SOTHAPPHAN",
+    "topic": "Số thập phân",
+    "name": "So sánh số thập phân",
+    "description": "So sánh số thập phân",
+    "examples": [
+      "So sánh 2,05 và 2,5.",
+      "So sánh 2,8 và 2,75.",
+      "So sánh −2,2 và −2,5.",
+      "So sánh 4,20 và 4,2.",
+      "So sánh 7,01 và 6,99."
+    ]
+  },
+  {
+    "problem_type_id": "TINHGIATRIBIEUTHUCTHAPPHAN",
+    "topic_id": "SOTHAPPHAN",
+    "topic": "Số thập phân",
+    "name": "Tính giá trị biểu thức số thập phân",
+    "description": "Tính giá trị biểu thức số thập phân",
+    "examples": [
+      "Tính 2,5 + 2,4 × 3.",
+      "Tính 2,5 × (2 + 1,2).",
+      "Tính 8,4 : (1,2 + 0,9) − 0,5."
+    ]
+  },
+  {
+    "problem_type_id": "DOIDONVITHOIGIAN",
+    "topic_id": "CHUYENDONGTHOIGIAN",
+    "topic": "Vận tốc, chuyển động và thời gian",
+    "name": "Đổi đơn vị đo thời gian",
+    "description": "Đổi đơn vị đo thời gian",
+    "examples": [
+      "Đổi 2 giờ 45 phút sang giờ.",
+      "Đổi 2,5 giờ sang phút.",
+      "Đổi 1,25 ngày sang giờ."
+    ]
+  },
+  {
+    "problem_type_id": "CONGTHOIGIAN",
+    "topic_id": "CHUYENDONGTHOIGIAN",
+    "topic": "Vận tốc, chuyển động và thời gian",
+    "name": "Cộng số đo thời gian",
+    "description": "Cộng số đo thời gian",
+    "examples": [
+      "Tính 2 giờ 45 phút + 2 giờ 30 phút, ghi kết quả theo giờ và phút chuẩn.",
+      "Tính 2 phút 55 giây + 3 phút 20 giây, ghi kết quả bằng phút và giây chuẩn.",
+      "Tính 1 ngày 18 giờ + 9 giờ, ghi theo ngày và giờ."
+    ]
+  },
+  {
+    "problem_type_id": "TRUTHOIGIAN",
+    "topic_id": "CHUYENDONGTHOIGIAN",
+    "topic": "Vận tốc, chuyển động và thời gian",
+    "name": "Trừ số đo thời gian",
+    "description": "Trừ số đo thời gian",
+    "examples": [
+      "Tính 10 giờ 15 phút − 7 giờ 40 phút.",
+      "Tính 11 phút 10 giây − 7 phút 35 giây."
+    ]
+  },
+  {
+    "problem_type_id": "NHANTHOIGIAN",
+    "topic_id": "CHUYENDONGTHOIGIAN",
+    "topic": "Vận tốc, chuyển động và thời gian",
+    "name": "Nhân số đo thời gian",
+    "description": "Nhân số đo thời gian",
+    "examples": [
+      "Tính 2 giờ 35 phút × 3.",
+      "Tính 2 phút 45 giây × 4.",
+      "Tính 1 ngày 9 giờ × 2."
+    ]
+  },
+  {
+    "problem_type_id": "DOIDONVIVANTOC",
+    "topic_id": "CHUYENDONGTHOIGIAN",
+    "topic": "Vận tốc, chuyển động và thời gian",
+    "name": "Đổi đơn vị vận tốc",
+    "description": "Đổi đơn vị vận tốc",
+    "examples": [
+      "Đổi 10 m/s sang km/h.",
+      "Đổi 126 km/h sang m/s.",
+      "Đổi 120 m/phút sang km/h."
+    ]
+  },
+  {
+    "problem_type_id": "TINHVANTOC",
+    "topic_id": "CHUYENDONGTHOIGIAN",
+    "topic": "Vận tốc, chuyển động và thời gian",
+    "name": "Tính vận tốc",
+    "description": "Tính vận tốc",
+    "examples": [
+      "Một xe đi 1050 m trong 3 phút. Tính vận tốc theo m/s.",
+      "Xe đi 108 km trong 3 giờ. Tính vận tốc.",
+      "Xe đi 120 km trong 30 phút. Tính vận tốc theo km/h."
+    ]
+  },
+  {
+    "problem_type_id": "TINHQUANGDUONG",
+    "topic_id": "CHUYENDONGTHOIGIAN",
+    "topic": "Vận tốc, chuyển động và thời gian",
+    "name": "Tính quãng đường",
+    "description": "Tính quãng đường",
+    "examples": [
+      "Xe đi 108 km/h trong 1 giờ 30 phút. Tính quãng đường.",
+      "Xe đi 20 km/h trong 3 giờ. Tính quãng đường."
+    ]
+  },
+  {
+    "problem_type_id": "TINHTHOIGIANCHUYENDONG",
+    "topic_id": "CHUYENDONGTHOIGIAN",
+    "topic": "Vận tốc, chuyển động và thời gian",
+    "name": "Tính thời gian chuyển động",
+    "description": "Tính thời gian chuyển động",
+    "examples": [
+      "Xe đi 105 km với vận tốc 420 km/h. Tính thời gian theo phút.",
+      "Xe đi 135 km với vận tốc 45 km/h. Tính thời gian."
+    ]
+  },
+  {
+    "problem_type_id": "TINHTHOIDIEM",
+    "topic_id": "CHUYENDONGTHOIGIAN",
+    "topic": "Vận tốc, chuyển động và thời gian",
+    "name": "Tính thời điểm xuất phát hoặc đến nơi",
+    "description": "Tính thời điểm xuất phát hoặc đến nơi",
+    "examples": [
+      "Tàu xuất phát 23 giờ 10 phút, đi 2 giờ. Hỏi giờ đến theo đồng hồ 24 giờ?",
+      "Xe xuất phát lúc 10 giờ 40 phút, đi 1 giờ 35 phút. Hỏi giờ đến?",
+      "Xe đến lúc 12 giờ 15 phút sau khi đi 2 giờ 40 phút. Hỏi giờ xuất phát?"
+    ]
+  },
+  {
+    "problem_type_id": "TINHVANTOCTRUNGBINH",
+    "topic_id": "CHUYENDONGTHOIGIAN",
+    "topic": "Vận tốc, chuyển động và thời gian",
+    "name": "Tính vận tốc trung bình (tổng quãng đường chia tổng thời gian)",
+    "description": "Tính vận tốc trung bình (tổng quãng đường chia tổng thời gian)",
+    "examples": [
+      "Xe đi 2 giờ với 40 km/h và 3 giờ với 60 km/h. Tính vận tốc trung bình.",
+      "Đi 120 km với 30 km/h, rồi đi 120 km với 60 km/h. Tính vận tốc trung bình.",
+      "Đi 90 km trong 2 giờ, nghỉ 30 phút, rồi đi 30 km trong 1 giờ. Tính vận tốc trung bình cả hành trình kể cả lúc nghỉ."
+    ]
+  },
+  {
+    "problem_type_id": "CHUYENDONGCUNGCHIEU",
+    "topic_id": "CHUYENDONGTHOIGIAN",
+    "topic": "Vận tốc, chuyển động và thời gian",
+    "name": "Chuyển động cùng chiều",
+    "description": "Chuyển động cùng chiều",
+    "examples": [
+      "Hai xe cùng chiều, xe sau chạy 60 km/h, xe trước 40 km/h, cách nhau 100 km. Bao lâu đuổi kịp?",
+      "Xe A đi 30 km/h trước 2 giờ; xe B đi cùng tuyến với 45 km/h. Tính thời gian B đuổi kịp kể từ khi B xuất phát.",
+      "Hai xe cùng chiều cách nhau 12 km. Xe sau đi 36 km/h, xe trước đi 48 km/h. Khoảng cách sau 30 phút là bao nhiêu?"
+    ]
+  },
+  {
+    "problem_type_id": "CHUYENDONGNGUOCCHIEU",
+    "topic_id": "CHUYENDONGTHOIGIAN",
+    "topic": "Vận tốc, chuyển động và thời gian",
+    "name": "Chuyển động ngược chiều",
+    "description": "Chuyển động ngược chiều",
+    "examples": [
+      "Hai xe cách nhau 150 km, xe A đi 30 km/h trước 1 giờ về phía B; B đi 30 km/h về phía A. Tính thời gian từ khi B xuất phát đến lúc gặp.",
+      "Hai xe cách nhau 180 km, đi về phía nhau với vận tốc 50 và 40 km/h. Bao lâu gặp nhau?",
+      "Hai người xuất phát từ cùng một điểm, đi ngược hướng với vận tốc 4 km/h và 5 km/h. Sau 2 giờ cách nhau bao xa?"
+    ]
+  },
+  {
+    "problem_type_id": "CHUYENDONGDONGNUOC",
+    "topic_id": "CHUYENDONGTHOIGIAN",
+    "topic": "Vận tốc, chuyển động và thời gian",
+    "name": "Chuyển động xuôi dòng, ngược dòng",
+    "description": "Chuyển động xuôi dòng, ngược dòng",
+    "examples": [
+      "Thuyền có vận tốc riêng 14 km/h, dòng nước 3 km/h. Tính vận tốc ngược dòng.",
+      "Vận tốc xuôi dòng 22 km/h, ngược dòng 14 km/h. Tính vận tốc dòng nước.",
+      "Ca nô đi xuôi dòng 36 km trong 2 giờ, vận tốc dòng nước 3 km/h. Tìm vận tốc riêng."
+    ]
+  },
+  {
+    "problem_type_id": "CHUYENDONGTHAYDOIVANTOC",
+    "topic_id": "CHUYENDONGTHOIGIAN",
+    "topic": "Vận tốc, chuyển động và thời gian",
+    "name": "Chuyển động thay đổi vận tốc",
+    "description": "Chuyển động thay đổi vận tốc",
+    "examples": [
+      "Xe đi 120 km với 30 km/h rồi 240 km với 60 km/h. Tính tổng thời gian.",
+      "Xe đi 2 giờ với 40 km/h rồi 2 giờ với 60 km/h. Tính tổng quãng đường."
+    ]
+  },
+  {
+    "problem_type_id": "CHUYENDONGCOTHOIGIANNGHI",
+    "topic_id": "CHUYENDONGTHOIGIAN",
+    "topic": "Vận tốc, chuyển động và thời gian",
+    "name": "Chuyển động có thời gian nghỉ",
+    "description": "Chuyển động có thời gian nghỉ",
+    "examples": [
+      "Xe xuất phát 7 giờ, đi 120 km với 30 km/h, nghỉ 15 phút. Hỏi giờ đến?",
+      "Xe đi 120 km với 40 km/h và nghỉ 30 phút. Tính tổng thời gian hành trình."
+    ]
+  },
+  {
+    "problem_type_id": "CHIATHOIGIAN",
+    "topic_id": "CHUYENDONGTHOIGIAN",
+    "topic": "Vận tốc, chuyển động và thời gian",
+    "name": "Chia số đo thời gian với một số",
+    "description": "Chia số đo thời gian với một số",
+    "examples": [
+      "Tính 10 phút 15 giây : 3.",
+      "Tính 11 giờ 30 phút : 2.",
+      "Tính 1 ngày 6 giờ : 4, ghi theo giờ và phút."
+    ]
+  },
+  {
+    "problem_type_id": "TINHGIATRILUYTHUAVOISOMUTUNHIEN",
+    "topic_id": "LUYTHUA",
+    "topic": "Lũy thừa",
+    "name": "Tính giá trị lũy thừa với số mũ tự nhiên",
+    "description": "Tính giá trị lũy thừa với số mũ tự nhiên",
+    "examples": [
+      "Tính 2^0.",
+      "Tính 2^3.",
+      "Tính 0^5."
+    ]
+  },
+  {
+    "problem_type_id": "TINHLUYTHUACOCOSOAM",
+    "topic_id": "LUYTHUA",
+    "topic": "Lũy thừa",
+    "name": "Tính lũy thừa có cơ số âm",
+    "description": "Tính lũy thừa có cơ số âm",
+    "examples": [
+      "So sánh −2² và (−2)².",
+      "Tính (−2)^3.",
+      "Tính (−2)^4."
+    ]
+  },
+  {
+    "problem_type_id": "TINHLUYTHUACOCOSOLAPHANSO",
+    "topic_id": "LUYTHUA",
+    "topic": "Lũy thừa",
+    "name": "Tính lũy thừa có cơ số là phân số",
+    "description": "Tính lũy thừa có cơ số là phân số",
+    "examples": [
+      "Tính (2/3)^2.",
+      "Tính (−2/4)^3."
+    ]
+  },
+  {
+    "problem_type_id": "NHANHAILUYTHUACUNGCOSO",
+    "topic_id": "LUYTHUA",
+    "topic": "Lũy thừa",
+    "name": "Nhân hai lũy thừa cùng cơ số",
+    "description": "Nhân hai lũy thừa cùng cơ số",
+    "examples": [
+      "Rút gọn x^2 × x^3.",
+      "Viết 2^2 × 2^3 dưới dạng một lũy thừa."
+    ]
+  },
+  {
+    "problem_type_id": "CHIAHAILUYTHUACUNGCOSO",
+    "topic_id": "LUYTHUA",
+    "topic": "Lũy thừa",
+    "name": "Chia hai lũy thừa cùng cơ số",
+    "description": "Chia hai lũy thừa cùng cơ số",
+    "examples": [
+      "Rút gọn x^10 : x^8, với x ≠ 0.",
+      "Viết 2^7 : 2^2 dưới dạng lũy thừa.",
+      "Rút gọn a^4 : a^4, với a≠0."
+    ]
+  },
+  {
+    "problem_type_id": "TINHLUYTHUACUAMOTLUYTHUA",
+    "topic_id": "LUYTHUA",
+    "topic": "Lũy thừa",
+    "name": "Tính lũy thừa của một lũy thừa",
+    "description": "Tính lũy thừa của một lũy thừa",
+    "examples": [
+      "Rút gọn (2^2)^3.",
+      "Rút gọn (x^2)^3."
+    ]
+  },
+  {
+    "problem_type_id": "TINHLUYTHUACUAMOTTICH",
+    "topic_id": "LUYTHUA",
+    "topic": "Lũy thừa",
+    "name": "Tính lũy thừa của một tích",
+    "description": "Tính lũy thừa của một tích",
+    "examples": [
+      "Tính (−2 × 2)^3.",
+      "Viết (2 × 3)^2 thành tích hai lũy thừa."
+    ]
+  },
+  {
+    "problem_type_id": "TINHLUYTHUACUAMOTTHUONG",
+    "topic_id": "LUYTHUA",
+    "topic": "Lũy thừa",
+    "name": "Tính lũy thừa của một thương",
+    "description": "Tính lũy thừa của một thương",
+    "examples": [
+      "Rút gọn (x/2)^3.",
+      "Viết (2/3)^2 dưới dạng thương hai lũy thừa."
+    ]
+  },
+  {
+    "problem_type_id": "SOSANHHAILUYTHUA",
+    "topic_id": "LUYTHUA",
+    "topic": "Lũy thừa",
+    "name": "So sánh hai lũy thừa",
+    "description": "So sánh hai lũy thừa",
+    "examples": [
+      "So sánh (1/2)² và (1/2)³.",
+      "So sánh (−2)² và (−2)³.",
+      "So sánh 2^3 và 2^5.",
+      "So sánh 2^6 và 4^3."
+    ]
+  },
+  {
+    "problem_type_id": "TIMCOSOHOACSOMUCHUABIET",
+    "topic_id": "LUYTHUA",
+    "topic": "Lũy thừa",
+    "name": "Tìm cơ số hoặc số mũ chưa biết",
+    "description": "Tìm cơ số hoặc số mũ chưa biết",
+    "examples": [
+      "Tìm số tự nhiên k, biết 2^k = 16.",
+      "Tìm số tự nhiên x, biết x³ = 125."
+    ]
+  },
+  {
+    "problem_type_id": "TINHGIATRIBIEUTHUCCHUALUYTHUA",
+    "topic_id": "LUYTHUA",
+    "topic": "Lũy thừa",
+    "name": "Tính giá trị biểu thức chứa lũy thừa",
+    "description": "Tính giá trị biểu thức chứa lũy thừa",
+    "examples": [
+      "Tính (2+1)² − 2².",
+      "Tính 2+2^3×3."
+    ]
+  },
+  {
+    "problem_type_id": "RUTGONPHANSO",
+    "topic_id": "PHANSO",
+    "topic": "Phân số",
+    "name": "Rút gọn phân số",
+    "description": "Rút gọn phân số",
+    "examples": [
+      "Rút gọn 12/20 về phân số tối giản.",
+      "Rút gọn −12/18 về phân số tối giản."
+    ]
+  },
+  {
+    "problem_type_id": "QUYDONGMAUSOCACPHANSO",
+    "topic_id": "PHANSO",
+    "topic": "Phân số",
+    "name": "Quy đồng mẫu số các phân số",
+    "description": "Quy đồng mẫu số các phân số",
+    "examples": [
+      "Quy đồng 1/2 và 2/3 với mẫu chung 6.",
+      "Quy đồng 2/2 và 1/4 với mẫu chung nhỏ nhất."
+    ]
+  },
+  {
+    "problem_type_id": "TIMPHANSOBANGPHANSOCHOTRUOC",
+    "topic_id": "PHANSO",
+    "topic": "Phân số",
+    "name": "Tìm phân số bằng phân số cho trước",
+    "description": "Tìm phân số bằng phân số cho trước",
+    "examples": [
+      "Tìm mẫu dương m biết 2/4 = 4/m.",
+      "Điền tử số để 3/10 = ?/30."
+    ]
+  },
+  {
+    "problem_type_id": "SOSANHPHANSO",
+    "topic_id": "PHANSO",
+    "topic": "Phân số",
+    "name": "So sánh phân số",
+    "description": "So sánh phân số",
+    "examples": [
+      "So sánh 1/2 và 1/3.",
+      "So sánh −1/2 và −1/3."
+    ]
+  },
+  {
+    "problem_type_id": "CONGPHANSO",
+    "topic_id": "PHANSO",
+    "topic": "Phân số",
+    "name": "Cộng phân số",
+    "description": "Cộng phân số",
+    "examples": [
+      "Tính 1/2 + 2/3.",
+      "Tính 2/10 + 3/10.",
+      "Tính 1/6 + 3/4."
+    ]
+  },
+  {
+    "problem_type_id": "TRUPHANSO",
+    "topic_id": "PHANSO",
+    "topic": "Phân số",
+    "name": "Trừ phân số",
+    "description": "Trừ phân số",
+    "examples": [
+      "Tính 1/2 − (−2/2).",
+      "Tính 3/10 − 1/11.",
+      "Tính 2/7 − 5/7."
+    ]
+  },
+  {
+    "problem_type_id": "NHANPHANSO",
+    "topic_id": "PHANSO",
+    "topic": "Phân số",
+    "name": "Nhân phân số",
+    "description": "Nhân phân số",
+    "examples": [
+      "Tính (−2/10) × (−3/11).",
+      "Tính 2/10 × 3/11."
+    ]
+  },
+  {
+    "problem_type_id": "CHIAPHANSO",
+    "topic_id": "PHANSO",
+    "topic": "Phân số",
+    "name": "Chia phân số",
+    "description": "Chia phân số",
+    "examples": [
+      "Tính 2/10 : 3/11.",
+      "Tính (−3/5) : (−9/10)."
+    ]
+  },
+  {
+    "problem_type_id": "CHUYENHONSOTHANHPHANSO",
+    "topic_id": "PHANSO",
+    "topic": "Phân số",
+    "name": "Chuyển hỗn số thành phân số",
+    "description": "Chuyển hỗn số thành phân số",
+    "examples": [
+      "Đổi hỗn số 10 và 3/7 thành phân số.",
+      "Đổi hỗn số 2 và 6/8 thành phân số tối giản."
+    ]
+  },
+  {
+    "problem_type_id": "CHUYENPHANSODUONGLONHON1THANHHONSO",
+    "topic_id": "PHANSO",
+    "topic": "Phân số",
+    "name": "Chuyển phân số dương lớn hơn 1 thành hỗn số",
+    "description": "Chuyển phân số dương lớn hơn 1 thành hỗn số",
+    "examples": [
+      "Đổi 17/5 thành hỗn số.",
+      "Đổi 17/7 thành hỗn số."
+    ]
+  },
+  {
+    "problem_type_id": "TINHGIATRIBIEUTHUCPHANSO",
+    "topic_id": "PHANSO",
+    "topic": "Phân số",
+    "name": "Tính giá trị biểu thức phân số",
+    "description": "Tính giá trị biểu thức phân số",
+    "examples": [
+      "Tính 1/2 + 1/2 × 1/3.",
+      "Tính 2/2 − (1/2 − 1/3)."
+    ]
+  },
+  {
+    "problem_type_id": "TIMGIATRIPHANSOCUAMOTSO",
+    "topic_id": "PHANSO",
+    "topic": "Phân số",
+    "name": "Tìm giá trị phân số của một số",
+    "description": "Tìm giá trị phân số của một số",
+    "examples": [
+      "Một lớp có 108 học sinh, 3/4 là nữ. Tính số nữ.",
+      "Tìm 2/3 của 105."
+    ]
+  },
+  {
+    "problem_type_id": "TIMMOTSOKHIBIETGIATRIMOTPHANSOCUASODO",
+    "topic_id": "PHANSO",
+    "topic": "Phân số",
+    "name": "Tìm một số khi biết giá trị một phân số của số đó",
+    "description": "Tìm một số khi biết giá trị một phân số của số đó",
+    "examples": [
+      "Một đoạn dây dài chưa biết, 2/7 chiều dài bằng 12 m. Tính chiều dài.",
+      "Tìm số N, biết 3/5 của N bằng 18."
+    ]
+  },
+  {
+    "problem_type_id": "TIMTHANHPHANCHUABIETTRONGPHEPTINHPHANSO",
+    "topic_id": "PHANSO",
+    "topic": "Phân số",
+    "name": "Tìm thành phần chưa biết trong phép tính phân số",
+    "description": "Tìm thành phần chưa biết trong phép tính phân số",
+    "examples": [
+      "Tìm x: x + 1/2 = 2/2.",
+      "Tìm x: x × 2/10 = 3/5."
+    ]
+  },
+  {
+    "problem_type_id": "CHUYENSOTHAPPHANHUUHANTHANHPHANSO",
+    "topic_id": "PHANSO",
+    "topic": "Phân số",
+    "name": "Chuyển số thập phân hữu hạn thành phân số",
+    "description": "Chuyển số thập phân hữu hạn thành phân số",
+    "examples": [
+      "Viết 0,02 dưới dạng phân số.",
+      "Viết 2,25 dưới dạng phân số tối giản."
+    ]
+  },
+  {
+    "problem_type_id": "TINHGIATRITUYETDOICUAMOTSO",
+    "topic_id": "GIATRITUYETDOI",
+    "topic": "Giá trị tuyệt đối",
+    "name": "Tính giá trị tuyệt đối của một số",
+    "description": "Tính giá trị tuyệt đối của một số",
+    "examples": [
+      "Tính |−2/3|.",
+      "Tính |3,75|.",
+      "Tính |0|."
+    ]
+  },
+  {
+    "problem_type_id": "SOSANHCACGIATRITUYETDOI",
+    "topic_id": "GIATRITUYETDOI",
+    "topic": "Giá trị tuyệt đối",
+    "name": "So sánh các giá trị tuyệt đối",
+    "description": "So sánh các giá trị tuyệt đối",
+    "examples": [
+      "So sánh |−10| và |7|.",
+      "So sánh |−2| và |−4|."
+    ]
+  },
+  {
+    "problem_type_id": "TINHGIATRIBIEUTHUCCHUADAUGIATRITUYETDOI",
+    "topic_id": "GIATRITUYETDOI",
+    "topic": "Giá trị tuyệt đối",
+    "name": "Tính giá trị biểu thức chứa dấu giá trị tuyệt đối",
+    "description": "Tính giá trị biểu thức chứa dấu giá trị tuyệt đối",
+    "examples": [
+      "Tính |2−(5)|.",
+      "Tính |−3| − |−2|."
+    ]
+  },
+  {
+    "problem_type_id": "TIMXKHIBIETXA",
+    "topic_id": "GIATRITUYETDOI",
+    "topic": "Giá trị tuyệt đối",
+    "name": "Tìm x khi biết |x| = a",
+    "description": "Tìm x khi biết |x| = a",
+    "examples": [
+      "Tìm mọi x thực thỏa |x| = 2.",
+      "Tìm mọi x thực thỏa |x| = −2.",
+      "Tìm mọi x thực thỏa |x|=0."
+    ]
+  },
+  {
+    "problem_type_id": "TIMXTRONGDANGTHUCCHUAGIATRITUYETDOIDONGIANVANDUNG",
+    "topic_id": "GIATRITUYETDOI",
+    "topic": "Giá trị tuyệt đối",
+    "name": "Tìm x trong đẳng thức chứa giá trị tuyệt đối đơn giản (vận dụng)",
+    "description": "Tìm x trong đẳng thức chứa giá trị tuyệt đối đơn giản (vận dụng)",
+    "examples": [
+      "Tìm mọi x thỏa |x−2| = 3.",
+      "Tìm x: |2x+2| = 5.",
+      "Tìm mọi x thực thỏa |2x−1|=0."
+    ]
+  },
+  {
+    "problem_type_id": "THUGONDATHUCMOTBIEN",
+    "topic_id": "DATHUCMOTBIEN",
+    "topic": "Đa thức một biến",
+    "name": "Thu gọn đa thức một biến",
+    "description": "Thu gọn đa thức một biến",
+    "examples": [
+      "Thu gọn 2x² + 3x − x² + 2x.",
+      "Thu gọn 2x³ − 2x³ + 2x − 5."
+    ]
+  },
+  {
+    "problem_type_id": "SAPXEPDATHUCTHEOSOMUCUABIEN",
+    "topic_id": "DATHUCMOTBIEN",
+    "topic": "Đa thức một biến",
+    "name": "Sắp xếp đa thức theo số mũ của biến",
+    "description": "Sắp xếp đa thức theo số mũ của biến",
+    "examples": [
+      "Sắp xếp theo lũy thừa giảm dần: 2 + 2x³ − 4x + x².",
+      "Sắp xếp theo lũy thừa tăng dần: x⁴ − 2x + 5 + 2x³."
+    ]
+  },
+  {
+    "problem_type_id": "XACDINHBACCUADATHUC",
+    "topic_id": "DATHUCMOTBIEN",
+    "topic": "Đa thức một biến",
+    "name": "Xác định bậc của đa thức",
+    "description": "Xác định bậc của đa thức",
+    "examples": [
+      "Tìm bậc của 2x² + 5x³ − 5x³ + 1.",
+      "Xác định bậc của đa thức (x+2)(x−2) − x² + 2x.",
+      "Xác định bậc của đa thức 2x²−2x²."
+    ]
+  },
+  {
+    "problem_type_id": "XACDINHHESOCAONHATVAHESOTUDO",
+    "topic_id": "DATHUCMOTBIEN",
+    "topic": "Đa thức một biến",
+    "name": "Xác định hệ số cao nhất và hệ số tự do",
+    "description": "Xác định hệ số cao nhất và hệ số tự do",
+    "examples": [
+      "Cho P(x)=−2x³ + 7x² − 5. Xác định hệ số cao nhất, hệ số tự do.",
+      "Xác định hệ số cao nhất và hệ số tự do của 2 − 3x² + 5x."
+    ]
+  },
+  {
+    "problem_type_id": "TINHGIATRIDATHUCTAIGIATRICHOTRUOCCUABIEN",
+    "topic_id": "DATHUCMOTBIEN",
+    "topic": "Đa thức một biến",
+    "name": "Tính giá trị đa thức tại giá trị cho trước của biến",
+    "description": "Tính giá trị đa thức tại giá trị cho trước của biến",
+    "examples": [
+      "Tính P(x) = 2x² − 3x + 1 tại x = −2.",
+      "Tính P(x) = 2x³ + 2x tại x = 3."
+    ]
+  },
+  {
+    "problem_type_id": "CONGDATHUCMOTBIEN",
+    "topic_id": "DATHUCMOTBIEN",
+    "topic": "Đa thức một biến",
+    "name": "Cộng đa thức một biến",
+    "description": "Cộng đa thức một biến",
+    "examples": [
+      "Cộng P(x)=x³−2x+1 và Q(x)=−x³+2x+4.",
+      "Tính (2x² + 2x) + (3x² − 5)."
+    ]
+  },
+  {
+    "problem_type_id": "TRUDATHUCMOTBIEN",
+    "topic_id": "DATHUCMOTBIEN",
+    "topic": "Đa thức một biến",
+    "name": "Trừ đa thức một biến",
+    "description": "Trừ đa thức một biến",
+    "examples": [
+      "Tính (2x² + 2x) − (x² − 3x + 1).",
+      "Tính (2x³+2x−4) − (−x³+2x−1)."
+    ]
+  },
+  {
+    "problem_type_id": "NHANDATHUCMOTBIEN",
+    "topic_id": "DATHUCMOTBIEN",
+    "topic": "Đa thức một biến",
+    "name": "Nhân đa thức một biến",
+    "description": "Nhân đa thức một biến",
+    "examples": [
+      "Tính (x + 3)(x − 2).",
+      "Tính 2x(x² − 3x + 2)."
+    ]
+  },
+  {
+    "problem_type_id": "CHIADATHUCMOTBIEN",
+    "topic_id": "DATHUCMOTBIEN",
+    "topic": "Đa thức một biến",
+    "name": "Chia đa thức một biến",
+    "description": "Chia đa thức một biến",
+    "examples": [
+      "Chia 10x³ − 20x² cho 5x.",
+      "Chia x² + (2+2)x + 4 cho x+2."
+    ]
+  },
+  {
+    "problem_type_id": "XACDINHTHUONGVADUCUAPHEPCHIADATHUC",
+    "topic_id": "DATHUCMOTBIEN",
+    "topic": "Đa thức một biến",
+    "name": "Xác định thương và dư của phép chia đa thức",
+    "description": "Xác định thương và dư của phép chia đa thức",
+    "examples": [
+      "Tìm thương và dư khi chia x² + 2x + 1 cho x−1.",
+      "Tìm thương và dư khi chia x² + 2x + 3 cho x."
+    ]
+  },
+  {
+    "problem_type_id": "KIEMTRAMOTSOCOLANGHIEMCUADATHUCHAYKHONG",
+    "topic_id": "DATHUCMOTBIEN",
+    "topic": "Đa thức một biến",
+    "name": "Kiểm tra một số có là nghiệm của đa thức hay không",
+    "description": "Kiểm tra một số có là nghiệm của đa thức hay không",
+    "examples": [
+      "Kiểm tra x = 2 có là nghiệm của P(x)=x−2 hay không.",
+      "Kiểm tra x=−2 có là nghiệm của P(x)=x²−4 hay không."
+    ]
+  },
+  {
+    "problem_type_id": "TIMNGHIEMCUADATHUCDONGIAN",
+    "topic_id": "DATHUCMOTBIEN",
+    "topic": "Đa thức một biến",
+    "name": "Tìm nghiệm của đa thức đơn giản",
+    "description": "Tìm nghiệm của đa thức đơn giản",
+    "examples": [
+      "Tìm mọi nghiệm của P(x)=x(x+2).",
+      "Tìm nghiệm của P(x) = 2x − 10."
+    ]
+  },
+  {
+    "problem_type_id": "KIEMTRANGHIEMCUAPHUONGTRINHBACNHAT",
+    "topic_id": "PHUONGTRINHBACNHAT",
+    "topic": "Phương trình bậc nhất một ẩn",
+    "name": "Kiểm tra nghiệm của phương trình bậc nhất",
+    "description": "Kiểm tra nghiệm của phương trình bậc nhất",
+    "examples": [
+      "Kiểm tra x = 2 có là nghiệm của 2x + 3 = 7 không.",
+      "Kiểm tra x=−2 có là nghiệm của 3x+2=−4 không."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIPHUONGTRINHDANGAXB0",
+    "topic_id": "PHUONGTRINHBACNHAT",
+    "topic": "Phương trình bậc nhất một ẩn",
+    "name": "Giải phương trình dạng ax + b = 0",
+    "description": "Giải phương trình dạng ax + b = 0",
+    "examples": [
+      "Giải 2x + 4 = 0.",
+      "Giải −2x − 4 = 0.",
+      "Giải (3/4)x−2=0."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIPHUONGTRINHCOANOCAHAIVE",
+    "topic_id": "PHUONGTRINHBACNHAT",
+    "topic": "Phương trình bậc nhất một ẩn",
+    "name": "Giải phương trình có ẩn ở cả hai vế",
+    "description": "Giải phương trình có ẩn ở cả hai vế",
+    "examples": [
+      "Giải 10x + 2 = 7x + 11.",
+      "Giải 2−2x = 4x+8."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIPHUONGTRINHCODAUNGOACQUYVEBACNHAT",
+    "topic_id": "PHUONGTRINHBACNHAT",
+    "topic": "Phương trình bậc nhất một ẩn",
+    "name": "Giải phương trình có dấu ngoặc quy về bậc nhất",
+    "description": "Giải phương trình có dấu ngoặc quy về bậc nhất",
+    "examples": [
+      "Giải 2(x − 2) = 6.",
+      "Giải 2(x+2)−3(x−1)=0."
+    ]
+  },
+  {
+    "problem_type_id": "XACDINHTRUONGHOPPHUONGTRINHQUYVE0XBVONGHIEMHOACVOSONGHIEM",
+    "topic_id": "PHUONGTRINHBACNHAT",
+    "topic": "Phương trình bậc nhất một ẩn",
+    "name": "Xác định trường hợp phương trình quy về 0x = b (vô nghiệm hoặc vô số nghiệm)",
+    "description": "Xác định trường hợp phương trình quy về 0x = b (vô nghiệm hoặc vô số nghiệm)",
+    "examples": [
+      "Giải 2(x + 2) = 2x + 5.",
+      "Giải 2(x − 1) = 2x − 2."
+    ]
+  },
+  {
+    "problem_type_id": "TIMTHAMSODEPHUONGTRINHCONGHIEMCHOTRUOCVANDUNG",
+    "topic_id": "PHUONGTRINHBACNHAT",
+    "topic": "Phương trình bậc nhất một ẩn",
+    "name": "Tìm tham số để phương trình có nghiệm cho trước (vận dụng)",
+    "description": "Tìm tham số để phương trình có nghiệm cho trước (vận dụng)",
+    "examples": [
+      "Tìm m để phương trình (m−1)x= 10 có nghiệm x=5.",
+      "Tìm m để x = 2 là nghiệm của 2x + m = 7."
+    ]
+  },
+  {
+    "problem_type_id": "KIEMTRANGHIEMCUABATPHUONGTRINH",
+    "topic_id": "BATPHUONGTRINHBACNHAT",
+    "topic": "Bất phương trình bậc nhất một ẩn",
+    "name": "Kiểm tra nghiệm của bất phương trình",
+    "description": "Kiểm tra nghiệm của bất phương trình",
+    "examples": [
+      "Kiểm tra x = 2 có thỏa 2x + 1 > 6 không.",
+      "Kiểm tra x=2 có thỏa 3x−4 ≤ 2 không."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIBATPHUONGTRINHDANGAXB0HOAC",
+    "topic_id": "BATPHUONGTRINHBACNHAT",
+    "topic": "Bất phương trình bậc nhất một ẩn",
+    "name": "Giải bất phương trình dạng ax + b > 0 (hoặc <, ≥, ≤)",
+    "description": "Giải bất phương trình dạng ax + b > 0 (hoặc <, ≥, ≤)",
+    "examples": [
+      "Giải 2x + 4 > 0.",
+      "Giải 3x−12 ≤ 0.",
+      "Giải 3x+6≤6."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIBATPHUONGTRINHCOHESOCUAANAM",
+    "topic_id": "BATPHUONGTRINHBACNHAT",
+    "topic": "Bất phương trình bậc nhất một ẩn",
+    "name": "Giải bất phương trình có hệ số của ẩn âm",
+    "description": "Giải bất phương trình có hệ số của ẩn âm",
+    "examples": [
+      "Giải 2−2x < 0.",
+      "Giải −2x ≥ 6."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIBATPHUONGTRINHCOANOCAHAIVE",
+    "topic_id": "BATPHUONGTRINHBACNHAT",
+    "topic": "Bất phương trình bậc nhất một ẩn",
+    "name": "Giải bất phương trình có ẩn ở cả hai vế",
+    "description": "Giải bất phương trình có ẩn ở cả hai vế",
+    "examples": [
+      "Giải 2x + 3 < 4x + 9.",
+      "Giải 2x+2 ≥ 5x−4."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIBATPHUONGTRINHCODAUNGOAC",
+    "topic_id": "BATPHUONGTRINHBACNHAT",
+    "topic": "Bất phương trình bậc nhất một ẩn",
+    "name": "Giải bất phương trình có dấu ngoặc",
+    "description": "Giải bất phương trình có dấu ngoặc",
+    "examples": [
+      "Giải 2(x+2)−3(x−1)≥0.",
+      "Giải 2(x−2) > 6."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIBATPHUONGTRINHCOMAUSOLAHANGSO",
+    "topic_id": "BATPHUONGTRINHBACNHAT",
+    "topic": "Bất phương trình bậc nhất một ẩn",
+    "name": "Giải bất phương trình có mẫu số là hằng số",
+    "description": "Giải bất phương trình có mẫu số là hằng số",
+    "examples": [
+      "Giải x/2−2/3 ≤ 1."
+    ]
+  },
+  {
+    "problem_type_id": "TIMNGHIEMNGUYENCUABATPHUONGTRINHTRONGPHAMVICHOTRUOC",
+    "topic_id": "BATPHUONGTRINHBACNHAT",
+    "topic": "Bất phương trình bậc nhất một ẩn",
+    "name": "Tìm nghiệm nguyên của bất phương trình trong phạm vi cho trước",
+    "description": "Tìm nghiệm nguyên của bất phương trình trong phạm vi cho trước",
+    "examples": [
+      "Liệt kê nghiệm nguyên của x > 2 và x ≤ 5.",
+      "Tìm nghiệm nguyên âm của x ≥ −2."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIBAITOANTHUCTEBANGCACHLAPBATPHUONGTRINH",
+    "topic_id": "BATPHUONGTRINHBACNHAT",
+    "topic": "Bất phương trình bậc nhất một ẩn",
+    "name": "Giải bài toán thực tế bằng cách lập bất phương trình",
+    "description": "Giải bài toán thực tế bằng cách lập bất phương trình",
+    "examples": [
+      "Có 105 nghìn đồng, mỗi vở 10 nghìn. Mua tối đa bao nhiêu vở?",
+      "Một xe chở tối đa 230 kg. Mỗi kiện nặng 20 kg. Xe chở sẵn 30 kg hàng. Hỏi chở thêm tối đa bao nhiêu kiện?"
+    ]
+  },
+  {
+    "problem_type_id": "NHANBIETHAMSOBACNHATYAXBAKHAC0",
+    "topic_id": "HAMSOBACNHAT",
+    "topic": "Hàm số bậc nhất",
+    "name": "Nhận biết hàm số bậc nhất y = ax + b (a khác 0)",
+    "description": "Nhận biết hàm số bậc nhất y = ax + b (a khác 0)",
+    "examples": [
+      "Hàm số y = 0x + 2 có phải hàm số bậc nhất không?",
+      "Hàm số y=2/x + 1 (x≠0) có là hàm số bậc nhất không?"
+    ]
+  },
+  {
+    "problem_type_id": "TINHGIATRIHAMSOTAIGIATRICHOTRUOCCUAX",
+    "topic_id": "HAMSOBACNHAT",
+    "topic": "Hàm số bậc nhất",
+    "name": "Tính giá trị hàm số tại giá trị cho trước của x",
+    "description": "Tính giá trị hàm số tại giá trị cho trước của x",
+    "examples": [
+      "Cho y = 2x − 3. Tính y khi x = −2.",
+      "Cho y=−2x+5. Tính y tại x=−3."
+    ]
+  },
+  {
+    "problem_type_id": "TIMXKHIBIETGIATRIY",
+    "topic_id": "HAMSOBACNHAT",
+    "topic": "Hàm số bậc nhất",
+    "name": "Tìm x khi biết giá trị y",
+    "description": "Tìm x khi biết giá trị y",
+    "examples": [
+      "Cho y = 2x + 2. Tìm x khi y = 8.",
+      "Cho y=−2x+4. Tìm x khi y=6."
+    ]
+  },
+  {
+    "problem_type_id": "KIEMTRAMOTDIEMCOTHUOCDOTHIHAMSOHAYKHONG",
+    "topic_id": "HAMSOBACNHAT",
+    "topic": "Hàm số bậc nhất",
+    "name": "Kiểm tra một điểm có thuộc đồ thị hàm số hay không",
+    "description": "Kiểm tra một điểm có thuộc đồ thị hàm số hay không",
+    "examples": [
+      "Điểm A(2; 4) có thuộc đồ thị y = 2x + 3 không?",
+      "Điểm A(2; 4) có thuộc đồ thị y=x+2 không?"
+    ]
+  },
+  {
+    "problem_type_id": "XACDINHHESOGOCVATUNGDOGOC",
+    "topic_id": "HAMSOBACNHAT",
+    "topic": "Hàm số bậc nhất",
+    "name": "Xác định hệ số góc và tung độ gốc",
+    "description": "Xác định hệ số góc và tung độ gốc",
+    "examples": [
+      "Tìm hệ số góc và tung độ gốc của y = 2x − 3.",
+      "Viết hệ số góc và tung độ gốc của y=5−2x.",
+      "Xác định hệ số góc và tung độ gốc của y=−x."
+    ]
+  },
+  {
+    "problem_type_id": "XACDINHGIAODIEMCUADOTHIVOICACTRUCTOADO",
+    "topic_id": "HAMSOBACNHAT",
+    "topic": "Hàm số bậc nhất",
+    "name": "Xác định giao điểm của đồ thị với các trục tọa độ",
+    "description": "Xác định giao điểm của đồ thị với các trục tọa độ",
+    "examples": [
+      "Tìm giao điểm với Ox của y=−2x+2.",
+      "Tìm giao điểm với hai trục của y = 2x − 4."
+    ]
+  },
+  {
+    "problem_type_id": "XACDINHTOADOCACDIEMDEVEDOTHIHAMSO",
+    "topic_id": "HAMSOBACNHAT",
+    "topic": "Hàm số bậc nhất",
+    "name": "Xác định tọa độ các điểm để vẽ đồ thị hàm số",
+    "description": "Xác định tọa độ các điểm để vẽ đồ thị hàm số",
+    "examples": [
+      "Cho y = 2x + 2. Tính tọa độ hai điểm ứng với x=0 và x=1.",
+      "Lập bảng hai điểm ứng với x=−1, x=2 của y=−2x+3."
+    ]
+  },
+  {
+    "problem_type_id": "XACDINHHAMSOBACNHATKHIBIETHESOGOCVAMOTDIEMTHUOCDOTHI",
+    "topic_id": "HAMSOBACNHAT",
+    "topic": "Hàm số bậc nhất",
+    "name": "Xác định hàm số bậc nhất khi biết hệ số góc và một điểm thuộc đồ thị",
+    "description": "Xác định hàm số bậc nhất khi biết hệ số góc và một điểm thuộc đồ thị",
+    "examples": [
+      "Đường thẳng qua (−2;3), hệ số góc −2. Tìm tung độ gốc.",
+      "Đường thẳng y=ax+b có a=2 và đi qua (2;7). Tìm b."
+    ]
+  },
+  {
+    "problem_type_id": "XACDINHHAMSOBACNHATKHIBIETHAIDIEMTHUOCDOTHIVANDUNG",
+    "topic_id": "HAMSOBACNHAT",
+    "topic": "Hàm số bậc nhất",
+    "name": "Xác định hàm số bậc nhất khi biết hai điểm thuộc đồ thị (vận dụng)",
+    "description": "Xác định hàm số bậc nhất khi biết hai điểm thuộc đồ thị (vận dụng)",
+    "examples": [
+      "Tìm y=ax+b qua (−1;11) và (2;5).",
+      "Tìm y=ax+b biết đồ thị cắt Oy tại (0;−3) và đi qua (4;5)."
+    ]
+  },
+  {
+    "problem_type_id": "TIMTOADOGIAODIEMCUAHAIDOTHIHAMSOBACNHATVANDUNG",
+    "topic_id": "HAMSOBACNHAT",
+    "topic": "Hàm số bậc nhất",
+    "name": "Tìm tọa độ giao điểm của hai đồ thị hàm số bậc nhất (vận dụng)",
+    "description": "Tìm tọa độ giao điểm của hai đồ thị hàm số bậc nhất (vận dụng)",
+    "examples": [
+      "Tìm giao điểm y=−2x+10 và y=x+4."
+    ]
+  },
+  {
+    "problem_type_id": "LAPVASUDUNGHAMSOBACNHATTRONGBAITOANTHUCTE",
+    "topic_id": "HAMSOBACNHAT",
+    "topic": "Hàm số bậc nhất",
+    "name": "Lập và sử dụng hàm số bậc nhất trong bài toán thực tế",
+    "description": "Lập và sử dụng hàm số bậc nhất trong bài toán thực tế",
+    "examples": [
+      "Bể có 20 lít nước, mỗi phút xả 2 lít. Lập hàm lượng nước còn lại y theo t phút trước khi hết nước.",
+      "Phí giao hàng gồm 10 nghìn đồng cố định và 3 nghìn mỗi km. Lập hàm chi phí y theo x km."
+    ]
+  },
+  {
+    "problem_type_id": "THUGONDONTHUC",
+    "topic_id": "DATHUCNHIEUBIEN",
+    "topic": "Đơn thức và đa thức nhiều biến",
+    "name": "Thu gọn đơn thức",
+    "description": "Thu gọn đơn thức",
+    "examples": [
+      "Thu gọn (−2xy²)·(2x³y).",
+      "Thu gọn 2x²y·3xy²."
+    ]
+  },
+  {
+    "problem_type_id": "XACDINHHESOPHANBIENVABACCUADONTHUC",
+    "topic_id": "DATHUCNHIEUBIEN",
+    "topic": "Đơn thức và đa thức nhiều biến",
+    "name": "Xác định hệ số, phần biến và bậc của đơn thức",
+    "description": "Xác định hệ số, phần biến và bậc của đơn thức",
+    "examples": [
+      "Xác định bậc và hệ số của 2x³y²z.",
+      "Xác định hệ số, phần biến và bậc của −2x²y³."
+    ]
+  },
+  {
+    "problem_type_id": "NHANBIETVACONGTRUCACDONTHUCDONGDANG",
+    "topic_id": "DATHUCNHIEUBIEN",
+    "topic": "Đơn thức và đa thức nhiều biến",
+    "name": "Nhận biết và cộng, trừ các đơn thức đồng dạng",
+    "description": "Nhận biết và cộng, trừ các đơn thức đồng dạng",
+    "examples": [
+      "Thu gọn 2xy² + 3x²y + 2xy².",
+      "Tính 2a²b−3ab²+2a²b."
+    ]
+  },
+  {
+    "problem_type_id": "NHANDONTHUC",
+    "topic_id": "DATHUCNHIEUBIEN",
+    "topic": "Đơn thức và đa thức nhiều biến",
+    "name": "Nhân đơn thức",
+    "description": "Nhân đơn thức",
+    "examples": [
+      "Nhân 2x³y² với 2x²y³.",
+      "Tính (2x²y)·(−2xy³)."
+    ]
+  },
+  {
+    "problem_type_id": "CHIADONTHUCCHODONTHUCTRUONGHOPPHEPCHIAHET",
+    "topic_id": "DATHUCNHIEUBIEN",
+    "topic": "Đơn thức và đa thức nhiều biến",
+    "name": "Chia đơn thức cho đơn thức (trường hợp phép chia hết)",
+    "description": "Chia đơn thức cho đơn thức (trường hợp phép chia hết)",
+    "examples": [
+      "Chia 12x⁴y³ cho 4x²y, với x,y khác 0.",
+      "Tính (−12a⁵b³):(−4a²b), với ab≠0."
+    ]
+  },
+  {
+    "problem_type_id": "THUGONDATHUCNHIEUBIEN",
+    "topic_id": "DATHUCNHIEUBIEN",
+    "topic": "Đơn thức và đa thức nhiều biến",
+    "name": "Thu gọn đa thức nhiều biến",
+    "description": "Thu gọn đa thức nhiều biến",
+    "examples": [
+      "Thu gọn 2xy + 2x² − 3xy + 4y².",
+      "Thu gọn 2xy−2xy+3x²y−2xy²."
+    ]
+  },
+  {
+    "problem_type_id": "XACDINHBACCUADATHUCNHIEUBIENKHAC0",
+    "topic_id": "DATHUCNHIEUBIEN",
+    "topic": "Đơn thức và đa thức nhiều biến",
+    "name": "Xác định bậc của đa thức nhiều biến khác 0",
+    "description": "Xác định bậc của đa thức nhiều biến khác 0",
+    "examples": [
+      "Tìm bậc đa thức 2x³y³−2x³y³+x²y+1."
+    ]
+  },
+  {
+    "problem_type_id": "TINHGIATRIDATHUCNHIEUBIEN",
+    "topic_id": "DATHUCNHIEUBIEN",
+    "topic": "Đơn thức và đa thức nhiều biến",
+    "name": "Tính giá trị đa thức nhiều biến",
+    "description": "Tính giá trị đa thức nhiều biến",
+    "examples": [
+      "Tính 2ab²−2a² tại a=−1,b=−2.",
+      "Tính 2x²y + 2xy tại x=−2, y=3."
+    ]
+  },
+  {
+    "problem_type_id": "CONGDATHUCNHIEUBIEN",
+    "topic_id": "DATHUCNHIEUBIEN",
+    "topic": "Đơn thức và đa thức nhiều biến",
+    "name": "Cộng đa thức nhiều biến",
+    "description": "Cộng đa thức nhiều biến",
+    "examples": [
+      "Cộng (2xy + x²) và (3xy − y²).",
+      "Cộng 2x²y−3xy² và −2x²y+5xy²."
+    ]
+  },
+  {
+    "problem_type_id": "TRUDATHUCNHIEUBIEN",
+    "topic_id": "DATHUCNHIEUBIEN",
+    "topic": "Đơn thức và đa thức nhiều biến",
+    "name": "Trừ đa thức nhiều biến",
+    "description": "Trừ đa thức nhiều biến",
+    "examples": [
+      "Trừ (2xy + 2x²) cho (xy − 3y²).",
+      "Tính (x²+2xy−y²)−(−x²+2xy+3y²)."
+    ]
+  },
+  {
+    "problem_type_id": "NHANDONTHUCVOIDATHUC",
+    "topic_id": "DATHUCNHIEUBIEN",
+    "topic": "Đơn thức và đa thức nhiều biến",
+    "name": "Nhân đơn thức với đa thức",
+    "description": "Nhân đơn thức với đa thức",
+    "examples": [
+      "Tính 2xy(x + 2y − 3).",
+      "Tính −2a²b(2a−3b+1)."
+    ]
+  },
+  {
+    "problem_type_id": "NHANDATHUCVOIDATHUC",
+    "topic_id": "DATHUCNHIEUBIEN",
+    "topic": "Đơn thức và đa thức nhiều biến",
+    "name": "Nhân đa thức với đa thức",
+    "description": "Nhân đa thức với đa thức",
+    "examples": [
+      "Tính (2x−3y)(x+y).",
+      "Tính (x²+xy−y²)(x−2y)."
+    ]
+  },
+  {
+    "problem_type_id": "CHIADATHUCCHODONTHUCTRUONGHOPPHEPCHIAHET",
+    "topic_id": "DATHUCNHIEUBIEN",
+    "topic": "Đơn thức và đa thức nhiều biến",
+    "name": "Chia đa thức cho đơn thức (trường hợp phép chia hết)",
+    "description": "Chia đa thức cho đơn thức (trường hợp phép chia hết)",
+    "examples": [
+      "Chia 12x³y + 8xy² cho 4xy, với xy ≠ 0.",
+      "Tính (−12a³b²+6a²b):(−6ab), với ab≠0."
+    ]
+  },
+  {
+    "problem_type_id": "KHAITRIENBINHPHUONGCUAMOTTONG",
+    "topic_id": "HANGDANGTHUC",
+    "topic": "Hằng đẳng thức và phân tích đa thức thành nhân tử",
+    "name": "Khai triển bình phương của một tổng",
+    "description": "Khai triển bình phương của một tổng",
+    "examples": [
+      "Khai triển (2a+2b)².",
+      "Khai triển (x + 2)²."
+    ]
+  },
+  {
+    "problem_type_id": "KHAITRIENBINHPHUONGCUAMOTHIEU",
+    "topic_id": "HANGDANGTHUC",
+    "topic": "Hằng đẳng thức và phân tích đa thức thành nhân tử",
+    "name": "Khai triển bình phương của một hiệu",
+    "description": "Khai triển bình phương của một hiệu",
+    "examples": [
+      "Khai triển (2x − 2)².",
+      "Khai triển (x − 2)²."
+    ]
+  },
+  {
+    "problem_type_id": "APDUNGHIEUHAIBINHPHUONG",
+    "topic_id": "HANGDANGTHUC",
+    "topic": "Hằng đẳng thức và phân tích đa thức thành nhân tử",
+    "name": "Áp dụng hiệu hai bình phương",
+    "description": "Áp dụng hiệu hai bình phương",
+    "examples": [
+      "Phân tích 4x²−16y² thành nhân tử.",
+      "Tính (x+2)(x−2)."
+    ]
+  },
+  {
+    "problem_type_id": "KHAITRIENLAPPHUONGCUAMOTTONG",
+    "topic_id": "HANGDANGTHUC",
+    "topic": "Hằng đẳng thức và phân tích đa thức thành nhân tử",
+    "name": "Khai triển lập phương của một tổng",
+    "description": "Khai triển lập phương của một tổng",
+    "examples": [
+      "Khai triển (2x+2)³.",
+      "Khai triển (a²+2b)³."
+    ]
+  },
+  {
+    "problem_type_id": "KHAITRIENLAPPHUONGCUAMOTHIEU",
+    "topic_id": "HANGDANGTHUC",
+    "topic": "Hằng đẳng thức và phân tích đa thức thành nhân tử",
+    "name": "Khai triển lập phương của một hiệu",
+    "description": "Khai triển lập phương của một hiệu",
+    "examples": [
+      "Khai triển (x − 2)³.",
+      "Khai triển (x−2y)³."
+    ]
+  },
+  {
+    "problem_type_id": "APDUNGTONGHAILAPPHUONG",
+    "topic_id": "HANGDANGTHUC",
+    "topic": "Hằng đẳng thức và phân tích đa thức thành nhân tử",
+    "name": "Áp dụng tổng hai lập phương",
+    "description": "Áp dụng tổng hai lập phương",
+    "examples": [
+      "Phân tích 8a³+125b³ thành nhân tử.",
+      "Phân tích (x−1)³+8 thành nhân tử."
+    ]
+  },
+  {
+    "problem_type_id": "APDUNGHIEUHAILAPPHUONG",
+    "topic_id": "HANGDANGTHUC",
+    "topic": "Hằng đẳng thức và phân tích đa thức thành nhân tử",
+    "name": "Áp dụng hiệu hai lập phương",
+    "description": "Áp dụng hiệu hai lập phương",
+    "examples": [
+      "Phân tích 27x³−125 thành nhân tử.",
+      "Phân tích a⁶−b³ thành nhân tử."
+    ]
+  },
+  {
+    "problem_type_id": "RUTGONBIEUTHUCBANGHANGDANGTHUC",
+    "topic_id": "HANGDANGTHUC",
+    "topic": "Hằng đẳng thức và phân tích đa thức thành nhân tử",
+    "name": "Rút gọn biểu thức bằng hằng đẳng thức",
+    "description": "Rút gọn biểu thức bằng hằng đẳng thức",
+    "examples": [
+      "Rút gọn (2x+2)²−4x².",
+      "Rút gọn (x+2)² − (x−2)²."
+    ]
+  },
+  {
+    "problem_type_id": "TINHGIATRIBIEUTHUCBANGHANGDANGTHUC",
+    "topic_id": "HANGDANGTHUC",
+    "topic": "Hằng đẳng thức và phân tích đa thức thành nhân tử",
+    "name": "Tính giá trị biểu thức bằng hằng đẳng thức",
+    "description": "Tính giá trị biểu thức bằng hằng đẳng thức",
+    "examples": [
+      "Tính nhanh (102)².",
+      "Tính nhanh 102² − 98²."
+    ]
+  },
+  {
+    "problem_type_id": "PHANTICHDATHUCTHANHNHANTUBANGCACHDATNHANTUCHUNG",
+    "topic_id": "HANGDANGTHUC",
+    "topic": "Hằng đẳng thức và phân tích đa thức thành nhân tử",
+    "name": "Phân tích đa thức thành nhân tử bằng cách đặt nhân tử chung",
+    "description": "Phân tích đa thức thành nhân tử bằng cách đặt nhân tử chung",
+    "examples": [
+      "Phân tích 12x² + 24x thành nhân tử.",
+      "Phân tích −10xy²+20x²y thành nhân tử với nhân tử chung −10xy."
+    ]
+  },
+  {
+    "problem_type_id": "PHANTICHDATHUCTHANHNHANTUBANGCACHPHOIHOPNHIEUPHUONGPHAP",
+    "topic_id": "HANGDANGTHUC",
+    "topic": "Hằng đẳng thức và phân tích đa thức thành nhân tử",
+    "name": "Phân tích đa thức thành nhân tử bằng cách phối hợp nhiều phương pháp",
+    "description": "Phân tích đa thức thành nhân tử bằng cách phối hợp nhiều phương pháp",
+    "examples": [
+      "Phân tích 2x²+4xy+2y² thành nhân tử.",
+      "Phân tích 2x³ − 8x thành nhân tử."
+    ]
+  },
+  {
+    "problem_type_id": "TIMDIEUKIENXACDINHCUAPHANTHUC",
+    "topic_id": "PHANTHUCDAISO",
+    "topic": "Phân thức đại số",
+    "name": "Tìm điều kiện xác định của phân thức",
+    "description": "Tìm điều kiện xác định của phân thức",
+    "examples": [
+      "Tìm ĐKXĐ của (x−2)/[(x−2)(x+1)].",
+      "Tìm điều kiện xác định của (x+1)/(x−2).",
+      "Tìm ĐKXĐ của 3/(x²+1), x thực."
+    ]
+  },
+  {
+    "problem_type_id": "KIEMTRAHAIPHANTHUCCOBANGNHAUHAYKHONG",
+    "topic_id": "PHANTHUCDAISO",
+    "topic": "Phân thức đại số",
+    "name": "Kiểm tra hai phân thức có bằng nhau hay không",
+    "description": "Kiểm tra hai phân thức có bằng nhau hay không",
+    "examples": [
+      "Hai phân thức (x+2)/(x−1) và (x+3)/x có bằng nhau trên miền chung không?",
+      "Hai phân thức (x²−16)/(x−4) và x+4 có bằng nhau trên miền chung không?"
+    ]
+  },
+  {
+    "problem_type_id": "RUTGONPHANTHUC",
+    "topic_id": "PHANTHUCDAISO",
+    "topic": "Phân thức đại số",
+    "name": "Rút gọn phân thức",
+    "description": "Rút gọn phân thức",
+    "examples": [
+      "Rút gọn (x+2)/(x+3), với x ≠ −3.",
+      "Rút gọn (x²−16)/(x−4) trên miền xác định và nêu điều kiện.",
+      "Rút gọn (2x²+4x)/(6x), với x≠0."
+    ]
+  },
+  {
+    "problem_type_id": "QUYDONGMAUTHUCCACPHANTHUC",
+    "topic_id": "PHANTHUCDAISO",
+    "topic": "Phân thức đại số",
+    "name": "Quy đồng mẫu thức các phân thức",
+    "description": "Quy đồng mẫu thức các phân thức",
+    "examples": [
+      "Quy đồng 1/(x−2) và 2/(x+2).",
+      "Quy đồng 1/(x−1) và 2/(x−1)²."
+    ]
+  },
+  {
+    "problem_type_id": "CONGPHANTHUC",
+    "topic_id": "PHANTHUCDAISO",
+    "topic": "Phân thức đại số",
+    "name": "Cộng phân thức",
+    "description": "Cộng phân thức",
+    "examples": [
+      "Cộng 2/(x−1)+3/(x−1).",
+      "Tính 1/x + 2/(x+1)."
+    ]
+  },
+  {
+    "problem_type_id": "TRUPHANTHUC",
+    "topic_id": "PHANTHUCDAISO",
+    "topic": "Phân thức đại số",
+    "name": "Trừ phân thức",
+    "description": "Trừ phân thức",
+    "examples": [
+      "Tính 2/(x+1) − (x−2)/(x+1).",
+      "Tính 2/x − 1/(x+1)."
+    ]
+  },
+  {
+    "problem_type_id": "NHANPHANTHUC",
+    "topic_id": "PHANTHUCDAISO",
+    "topic": "Phân thức đại số",
+    "name": "Nhân phân thức",
+    "description": "Nhân phân thức",
+    "examples": [
+      "Nhân (x+2)/x với x/(x−2), trên miền xác định.",
+      "Tính (2/x)·(2/(x+1))."
+    ]
+  },
+  {
+    "problem_type_id": "CHIAPHANTHUC",
+    "topic_id": "PHANTHUCDAISO",
+    "topic": "Phân thức đại số",
+    "name": "Chia phân thức",
+    "description": "Chia phân thức",
+    "examples": [
+      "Tính (2/x) : (2/(x+1)).",
+      "Tính (x+2)/(x−1) : (x+2)/x trên miền xác định."
+    ]
+  },
+  {
+    "problem_type_id": "DOIDAUTUTHUCVAMAUTHUC",
+    "topic_id": "PHANTHUCDAISO",
+    "topic": "Phân thức đại số",
+    "name": "Đổi dấu tử thức và mẫu thức",
+    "description": "Đổi dấu tử thức và mẫu thức",
+    "examples": [
+      "Viết 1/(x−2) với mẫu 2−x.",
+      "Viết (x−2)/(x−3) với tử 2−x và mẫu 3−x."
+    ]
+  },
+  {
+    "problem_type_id": "RUTGONBIEUTHUCCHUANHIEUPHANTHUC",
+    "topic_id": "PHANTHUCDAISO",
+    "topic": "Phân thức đại số",
+    "name": "Rút gọn biểu thức chứa nhiều phân thức",
+    "description": "Rút gọn biểu thức chứa nhiều phân thức",
+    "examples": [
+      "Rút gọn (1/x+2/x)·x trên miền xác định.",
+      "Rút gọn 1/x + 2/x − 2/(x+1)."
+    ]
+  },
+  {
+    "problem_type_id": "TINHGIATRIPHANTHUCHOACBIEUTHUCPHANTHUCTAIGIATRICHOTRUOCCUABIEN",
+    "topic_id": "PHANTHUCDAISO",
+    "topic": "Phân thức đại số",
+    "name": "Tính giá trị phân thức hoặc biểu thức phân thức tại giá trị cho trước của biến",
+    "description": "Tính giá trị phân thức hoặc biểu thức phân thức tại giá trị cho trước của biến",
+    "examples": [
+      "Tính (x+2)/(x−2) tại x=2.",
+      "Tính (x²−16)/(x+4) tại x=−4."
+    ]
+  },
+  {
+    "problem_type_id": "TIMGIATRICUABIENDEPHANTHUCBANG0",
+    "topic_id": "PHANTHUCDAISO",
+    "topic": "Phân thức đại số",
+    "name": "Tìm giá trị của biến để phân thức bằng 0",
+    "description": "Tìm giá trị của biến để phân thức bằng 0",
+    "examples": [
+      "Tìm x để (2x−10)/(x+1)=0.",
+      "Tìm x để (x−2)/(x−2) bằng 0."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIPHUONGTRINHTICHCOCACNHANTUBACNHAT",
+    "topic_id": "PHUONGTRINHVABAITOAN",
+    "topic": "Phương trình và bài toán lập phương trình",
+    "name": "Giải phương trình tích có các nhân tử bậc nhất",
+    "description": "Giải phương trình tích có các nhân tử bậc nhất",
+    "examples": [
+      "Giải (2x+2)(3x−6)=0.",
+      "Giải (x−2)²(3x+1)=0."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIPHUONGTRINHDUADUOCVEDANGPHUONGTRINHTICH",
+    "topic_id": "PHUONGTRINHVABAITOAN",
+    "topic": "Phương trình và bài toán lập phương trình",
+    "name": "Giải phương trình đưa được về dạng phương trình tích",
+    "description": "Giải phương trình đưa được về dạng phương trình tích",
+    "examples": [
+      "Giải (x−2)²=4(x−2).",
+      "Giải (x+1)(x−2)=3(x+1)."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIBAITOANVESOBANGCACHLAPPHUONGTRINHBACNHAT",
+    "topic_id": "PHUONGTRINHVABAITOAN",
+    "topic": "Phương trình và bài toán lập phương trình",
+    "name": "Giải bài toán về số bằng cách lập phương trình bậc nhất",
+    "description": "Giải bài toán về số bằng cách lập phương trình bậc nhất",
+    "examples": [
+      "Tổng hai số bằng 14. Số thứ hai bằng 4 lần số thứ nhất cộng 4. Tìm hai số.",
+      "Tổng hai số là 10, số lớn gấp đôi số nhỏ cộng 1. Tìm hai số bằng phương trình."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIBAITOANVETUOIBANGCACHLAPPHUONGTRINHBACNHAT",
+    "topic_id": "PHUONGTRINHVABAITOAN",
+    "topic": "Phương trình và bài toán lập phương trình",
+    "name": "Giải bài toán về tuổi bằng cách lập phương trình bậc nhất",
+    "description": "Giải bài toán về tuổi bằng cách lập phương trình bậc nhất",
+    "examples": [
+      "Hiện nay bố hơn con 30 tuổi. Sau 2 năm tuổi bố gấp 3 lần tuổi con. Tìm tuổi con hiện nay.",
+      "Mẹ hơn con 24 tuổi, hiện nay tuổi mẹ gấp 13 lần tuổi con. Tính tuổi con."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIBAITOANCHUYENDONGBANGCACHLAPPHUONGTRINHBACNHAT",
+    "topic_id": "PHUONGTRINHVABAITOAN",
+    "topic": "Phương trình và bài toán lập phương trình",
+    "name": "Giải bài toán chuyển động bằng cách lập phương trình bậc nhất",
+    "description": "Giải bài toán chuyển động bằng cách lập phương trình bậc nhất",
+    "examples": [
+      "Xe đi 120 km, lúc về tăng vận tốc từ x lên x+10 km/h và đi trong 2 giờ. Tìm vận tốc lúc đi.",
+      "Đi từ A đến B với 40 km/h, về với 60 km/h. Tổng thời gian 10 giờ. Tìm AB bằng phương trình."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIBAITOANNANGSUATCONGVIECBANGCACHLAPPHUONGTRINHBACNHAT",
+    "topic_id": "PHUONGTRINHVABAITOAN",
+    "topic": "Phương trình và bài toán lập phương trình",
+    "name": "Giải bài toán năng suất, công việc bằng cách lập phương trình bậc nhất",
+    "description": "Giải bài toán năng suất, công việc bằng cách lập phương trình bậc nhất",
+    "examples": [
+      "Một tổ dự kiến làm 120 sản phẩm trong 6 ngày. Mỗi ngày thực tế làm thêm 10 sản phẩm. Tìm số ngày thực tế.",
+      "Tổ làm 30 sản phẩm/ngày trong 2 ngày đầu, sau đó làm 40 sản phẩm/ngày. Tổng sản phẩm 180. Tính tổng số ngày."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIBAITOANPHANTRAMMUABANBANGCACHLAPPHUONGTRINHBACNHAT",
+    "topic_id": "PHUONGTRINHVABAITOAN",
+    "topic": "Phương trình và bài toán lập phương trình",
+    "name": "Giải bài toán phần trăm, mua bán bằng cách lập phương trình bậc nhất",
+    "description": "Giải bài toán phần trăm, mua bán bằng cách lập phương trình bậc nhất",
+    "examples": [
+      "Sau khi giảm giá 20%, một món hàng còn 160 nghìn đồng. Tính giá ban đầu.",
+      "Sau khi tăng 10%, giá một món đồ là 220 nghìn đồng. Tìm giá cũ."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIBAITOANCODAILUONGHINHHOCBANGCACHLAPPHUONGTRINHBACNHAT",
+    "topic_id": "PHUONGTRINHVABAITOAN",
+    "topic": "Phương trình và bài toán lập phương trình",
+    "name": "Giải bài toán có đại lượng hình học bằng cách lập phương trình bậc nhất",
+    "description": "Giải bài toán có đại lượng hình học bằng cách lập phương trình bậc nhất",
+    "examples": [
+      "Hình chữ nhật có chu vi 16 cm, chiều dài hơn chiều rộng 4 cm. Tìm hai kích thước.",
+      "Một tam giác có chu vi 13 cm, ba cạnh lần lượt x+2, 2x và 2x+1 cm. Tìm x."
+    ]
+  },
+  {
+    "problem_type_id": "XACDINHCACHESOCUAPHUONGTRINHBACHAI",
+    "topic_id": "PHUONGTRINHBACHAI",
+    "topic": "Phương trình bậc hai một ẩn",
+    "name": "Xác định các hệ số của phương trình bậc hai",
+    "description": "Xác định các hệ số của phương trình bậc hai",
+    "examples": [
+      "Xác định a,b,c của phương trình 2x² − 3x + 5 = 0.",
+      "Xác định hệ số a,b,c của phương trình 2−4x²=0."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIPHUONGTRINHBACHAIKHUYETHESOB",
+    "topic_id": "PHUONGTRINHBACHAI",
+    "topic": "Phương trình bậc hai một ẩn",
+    "name": "Giải phương trình bậc hai khuyết hệ số b",
+    "description": "Giải phương trình bậc hai khuyết hệ số b",
+    "examples": [
+      "Giải 2x²+8=0 trong tập số thực.",
+      "Giải x² − 16=0."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIPHUONGTRINHBACHAIKHUYETHESOC",
+    "topic_id": "PHUONGTRINHBACHAI",
+    "topic": "Phương trình bậc hai một ẩn",
+    "name": "Giải phương trình bậc hai khuyết hệ số c",
+    "description": "Giải phương trình bậc hai khuyết hệ số c",
+    "examples": [
+      "Giải 2x²+10x=0.",
+      "Giải (1/2)x²−(3/4)x=0."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIPHUONGTRINHBACHAIBANGCACHPHANTICHTHANHNHANTU",
+    "topic_id": "PHUONGTRINHBACHAI",
+    "topic": "Phương trình bậc hai một ẩn",
+    "name": "Giải phương trình bậc hai bằng cách phân tích thành nhân tử",
+    "description": "Giải phương trình bậc hai bằng cách phân tích thành nhân tử",
+    "examples": [
+      "Giải 2x²−18=0 bằng phân tích thành nhân tử.",
+      "Giải x² − 11x + 18=0 bằng phân tích nhân tử."
+    ]
+  },
+  {
+    "problem_type_id": "TINHBIETTHUCDELTAVAXACDINHSONGHIEM",
+    "topic_id": "PHUONGTRINHBACHAI",
+    "topic": "Phương trình bậc hai một ẩn",
+    "name": "Tính biệt thức delta và xác định số nghiệm",
+    "description": "Tính biệt thức delta và xác định số nghiệm",
+    "examples": [
+      "Tính Δ và số nghiệm thực của x²−4x+4=0.",
+      "Tính Δ và số nghiệm thực của x²+2x+5=0."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIPHUONGTRINHBACHAIBANGCONGTHUCNGHIEM",
+    "topic_id": "PHUONGTRINHBACHAI",
+    "topic": "Phương trình bậc hai một ẩn",
+    "name": "Giải phương trình bậc hai bằng công thức nghiệm",
+    "description": "Giải phương trình bậc hai bằng công thức nghiệm",
+    "examples": [
+      "Giải x² − 10x + 9=0 bằng công thức nghiệm.",
+      "Giải x²−2x−1=0 bằng công thức nghiệm."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIPHUONGTRINHBACHAIBANGCONGTHUCNGHIEMTHUGON",
+    "topic_id": "PHUONGTRINHBACHAI",
+    "topic": "Phương trình bậc hai một ẩn",
+    "name": "Giải phương trình bậc hai bằng công thức nghiệm thu gọn",
+    "description": "Giải phương trình bậc hai bằng công thức nghiệm thu gọn",
+    "examples": [
+      "Giải 2x²−12x+18=0 bằng Δ′.",
+      "Giải x² − 10x + 24=0 bằng Δ′."
+    ]
+  },
+  {
+    "problem_type_id": "TINHTONGVATICHHAINGHIEMTHEODINHLIVIETEKHICONGHIEMTHUC",
+    "topic_id": "PHUONGTRINHBACHAI",
+    "topic": "Phương trình bậc hai một ẩn",
+    "name": "Tính tổng và tích hai nghiệm theo định lí Viète (khi có nghiệm thực)",
+    "description": "Tính tổng và tích hai nghiệm theo định lí Viète (khi có nghiệm thực)",
+    "examples": [
+      "Cho phương trình 3x²−12x+9=0. Tìm tổng, tích hai nghiệm.",
+      "Tính tổng và tích nghiệm của 2x² − 10x + 12=0.",
+      "Tính tổng và tích hai nghiệm của −2x²+3x+2=0."
+    ]
+  },
+  {
+    "problem_type_id": "NHAMNGHIEMBANGDINHLIVIETE",
+    "topic_id": "PHUONGTRINHBACHAI",
+    "topic": "Phương trình bậc hai một ẩn",
+    "name": "Nhẩm nghiệm bằng định lí Viète",
+    "description": "Nhẩm nghiệm bằng định lí Viète",
+    "examples": [
+      "Nhẩm nghiệm x² + 10x + 9=0.",
+      "Nhẩm nghiệm x²−1x−2=0."
+    ]
+  },
+  {
+    "problem_type_id": "TIMHAISOBIETTONGVATICH",
+    "topic_id": "PHUONGTRINHBACHAI",
+    "topic": "Phương trình bậc hai một ẩn",
+    "name": "Tìm hai số biết tổng và tích",
+    "description": "Tìm hai số biết tổng và tích",
+    "examples": [
+      "Tìm hai số thực có tổng 10 và tích 21.",
+      "Tìm hai số thực có tổng 10 và tích 26.",
+      "Tìm hai số thực có tổng −6 và tích 9."
+    ]
+  },
+  {
+    "problem_type_id": "TINHBIEUTHUCDOIXUNGTHEOHAINGHIEMBANGDINHLIVIETE",
+    "topic_id": "PHUONGTRINHBACHAI",
+    "topic": "Phương trình bậc hai một ẩn",
+    "name": "Tính biểu thức đối xứng theo hai nghiệm bằng định lí Viète",
+    "description": "Tính biểu thức đối xứng theo hai nghiệm bằng định lí Viète",
+    "examples": [
+      "Cho x₁,x₂ là nghiệm của x²−11x+18=0. Tính x₁²+x₂².",
+      "Cho x₁,x₂ là nghiệm x²−10x+9=0. Tính 1/x₁+1/x₂."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIBAITOANTHUCTEBANGCACHLAPPHUONGTRINHBACHAI",
+    "topic_id": "PHUONGTRINHBACHAI",
+    "topic": "Phương trình bậc hai một ẩn",
+    "name": "Giải bài toán thực tế bằng cách lập phương trình bậc hai",
+    "description": "Giải bài toán thực tế bằng cách lập phương trình bậc hai",
+    "examples": [
+      "Hình chữ nhật có chiều dài hơn chiều rộng 3 cm, diện tích 10 cm². Tìm kích thước.",
+      "Tích hai số tự nhiên liên tiếp bằng 12. Tìm hai số."
+    ]
+  },
+  {
+    "problem_type_id": "KIEMTRACAPSOCOLANGHIEMCUAPHUONGTRINHBACNHATHAIANHAYKHONG",
+    "topic_id": "HEPHUONGTRINH",
+    "topic": "Hệ hai phương trình bậc nhất hai ẩn",
+    "name": "Kiểm tra cặp số có là nghiệm của phương trình bậc nhất hai ẩn hay không",
+    "description": "Kiểm tra cặp số có là nghiệm của phương trình bậc nhất hai ẩn hay không",
+    "examples": [
+      "Kiểm tra cặp (2;2) có thỏa 2x+3y=10 không.",
+      "Kiểm tra cặp (−2;3) có thỏa x−2y=−8 không."
+    ]
+  },
+  {
+    "problem_type_id": "KIEMTRACAPSOCOLANGHIEMCUAHEPHUONGTRINHHAYKHONG",
+    "topic_id": "HEPHUONGTRINH",
+    "topic": "Hệ hai phương trình bậc nhất hai ẩn",
+    "name": "Kiểm tra cặp số có là nghiệm của hệ phương trình hay không",
+    "description": "Kiểm tra cặp số có là nghiệm của hệ phương trình hay không",
+    "examples": [
+      "Kiểm tra (2;2) có là nghiệm hệ x+y=4; x−y=3 không.",
+      "Kiểm tra (−1;3) có là nghiệm hệ 2x+y=1; x−y=−4 không."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIHEPHUONGTRINHBANGPHUONGPHAPTHE",
+    "topic_id": "HEPHUONGTRINH",
+    "topic": "Hệ hai phương trình bậc nhất hai ẩn",
+    "name": "Giải hệ phương trình bằng phương pháp thế",
+    "description": "Giải hệ phương trình bằng phương pháp thế",
+    "examples": [
+      "Giải hệ bằng thế: x=y+2; 2x+y=13.",
+      "Giải hệ x=2y−2; 3x−y=5."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIHEPHUONGTRINHBANGPHUONGPHAPCONGDAISO",
+    "topic_id": "HEPHUONGTRINH",
+    "topic": "Hệ hai phương trình bậc nhất hai ẩn",
+    "name": "Giải hệ phương trình bằng phương pháp cộng đại số",
+    "description": "Giải hệ phương trình bằng phương pháp cộng đại số",
+    "examples": [
+      "Giải hệ 2x+3y=10; x−y=0.",
+      "Giải hệ bằng cộng: x+y=10; 2x−y=11."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIHEPHUONGTRINHCODAUNGOAC",
+    "topic_id": "HEPHUONGTRINH",
+    "topic": "Hệ hai phương trình bậc nhất hai ẩn",
+    "name": "Giải hệ phương trình có dấu ngoặc",
+    "description": "Giải hệ phương trình có dấu ngoặc",
+    "examples": [
+      "Giải hệ 2(x+1)+y=8; x−y=0.",
+      "Giải hệ 2(x+2)=y+4; x+y=7."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIHEPHUONGTRINHCOMAUSOLAHANGSO",
+    "topic_id": "HEPHUONGTRINH",
+    "topic": "Hệ hai phương trình bậc nhất hai ẩn",
+    "name": "Giải hệ phương trình có mẫu số là hằng số",
+    "description": "Giải hệ phương trình có mẫu số là hằng số",
+    "examples": [
+      "Giải hệ (x+2)/2+y=5; x−y=1.",
+      "Giải hệ x/2+y/3=2; x−y=0."
+    ]
+  },
+  {
+    "problem_type_id": "XACDINHTRUONGHOPHECONGHIEMDUYNHATVONGHIEMHOACVOSONGHIEM",
+    "topic_id": "HEPHUONGTRINH",
+    "topic": "Hệ hai phương trình bậc nhất hai ẩn",
+    "name": "Xác định trường hợp hệ có nghiệm duy nhất, vô nghiệm hoặc vô số nghiệm",
+    "description": "Xác định trường hợp hệ có nghiệm duy nhất, vô nghiệm hoặc vô số nghiệm",
+    "examples": [
+      "Xác định số nghiệm hệ x+2y=2; 2x+4y=4."
+    ]
+  },
+  {
+    "problem_type_id": "XACDINHNGHIEMCUAHEQUAGIAODIEMHAIDUONGTHANGVANDUNG",
+    "topic_id": "HEPHUONGTRINH",
+    "topic": "Hệ hai phương trình bậc nhất hai ẩn",
+    "name": "Xác định nghiệm của hệ qua giao điểm hai đường thẳng (vận dụng)",
+    "description": "Xác định nghiệm của hệ qua giao điểm hai đường thẳng (vận dụng)",
+    "examples": [
+      "Hai đường thẳng y=x+2 và y=−x+6 cắt nhau ở đâu? Suy ra nghiệm hệ.",
+      "Hai đường y=2x+2, y=−x+11 cắt nhau ở đâu?"
+    ]
+  },
+  {
+    "problem_type_id": "BAITOANTIMHAISO",
+    "topic_id": "LAPHEPHUONGTRINH",
+    "topic": "Giải bài toán bằng cách lập hệ hai phương trình bậc nhất hai ẩn",
+    "name": "Bài toán tìm hai số",
+    "description": "Bài toán tìm hai số",
+    "examples": [
+      "Hai số có tổng 11, hiệu (số lớn trừ số nhỏ) 5. Tìm hai số bằng hệ.",
+      "Tổng hai số là 10; số lớn gấp 4 lần số nhỏ. Tìm hai số bằng hệ."
+    ]
+  },
+  {
+    "problem_type_id": "BAITOANVETUOI",
+    "topic_id": "LAPHEPHUONGTRINH",
+    "topic": "Giải bài toán bằng cách lập hệ hai phương trình bậc nhất hai ẩn",
+    "name": "Bài toán về tuổi",
+    "description": "Bài toán về tuổi",
+    "examples": [
+      "Tổng tuổi bố và con là 36. Sau 4 năm bố vẫn hơn con 28 tuổi. Tính tuổi hiện nay.",
+      "Tổng tuổi hai người là 34. Người lớn hơn người nhỏ 24 tuổi. Tìm tuổi bằng hệ."
+    ]
+  },
+  {
+    "problem_type_id": "BAITOANCHUYENDONGCUNGCHIEUNGUOCCHIEU",
+    "topic_id": "LAPHEPHUONGTRINH",
+    "topic": "Giải bài toán bằng cách lập hệ hai phương trình bậc nhất hai ẩn",
+    "name": "Bài toán chuyển động cùng chiều, ngược chiều",
+    "description": "Bài toán chuyển động cùng chiều, ngược chiều",
+    "examples": [
+      "Hai xe cách nhau 160 km, đi về nhau và gặp sau 2 giờ. Xe A nhanh hơn B 10 km/h. Tìm vận tốc mỗi xe.",
+      "Hai xe cùng chiều cách nhau 20 km, xe sau đuổi kịp sau 2 giờ. Tổng vận tốc 90 km/h. Tìm vận tốc."
+    ]
+  },
+  {
+    "problem_type_id": "BAITOANCHUYENDONGXUOIDONGNGUOCDONG",
+    "topic_id": "LAPHEPHUONGTRINH",
+    "topic": "Giải bài toán bằng cách lập hệ hai phương trình bậc nhất hai ẩn",
+    "name": "Bài toán chuyển động xuôi dòng, ngược dòng",
+    "description": "Bài toán chuyển động xuôi dòng, ngược dòng",
+    "examples": [
+      "Thuyền xuôi 120 km trong 5 giờ, ngược 80 km trong 5 giờ. Tìm vận tốc riêng và dòng nước.",
+      "Vận tốc xuôi dòng 22, ngược dòng 16 km/h. Tìm vận tốc riêng và vận tốc dòng nước."
+    ]
+  },
+  {
+    "problem_type_id": "BAITOANNANGSUATVACONGVIECCHUNGRIENG",
+    "topic_id": "LAPHEPHUONGTRINH",
+    "topic": "Giải bài toán bằng cách lập hệ hai phương trình bậc nhất hai ẩn",
+    "name": "Bài toán năng suất và công việc chung, riêng",
+    "description": "Bài toán năng suất và công việc chung, riêng",
+    "examples": [
+      "Hai tổ cùng làm 20 sản phẩm/giờ; tổ A làm gấp 4 lần tổ B. Tìm năng suất từng tổ.",
+      "Hai vòi cùng chảy 108 lít/phút; vòi A chảy nhiều hơn vòi B 18 lít/phút. Tìm lưu lượng bằng hệ."
+    ]
+  },
+  {
+    "problem_type_id": "BAITOANMUABANGIATIENVASOLUONG",
+    "topic_id": "LAPHEPHUONGTRINH",
+    "topic": "Giải bài toán bằng cách lập hệ hai phương trình bậc nhất hai ẩn",
+    "name": "Bài toán mua bán, giá tiền và số lượng",
+    "description": "Bài toán mua bán, giá tiền và số lượng",
+    "examples": [
+      "Mua 2 bút và 3 vở hết 19 nghìn; 3 bút và 1 vở hết 11 nghìn. Tìm giá mỗi loại.",
+      "Vé người lớn 20 nghìn, vé trẻ em 10 nghìn. Có 12 vé, thu 200 nghìn. Tìm số vé mỗi loại."
+    ]
+  },
+  {
+    "problem_type_id": "BAITOANCODAILUONGHINHHOC",
+    "topic_id": "LAPHEPHUONGTRINH",
+    "topic": "Giải bài toán bằng cách lập hệ hai phương trình bậc nhất hai ẩn",
+    "name": "Bài toán có đại lượng hình học",
+    "description": "Bài toán có đại lượng hình học",
+    "examples": [
+      "Hình chữ nhật có chu vi 16 cm, chiều dài gấp 3 lần chiều rộng. Tìm chiều dài và rộng.",
+      "Hình chữ nhật có chu vi 20 cm, dài hơn rộng 6 cm. Tìm kích thước bằng hệ."
+    ]
+  },
+  {
+    "problem_type_id": "TIMDIEUKIENXACDINHCUAPHUONGTRINH",
+    "topic_id": "PHUONGTRINHCHUAANOMAU",
+    "topic": "Phương trình chứa ẩn ở mẫu",
+    "name": "Tìm điều kiện xác định của phương trình",
+    "description": "Tìm điều kiện xác định của phương trình",
+    "examples": [
+      "Tìm ĐKXĐ của (x+1)/(x−2) = 2/(x+3).",
+      "Tìm ĐKXĐ của 1/[(x−2)(x+2)] = 3/(x+2).",
+      "Tìm ĐKXĐ của 1/(x²−9)=2/(x−3)."
+    ]
+  },
+  {
+    "problem_type_id": "QUYDONGVAKHUMAUCHUAAN",
+    "topic_id": "PHUONGTRINHCHUAANOMAU",
+    "topic": "Phương trình chứa ẩn ở mẫu",
+    "name": "Quy đồng và khử mẫu chứa ẩn",
+    "description": "Quy đồng và khử mẫu chứa ẩn",
+    "examples": [
+      "Khử mẫu (x+2)/(x−1) − 3/(x+1)=0, với x≠±1.",
+      "Khử mẫu phương trình 1/(x−2) + 2 = 3/(x−2), với x≠2."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIPHUONGTRINHCHUAANOMAUQUYVEPHUONGTRINHBACNHAT",
+    "topic_id": "PHUONGTRINHCHUAANOMAU",
+    "topic": "Phương trình chứa ẩn ở mẫu",
+    "name": "Giải phương trình chứa ẩn ở mẫu quy về phương trình bậc nhất",
+    "description": "Giải phương trình chứa ẩn ở mẫu quy về phương trình bậc nhất",
+    "examples": [
+      "Giải (x+2)/(x−1)=2.",
+      "Giải 1/(x−2) = 2/(x+1)."
+    ]
+  },
+  {
+    "problem_type_id": "DOICHIEUDIEUKIENXACDINHVALOAINGHIEMKHONGTHOAMAN",
+    "topic_id": "PHUONGTRINHCHUAANOMAU",
+    "topic": "Phương trình chứa ẩn ở mẫu",
+    "name": "Đối chiếu điều kiện xác định và loại nghiệm không thỏa mãn",
+    "description": "Đối chiếu điều kiện xác định và loại nghiệm không thỏa mãn",
+    "examples": [
+      "Giải (x²−16)/(x−4)=2·4.",
+      "Giải (x−2)/(x−2)=0.",
+      "Giải (x²−1)/(x−1)=x+1."
+    ]
+  },
+  {
+    "problem_type_id": "GIAIBAITOANTHUCTEBANGPHUONGTRINHCHUAANOMAUQUYVEBACNHATVANDUNG",
+    "topic_id": "PHUONGTRINHCHUAANOMAU",
+    "topic": "Phương trình chứa ẩn ở mẫu",
+    "name": "Giải bài toán thực tế bằng phương trình chứa ẩn ở mẫu quy về bậc nhất (vận dụng)",
+    "description": "Giải bài toán thực tế bằng phương trình chứa ẩn ở mẫu quy về bậc nhất (vận dụng)",
+    "examples": [
+      "Một vòi chảy đều 120 lít trong 4 phút. Gọi x là lưu lượng lít/phút. Lập phương trình thời gian và tìm x.",
+      "Đi 120 km với vận tốc x km/h mất 3 giờ. Lập phương trình chứa ẩn ở mẫu để tìm x."
+    ]
+  },
+  {
+    "problem_type_id": "TINHCANBACHAISOHOC",
+    "topic_id": "CANBACHAIVACANBACBA",
+    "topic": "Căn bậc hai và căn bậc ba",
+    "name": "Tính căn bậc hai số học",
+    "description": "Tính căn bậc hai số học",
+    "examples": [
+      "Tính căn bậc hai số học √16.",
+      "Tính √(16/16).",
+      "Tính √0."
+    ]
+  },
+  {
+    "problem_type_id": "TIMCACCANBACHAICUAMOTSOKHONGAM",
+    "topic_id": "CANBACHAIVACANBACBA",
+    "topic": "Căn bậc hai và căn bậc ba",
+    "name": "Tìm các căn bậc hai của một số không âm",
+    "description": "Tìm các căn bậc hai của một số không âm",
+    "examples": [
+      "Tìm các căn bậc hai của 16.",
+      "Tìm mọi căn bậc hai của 16/9."
+    ]
+  },
+  {
+    "problem_type_id": "TIMDIEUKIENXACDINHCUACANTHUCBACHAI",
+    "topic_id": "CANBACHAIVACANBACBA",
+    "topic": "Căn bậc hai và căn bậc ba",
+    "name": "Tìm điều kiện xác định của căn thức bậc hai",
+    "description": "Tìm điều kiện xác định của căn thức bậc hai",
+    "examples": [
+      "Tìm ĐKXĐ của √(2−x).",
+      "Tìm điều kiện để 1/√(x−2) xác định.",
+      "Tìm ĐKXĐ của √(x²+1), x thực."
+    ]
+  },
+  {
+    "problem_type_id": "TINHCANBACHAICUAMOTBINHPHUONGAA",
+    "topic_id": "CANBACHAIVACANBACBA",
+    "topic": "Căn bậc hai và căn bậc ba",
+    "name": "Tính căn bậc hai của một bình phương (√(A²) = |A|)",
+    "description": "Tính căn bậc hai của một bình phương (√(A²) = |A|)",
+    "examples": [
+      "Rút gọn √((x−2)²) với x<2.",
+      "Tính √((−2)²)."
+    ]
+  },
+  {
+    "problem_type_id": "APDUNGQUYTACCANBACHAICUAMOTTICH",
+    "topic_id": "CANBACHAIVACANBACBA",
+    "topic": "Căn bậc hai và căn bậc ba",
+    "name": "Áp dụng quy tắc căn bậc hai của một tích",
+    "description": "Áp dụng quy tắc căn bậc hai của một tích",
+    "examples": [
+      "Tính √(16·9).",
+      "Tính √(4·16·3)."
+    ]
+  },
+  {
+    "problem_type_id": "APDUNGQUYTACCANBACHAICUAMOTTHUONG",
+    "topic_id": "CANBACHAIVACANBACBA",
+    "topic": "Căn bậc hai và căn bậc ba",
+    "name": "Áp dụng quy tắc căn bậc hai của một thương",
+    "description": "Áp dụng quy tắc căn bậc hai của một thương",
+    "examples": [
+      "Tính √(16/9).",
+      "Rút gọn √(9a²/16), với a<0."
+    ]
+  },
+  {
+    "problem_type_id": "DUATHUASORANGOAIDAUCAN",
+    "topic_id": "CANBACHAIVACANBACBA",
+    "topic": "Căn bậc hai và căn bậc ba",
+    "name": "Đưa thừa số ra ngoài dấu căn",
+    "description": "Đưa thừa số ra ngoài dấu căn",
+    "examples": [
+      "Rút gọn √(12a²), với a<0.",
+      "Đưa thừa số ra ngoài căn: √(162)."
+    ]
+  },
+  {
+    "problem_type_id": "DUATHUASOKHONGAMVAOTRONGDAUCAN",
+    "topic_id": "CANBACHAIVACANBACBA",
+    "topic": "Căn bậc hai và căn bậc ba",
+    "name": "Đưa thừa số không âm vào trong dấu căn",
+    "description": "Đưa thừa số không âm vào trong dấu căn",
+    "examples": [
+      "Đưa 10 vào dấu căn trong biểu thức 10√5.",
+      "Đưa thừa số vào căn trong a√2, với a≥0."
+    ]
+  },
+  {
+    "problem_type_id": "CONGTRUCACBIEUTHUCCHUACANBACHAI",
+    "topic_id": "CANBACHAIVACANBACBA",
+    "topic": "Căn bậc hai và căn bậc ba",
+    "name": "Cộng, trừ các biểu thức chứa căn bậc hai",
+    "description": "Cộng, trừ các biểu thức chứa căn bậc hai",
+    "examples": [
+      "Tính 2√2 + 3√2.",
+      "Tính √(162)+√8."
+    ]
+  },
+  {
+    "problem_type_id": "NHANCHIACACBIEUTHUCCHUACANBACHAI",
+    "topic_id": "CANBACHAIVACANBACBA",
+    "topic": "Căn bậc hai và căn bậc ba",
+    "name": "Nhân, chia các biểu thức chứa căn bậc hai",
+    "description": "Nhân, chia các biểu thức chứa căn bậc hai",
+    "examples": [
+      "Tính (2√2)(3√3).",
+      "Tính (2√6)/(2√3)."
+    ]
+  },
+  {
+    "problem_type_id": "KHUMAUCUABIEUTHUCLAYCAN",
+    "topic_id": "CANBACHAIVACANBACBA",
+    "topic": "Căn bậc hai và căn bậc ba",
+    "name": "Khử mẫu của biểu thức lấy căn",
+    "description": "Khử mẫu của biểu thức lấy căn",
+    "examples": [
+      "Khử mẫu của biểu thức lấy căn √(2/16).",
+      "Khử mẫu của biểu thức lấy căn √(3/2)."
+    ]
+  },
+  {
+    "problem_type_id": "TRUCCANTHUCOMAU",
+    "topic_id": "CANBACHAIVACANBACBA",
+    "topic": "Căn bậc hai và căn bậc ba",
+    "name": "Trục căn thức ở mẫu",
+    "description": "Trục căn thức ở mẫu",
+    "examples": [
+      "Trục căn thức ở mẫu của 1/(√2+1).",
+      "Trục căn thức ở mẫu của 1/√2.",
+      "Trục căn thức ở mẫu của 3/(√5−√2)."
+    ]
+  },
+  {
+    "problem_type_id": "RUTGONBIEUTHUCCHUACANBACHAI",
+    "topic_id": "CANBACHAIVACANBACBA",
+    "topic": "Căn bậc hai và căn bậc ba",
+    "name": "Rút gọn biểu thức chứa căn bậc hai",
+    "description": "Rút gọn biểu thức chứa căn bậc hai",
+    "examples": [
+      "Rút gọn (√2+2)²−2.",
+      "Rút gọn √(162) − √8."
+    ]
+  },
+  {
+    "problem_type_id": "SOSANHCACBIEUTHUCCHUACANBACHAI",
+    "topic_id": "CANBACHAIVACANBACBA",
+    "topic": "Căn bậc hai và căn bậc ba",
+    "name": "So sánh các biểu thức chứa căn bậc hai",
+    "description": "So sánh các biểu thức chứa căn bậc hai",
+    "examples": [
+      "So sánh 2√2 và √(5).",
+      "So sánh −√(10) và −√9."
+    ]
+  },
+  {
+    "problem_type_id": "TINHGIATRIBIEUTHUCCHUACANTAIGIATRICHOTRUOCCUABIEN",
+    "topic_id": "CANBACHAIVACANBACBA",
+    "topic": "Căn bậc hai và căn bậc ba",
+    "name": "Tính giá trị biểu thức chứa căn tại giá trị cho trước của biến",
+    "description": "Tính giá trị biểu thức chứa căn tại giá trị cho trước của biến",
+    "examples": [
+      "Tính √((x−2)²) tại x=-1.",
+      "Tính √((x−3)²) tại x=0.",
+      "Tính √(x²+10x+25) tại x=−7."
+    ]
+  },
+  {
+    "problem_type_id": "TINHCANBACBACUASODUONGSOAMVASO0",
+    "topic_id": "CANBACHAIVACANBACBA",
+    "topic": "Căn bậc hai và căn bậc ba",
+    "name": "Tính căn bậc ba của số dương, số âm và số 0",
+    "description": "Tính căn bậc ba của số dương, số âm và số 0",
+    "examples": [
+      "Tính căn bậc ba ∛(−125).",
+      "Tính ∛(125/8).",
+      "Tính ∛0."
+    ]
+  },
+  {
+    "problem_type_id": "TINHGIATRIBIEUTHUCCHUACANBACBA",
+    "topic_id": "CANBACHAIVACANBACBA",
+    "topic": "Căn bậc hai và căn bậc ba",
+    "name": "Tính giá trị biểu thức chứa căn bậc ba",
+    "description": "Tính giá trị biểu thức chứa căn bậc ba",
+    "examples": [
+      "Tính ∛(125) + ∛(−8).",
+      "Tính ∛(−125)·∛8."
+    ]
+  },
+  {
+    "problem_type_id": "XACDINHHESOACUAHAMSOKHIBIETMOTDIEMKHACGOCTOADOTHUOCDOTHI",
+    "topic_id": "HAMSOBACHAI",
+    "topic": "Hàm số y = ax² (a khác 0)",
+    "name": "Xác định hệ số a của hàm số khi biết một điểm khác gốc tọa độ thuộc đồ thị",
+    "description": "Xác định hệ số a của hàm số khi biết một điểm khác gốc tọa độ thuộc đồ thị",
+    "examples": [
+      "Tìm a biết parabol y=ax² đi qua (−3;−18).",
+      "Đồ thị y=ax² đi qua (2;12). Tìm a."
+    ]
+  },
+  {
+    "problem_type_id": "TINHGIATRIYKHIBIETX",
+    "topic_id": "HAMSOBACHAI",
+    "topic": "Hàm số y = ax² (a khác 0)",
+    "name": "Tính giá trị y khi biết x",
+    "description": "Tính giá trị y khi biết x",
+    "examples": [
+      "Cho y=2x². Tính y tại x=−3.",
+      "Cho y=−2x². Tính y khi x=1/2."
+    ]
+  },
+  {
+    "problem_type_id": "TIMGIATRIXKHIBIETY",
+    "topic_id": "HAMSOBACHAI",
+    "topic": "Hàm số y = ax² (a khác 0)",
+    "name": "Tìm giá trị x khi biết y",
+    "description": "Tìm giá trị x khi biết y",
+    "examples": [
+      "Cho y=2x². Tìm mọi x khi y=18.",
+      "Cho y=−2x². Tìm mọi x thực khi y=2.",
+      "Cho y=−3x². Tìm x khi y=0."
+    ]
+  },
+  {
+    "problem_type_id": "KIEMTRADIEMCOTHUOCDOTHIHAMSOHAYKHONG",
+    "topic_id": "HAMSOBACHAI",
+    "topic": "Hàm số y = ax² (a khác 0)",
+    "name": "Kiểm tra điểm có thuộc đồ thị hàm số hay không",
+    "description": "Kiểm tra điểm có thuộc đồ thị hàm số hay không",
+    "examples": [
+      "Điểm (2;10) có thuộc đồ thị y=5x² không?",
+      "Điểm (−2;−12) có thuộc y=3x² không?"
+    ]
+  },
+  {
+    "problem_type_id": "LAPBANGGIATRICUAHAMSO",
+    "topic_id": "HAMSOBACHAI",
+    "topic": "Hàm số y = ax² (a khác 0)",
+    "name": "Lập bảng giá trị của hàm số",
+    "description": "Lập bảng giá trị của hàm số",
+    "examples": [
+      "Lập bảng y=2x² với x lần lượt −2,−1,0,1,2.",
+      "Lập bảng y=−2x² tại x=−1,0,1."
+    ]
+  },
+  {
+    "problem_type_id": "XACDINHCACDIEMDEVEDOTHIPARABOL",
+    "topic_id": "HAMSOBACHAI",
+    "topic": "Hàm số y = ax² (a khác 0)",
+    "name": "Xác định các điểm để vẽ đồ thị parabol",
+    "description": "Xác định các điểm để vẽ đồ thị parabol",
+    "examples": [
+      "Tìm tọa độ hai điểm ứng với x=−2 và x=2 của y=−2x².",
+      "Tìm điểm trên đồ thị y=2x² có hoành độ 1/2 và −1/2."
+    ]
+  },
+  {
+    "problem_type_id": "XACDINHCHIEUMOVATRUCDOIXUNGCUAPARABOL",
+    "topic_id": "HAMSOBACHAI",
+    "topic": "Hàm số y = ax² (a khác 0)",
+    "name": "Xác định chiều mở và trục đối xứng của parabol",
+    "description": "Xác định chiều mở và trục đối xứng của parabol",
+    "examples": [
+      "Cho parabol y=2x². Xác định chiều mở và trục đối xứng.",
+      "Xác định chiều mở và trục đối xứng của y=−2x²."
+    ]
+  },
+  {
+    "problem_type_id": "SOSANHGIATRICUAHAMSOTAICACGIATRIXCHOTRUOC",
+    "topic_id": "HAMSOBACHAI",
+    "topic": "Hàm số y = ax² (a khác 0)",
+    "name": "So sánh giá trị của hàm số tại các giá trị x cho trước",
+    "description": "So sánh giá trị của hàm số tại các giá trị x cho trước",
+    "examples": [
+      "So sánh f(−2) và f(3) với f(x)=−2x².",
+      "So sánh f(−3) và f(−1) với f(x)=2x²."
+    ]
+  },
+  {
+    "problem_type_id": "TIMTOADOGIAODIEMCUAPARABOLVOIDUONGTHANGVANDUNG",
+    "topic_id": "HAMSOBACHAI",
+    "topic": "Hàm số y = ax² (a khác 0)",
+    "name": "Tìm tọa độ giao điểm của parabol với đường thẳng (vận dụng)",
+    "description": "Tìm tọa độ giao điểm của parabol với đường thẳng (vận dụng)",
+    "examples": [
+      "Tìm giao điểm y=2x² và y=2x.",
+      "Tìm giao điểm y=2x² với y=8."
+    ]
+  },
+  {
+    "problem_type_id": "VANDUNGHAMSOYAXVAOBAITOANTHUCTE",
+    "topic_id": "HAMSOBACHAI",
+    "topic": "Hàm số y = ax² (a khác 0)",
+    "name": "Vận dụng hàm số y = ax² vào bài toán thực tế",
+    "description": "Vận dụng hàm số y = ax² vào bài toán thực tế",
+    "examples": [
+      "Một hình vuông có cạnh x cm, diện tích S=x². Khi cạnh tăng từ 2 lên 4 cm, diện tích tăng bao nhiêu lần?",
+      "Quãng đường rơi theo mô hình s=2t² (m). Sau 3 giây, quãng đường bằng bao nhiêu?"
     ]
   }
 ]
