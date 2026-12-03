@@ -1,2 +1,6 @@
-# File này dùng để tập hợp phần gán nhãn dạng bài và lỗi.
-# Dùng Labeler ở labeler.py và create_embedding_client() ở embeddings.py.
+"""Public local embedding-based labeling API."""
+
+from .cross_encoder import CrossEncoderReranker
+from .label_content import LabelMatch, label_error, label_problem_type
+
+__all__ = ["CrossEncoderReranker", "LabelMatch", "label_error", "label_problem_type"]
