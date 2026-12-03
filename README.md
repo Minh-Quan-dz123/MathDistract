@@ -35,3 +35,61 @@ project_LLM_2/
 ## Quy ước thư mục kiểm thử
 
 Khi viết kiểm thử, mỗi thành viên tự tạo một thư mục riêng trong `tests/`, đặt tên thư mục theo người thực hiện và lưu các tệp kiểm thử của mình ở đó. Ví dụ, Minh dùng `tests/minhquan/`.
+
+## Gán nhãn bằng embedding cục bộ
+
+Model mặc định là
+[`intfloat/multilingual-e5-small`](https://huggingface.co/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3)
+tại revision
+`614241f622f53c4eeff9890bdc4f31cfecc418b3` (~0,1 tỷ tham số, 384 chiều,
+hỗ trợ tiếng Việt, license MIT), phù hợp với cấu hình 16 GB RAM / 4 GB VRAM;
+chạy CPU khi không có CUDA. Script dùng tiền tố `passage: ` cho catalog và `query: ` cho
+nội dung mới theo hướng dẫn của model. Model chạy bằng Sentence Transformers
+trên CUDA nếu có, nếu không thì dùng CPU. Lần đầu cần tải model weights về máy;
+catalog và nội dung truy vấn không được gửi tới dịch vụ embedding hay API.
+
+Cài các dependency tùy chọn rồi tạo artifact:
+
+```sh
+python -m pip install -r requirements-embeddings.txt
+python scripts/build_embeddings.py --device auto
+```
+
+`data/embeddings/` chứa `problem_type_definitions.npy`,
+`problem_type_examples.npy`, `errors.npy` và `manifest.json`. Mỗi vector định
+nghĩa/ví dụ được gắn với ID dạng bài; mỗi vector lỗi được gắn với mã lỗi và các
+dạng bài áp dụng. Manifest lưu hash catalog, fingerprint tiền xử lý và
+ID/revision model. Lần chạy sau chỉ tái sử dụng artifact khi mọi fingerprint
+và checksum còn khớp; artifact thiếu, hỏng hoặc cũ sẽ báo lỗi. Sau khi chủ động
+thay catalog hoặc phiên bản
+tiền xử lý/model, tạo lại bằng `python scripts/build_embeddings.py --force`.
+Có thể thêm `--local-files-only` để cấm tải model và chỉ dùng bản đã có trong
+cache Hugging Face.
+
+API `math_distractors.labeling.label_problem_type(question)` và
+`label_error(incorrect_step, context="", problem_type_id=None)` trả về
+`LabelMatch(label_id, similarity)`. Hàm gán lỗi chỉ xét các ID trong
+`applicable_problem_type_ids` khi đã biết `problem_type_id`; luôn chọn top-1
+không đặt ngưỡng từ chối. Gán dạng bài dùng vector riêng cho phần định nghĩa
+và mỗi ví dụ; mặc định gộp cân bằng definition và trung bình top-3 ví dụ,
+có thể so sánh với `aggregation="max"`. Chạy
+`python scripts/evaluate_problem_type_retrieval.py` để đánh giá leave-one-out
+so với baseline trước đó. Cách tính điểm xác suất và xếp hạng distractor được
+mô tả trong `src/math_distractors/README.md`.
+Cross-encoder gán nhãn dạng bài là tùy chọn, chỉ dùng cục bộ và cần tải trọng
+số rõ ràng bằng `python scripts/download_cross_encoder.py`; xem cách đánh giá
+ứng viên và reranker trong `scripts/README.md`.
+
+Kiểm thử mặc định không tải model:
+
+```sh
+python -m unittest discover -s tests
+```
+
+Sau khi đã tải model bằng `build_embeddings.py`, có thể chạy smoke test cục bộ
+không truy cập mạng trong PowerShell:
+
+```powershell
+$env:MATHDISTRACT_REAL_MODEL_SMOKE = "1"
+python -m unittest discover -s tests -p test_real_embedding_smoke.py -v
+```
