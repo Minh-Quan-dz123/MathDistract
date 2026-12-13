@@ -4,6 +4,8 @@
 project_LLM_2/
 ├── AGENTS.md
 ├── README.md
+├── docs/
+│   └── data_contract.md            (hợp đồng dữ liệu giữa hai phần)
 ├── data/
 │   ├── embeddings/                             (3)
 │   ├── labels/                                 (2)
@@ -31,6 +33,19 @@ project_LLM_2/
 │           └── label_content.py    (3)
 └── tests/
 ```
+
+## Hợp đồng dữ liệu giữa hai phần
+
+Người làm phần model (`models.py`, `call_api_and_prompt/`) và người làm phần xử
+lý kết quả (`validation.py`, `__main__.py`, `scoring.py`) phải bám đúng một
+hợp đồng dữ liệu: người trước trả về danh sách nhánh sai `Branch` (gồm
+`steps`, `correct_step`, `wrong_step`, `final_answer`, `error_id`), người sau
+lọc, chấm điểm, xếp hạng và in kết quả.
+
+Đọc [`docs/data_contract.md`](docs/data_contract.md) trước khi viết code: tài
+liệu đó chốt trường dữ liệu, ràng buộc (không cascade, mỗi nhánh một `error_id`,
+đáp án trùng đáp án đúng thì loại), mã lý do loại và quy tắc so sánh `45` với
+`45.0`.
 
 ## Quy ước thư mục kiểm thử
 
