@@ -4,7 +4,11 @@
 
 Dự án sinh phương án nhiễu cho bài toán đại số tiếng Việt lớp 4–8. `README.md` mô tả luồng xử lý và CLI dùng Python 3.13. Đặt mã nguồn trong `src/math_distractors/`, mã chuẩn bị dữ liệu trong `scripts/`, bài kiểm thử trong `tests/` và dữ liệu kiểm thử trong `tests/fixtures/`.
 
-`data/labels/` chứa danh mục dạng bài và lỗi. `data/main/` chứa bảng mẫu `student_error_counts.csv` và hai bảng tỷ lệ suy ra từ đó. `data/embeddings/` dành cho vector và chỉ mục hàng tương ứng.
+`data/labels/` chứa danh mục dạng bài và lỗi. `data/maindata/` chứa bảng mẫu `student_error_counts.csv` và hai bảng tỷ lệ suy ra từ đó. `data/embeddings/` dành cho vector và chỉ mục hàng tương ứng. `docs/` chứa tài liệu dùng chung giữa các phần.
+
+## Hợp đồng dữ liệu giữa hai phần
+
+Phần sinh đáp án nhiễu (`models.py`, `call_api_and_prompt/`) và phần xử lý kết quả (`validation.py`, `__main__.py`, `scoring.py`) trao đổi dữ liệu theo `docs/data_contract.md`. Đọc tài liệu đó trước khi thêm, đổi tên hay xoá trường dữ liệu, đổi mã lý do loại hoặc đổi cách so sánh đáp án. Thay đổi phá tương thích phải tăng `contract_version` và báo người còn lại.
 
 ## Lệnh phát triển
 
