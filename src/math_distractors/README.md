@@ -1,5 +1,16 @@
 # Labeling API
 
+## Data contract with the generation side
+
+`models.py` (generation) and `validation.py` / `__main__.py` (result
+processing) exchange the record described in
+[`docs/data_contract.md`](../../docs/data_contract.md). In short: the generator
+returns one flat branch per injected error with `steps`, `correct_step`,
+`wrong_step`, `final_answer` and a single `error_id`; the result side rejects
+branches whose `final_answer` equals the correct answer or another branch, then
+scores and ranks the rest. No error cascading, no threshold beyond the
+labeler's own.
+
 `math_distractors.labeling` exposes two local top-1 labelers:
 
 ```python
