@@ -1,37 +1,86 @@
 # Cấu trúc thư mục
 
 ```text
-project_LLM_2/
+MathDistract/
 ├── AGENTS.md
 ├── README.md
+├── pyproject.toml                   (metadata, cấu hình ruff)
+├── .editorconfig / .gitattributes   (UTF-8, LF, 4 dấu cách)
+├── requirements-embeddings.txt
 ├── docs/
-│   └── data_contract.md            (hợp đồng dữ liệu giữa hai phần)
+│   ├── data_contract.md             (hợp đồng dữ liệu giữa hai phần)
+│   └── generation_design.md         (thiết kế phần sinh và tiêm lỗi)
 ├── data/
-│   ├── embeddings/                             (3)
-│   ├── labels/                                 (2)
+│   ├── embeddings/                  (artifact embedding, không commit)
+│   ├── labels/
 │   │   ├── errors_labels.json
 │   │   └── problem_types.json
-│   ├── maindata/                               (2)
-│   │   ├── general_error_probabilities.csv
-│   │   ├── student_error_counts.csv
-│   │   └── topic_error_probabilities.csv
-│   └── raw/
-├── scripts/
-│   ├── build_embeddings.py                     (3)
-│   └── build_stats.py                          (2)
+│   └── maindata/
+│       ├── guide.txt                (phạm vi dạng bài, ghi chú thu thập)
+│       ├── general_error_probabilities.csv
+│       ├── student_error_counts.csv
+│       └── topic_error_probabilities.csv
+├── scripts/                         (build_stats, build_embeddings, đánh giá)
 ├── src/
 │   └── math_distractors/
-│       ├── __init__.py
-│       ├── __main__.py             (1)
-│       ├── models.py               (1)
-│       ├── validation.py           (1)
-│       ├── call_api_and_prompt/    (1)
-│       │   ├── __init__.py
-│       │   └── llm.py
-│       └── labeling/
-│           ├── __init__.py
-│           └── label_content.py    (3)
-└── tests/
+│       ├── __main__.py              (CLI, người 2)
+│       ├── answers.py               (chuẩn hoá và so sánh đáp án, dùng chung)
+│       ├── models.py                (Q, S, Method, Branch)
+│       ├── text.py                  (chuẩn hoá bước giải)
+│       ├── scoring.py               (score1, score2, xếp hạng; người 2)
+│       ├── validation.py            (lọc đáp án; người 2)
+│       ├── call_api_and_prompt/     (phần sinh; người 1)
+│       │   ├── pipeline.py          (generate_branches, build_default_generator)
+│       │   ├── generate.py          (DistractorGenerator, bước B1–B7)
+│       │   ├── filters.py           (lọc hướng giải, loại nhánh trùng)
+│       │   ├── parsing.py           (kiểm tra JSON từ LLM)
+│       │   ├── prompts.py
+│       │   ├── llm.py               (client LLM tương thích OpenAI)
+│       │   ├── labeler.py           (gán nhãn embedding, dùng chung encoder)
+│       │   └── catalog.py           (đọc errors_labels.json)
+│       └── labeling/                (gán nhãn embedding cục bộ)
+└── tests/                           (mỗi thành viên một thư mục)
+```
+
+## Sinh đáp án nhiễu
+
+Thiết kế chi tiết nằm ở [`docs/generation_design.md`](docs/generation_design.md).
+Cấu hình LLM qua biến môi trường (API key không được ghi vào code hay log):
+
+```sh
+export MATHDISTRACT_LLM_API_KEY=...
+export MATHDISTRACT_LLM_MODEL=...
+export MATHDISTRACT_LLM_BASE_URL=https://api.openai.com/v1   # tuỳ chọn
+```
+
+```python
+from math_distractors.call_api_and_prompt import (
+    build_default_generator,
+    generate_branches,
+)
+
+generator = build_default_generator()
+branches = generate_branches(
+    {
+        "question": "Giải phương trình 2x + 3 = 11.",
+        "solution": ["2x + 3 = 11", "2x = 11 - 3", "2x = 8", "x = 4"],
+        "answer": "4",
+    },
+    generator,
+)
+```
+
+Lệnh trên gửi đề và lời giải tới nhà cung cấp LLM và cần artifact trong
+`data/embeddings/` (xem phần gán nhãn bên dưới).
+
+## Quy ước mã nguồn
+
+Mã Python theo PEP 8, kiểm tra và định dạng bằng `ruff` với cấu hình trong
+`pyproject.toml` (dòng tối đa 88 ký tự, sắp xếp import, cú pháp Python 3.13):
+
+```sh
+ruff format .
+ruff check .
 ```
 
 ## Hợp đồng dữ liệu giữa hai phần

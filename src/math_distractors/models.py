@@ -1,77 +1,149 @@
-# File này định nghĩa cấu trúc dữ liệu chính của hệ thống.
-# Định nghĩa class Q, class S và class A.
+"""Core data structures of the generation side.
 
-"""
-class Q: 
- - thuộc tính: có ít nhất các thuộc tính sau
-    + cần chứa nội dung câu hỏi, lời giải mẫu S0, đáp án mẫu A0
-    + list[S]
-    + nhãn Q 
+``Q`` is one question with its sample solution ``S0`` and answer ``A0``.
+``Method`` is one correct solution path. ``S`` is one step of a path and can
+have errors injected into it. ``Branch`` is one wrong answer with exactly one
+injected error, in the shape fixed by ``docs/data_contract.md``.
 
- - phương thức: 
-    + hàm gán nhãn gán nhãn chủ đề và loại câu hỏi: 
-        input: nội dung của Q
-        thực hiện: [trình bày ở file label_content.py] (của người 3)
-        output: nhãn của Q 
-
-    + hàm dùng để call api để yêu cầu LLM trả về danh sách các lời giải/phương pháp giải
-      khác nhau cho bài này.
-        input: nội dung của Q, S0, A0
-        thực hiện: [call api, tự thiết kế chương trình, prompt]
-        output: cũng tự thiết kế (có thể trả về danh sách lời giải thôi, ko cần phức tạp gì)
- - 
+Scoring and ranking of wrong answers belong to the result-processing side
+(``scoring.ScoredDistractor``), so there is no answer class here.
 """
 
-"""
-class S: đại diện cho từng bước giải (ví dụ S[1,2])
- - thuộc tính: có ít nhất các thuộc tính sau
-    + cần chứa nội dung câu hỏi 
-    + lời giải đúng của luồng hiện tại
-    + đáp án đúng A0, đáp án sai A_i (A_i có thể đang rỗng)
-    + nội dung bước tính toán hiện tại
-    + loại nhãn sai của S (có 2 loại S, S tính đúng và S tính sai)
-    + mô tả lỗi
+from __future__ import annotations
 
- - phương thức: 
-    + hàm gán nhãn gán nhãn lỗi sai (nếu S đang thuộc loại tính S)
-        input: nội dung bước tính toán sai hiện tại
-        thực hiện: [trình bày ở file label_content.py] (của người số 3)
-        output: nhãn loại lỗi
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING, Any
+
+from .text import is_restatement
+
+if TYPE_CHECKING:
+    from .call_api_and_prompt.generate import DistractorGenerator
+
+CONTRACT_VERSION = 1
+DEFAULT_DATASET_ID = "THCS_X_GIALAP"
+SAMPLE_STRATEGY = "Lời giải mẫu"
 
 
-    + hàm dùng để call api để tiêm lỗi (thường S loại tính đúng mới gọi)
-        input: nội dung của Q, lời giải đúng của luồng hiện tại, A0, nội dung bước tính toán hiện tại
-        thực hiện: [call api, tự thiết kế] 
-        output: cũng tự thiết kế (có thể trả về danh sách các bước lời giải, trong đó bước đầu tiên là bước tiêm lỗi, còn các bước còn lại thì vẫn bình thường)
- 
-"""
+@dataclass(frozen=True)
+class Method:
+    """One correct solution path; ``index`` 0 is the sample solution S0."""
+
+    index: int
+    strategy: str
+    steps: tuple[str, ...]
+    final_answer: str
+
+    def __post_init__(self) -> None:
+        if self.index < 0:
+            raise ValueError("method index must be non-negative")
+        if not self.steps:
+            raise ValueError("a method needs at least one step")
+        object.__setattr__(self, "steps", tuple(self.steps))
 
 
-"""
-class A: đại diện cho từng từng đáp án (cả đáp án đúng và sai)
- - thuộc tính:
-    + nội dung của A:
-    + nhãn lỗi của A (nếu đây là đáp án sai)
-    + điểm loại 1 (khởi tạo = 0)
-    + điểm loại 2 (khởi tạo = 0)
+@dataclass(frozen=True)
+class Branch:
+    """One wrong solution path: exactly one injected error, no cascading."""
 
- - phương thức: 
-    + hàm chấm điểm: 
-        input: nhãn lỗi của A
-        thực hiện: truy vấn 2 file thống kê tỉ lệ lỗi là 
-                general_error_probabilities.csv và topic_error_probabilities.csv
-        output: [điểm loại 1, điểm loại 2]
- 
-"""
+    problem_type_id: str
+    method_index: int
+    step_index: int
+    steps: tuple[str, ...]
+    correct_step: str
+    wrong_step: str
+    final_answer: str
+    error_id: str
+    similarity: float | None = None
+    contract_version: int = CONTRACT_VERSION
 
-"""
-Hàm xếp hạng các lỗi
-def rank_distractors() -> đơn giản là 1 hàm sort các điểm loại 1, điểm loại 2 của danh sách các A
-"""
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "steps", tuple(self.steps))
+        if not 0 <= self.step_index < len(self.steps):
+            raise ValueError("step_index must point into steps")
+        if self.steps[self.step_index] != self.wrong_step:
+            raise ValueError("wrong_step must appear in steps at step_index")
 
-"""
-Lưu ý quan trọng, người thực hiện tự tìm cách để tối ưu việc LLM sinh quá nhiều phương pháp giải 
-mà nó tự cho là khác nhau nhưng thật ra lại giống nhau, ví dụ tự gộp các bước để tự bịa ra 1 lời giải mới
-"""
+    def to_dict(self) -> dict[str, Any]:
+        """Return the record in the field order of the data contract."""
+        record: dict[str, Any] = {
+            "contract_version": self.contract_version,
+            "problem_type_id": self.problem_type_id,
+            "method_index": self.method_index,
+            "step_index": self.step_index,
+            "steps": list(self.steps),
+            "correct_step": self.correct_step,
+            "wrong_step": self.wrong_step,
+            "final_answer": self.final_answer,
+            "error_id": self.error_id,
+        }
+        if self.similarity is not None:
+            record["similarity"] = self.similarity
+        return record
 
 
+@dataclass
+class S:
+    """One step of a correct solution path."""
+
+    q: Q
+    method: Method
+    index: int
+
+    @property
+    def content(self) -> str:
+        return self.method.steps[self.index]
+
+    def is_injectable(self) -> bool:
+        """Return False for a step that only restates the question."""
+        return not is_restatement(self.content, self.q.question)
+
+    def inject_errors(self, generator: DistractorGenerator) -> list[Branch]:
+        """Inject each applicable error into this step (B5–B7)."""
+        return generator.inject(self.q, self.method, self.index)
+
+
+@dataclass
+class Q:
+    """A question with its sample solution S0 and answer A0."""
+
+    question: str
+    solution: list[str]
+    answer: str
+    dataset_id: str = DEFAULT_DATASET_ID
+    problem_type_id: str | None = None
+    methods: list[Method] = field(default_factory=list)
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.question, str) or not self.question.strip():
+            raise ValueError("question must be a non-empty string")
+        if (
+            not isinstance(self.solution, list)
+            or not self.solution
+            or not all(isinstance(step, str) and step.strip() for step in self.solution)
+        ):
+            raise ValueError("solution must be a non-empty list of steps")
+        if not isinstance(self.answer, str) or not self.answer.strip():
+            raise ValueError("answer must be a non-empty string")
+        if not isinstance(self.dataset_id, str) or not self.dataset_id.strip():
+            raise ValueError("dataset_id must be a non-empty string")
+
+    @property
+    def sample_method(self) -> Method:
+        return Method(0, SAMPLE_STRATEGY, tuple(self.solution), self.answer)
+
+    def label(self, generator: DistractorGenerator) -> str:
+        """Assign and return the problem-type ID (B1)."""
+        self.problem_type_id = generator.label_problem_type(self.question)
+        return self.problem_type_id
+
+    def generate_methods(self, generator: DistractorGenerator) -> list[Method]:
+        """Build the list of distinct correct solution paths (B2–B3)."""
+        self.methods = generator.generate_methods(self)
+        return self.methods
+
+    def steps(self, method: Method) -> list[S]:
+        return [S(self, method, index) for index in range(len(method.steps))]
+
+    def generate_branches(self, generator: DistractorGenerator) -> list[Branch]:
+        """Run the full generation flow and return the wrong branches."""
+        return generator.generate(self)

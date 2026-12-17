@@ -72,7 +72,7 @@ sau tính tiếp trên giá trị đã sai.
 | `correct_step` | `str` | ✅ | Nội dung bước đúng ban đầu, dùng để truy vết |
 | `wrong_step` | `str` | ✅ | Nội dung bước sau khi tiêm; phải xuất hiện trong `steps` |
 | `final_answer` | `str` | ✅ | Đáp án cuối của luồng sai, dạng máy đọc được |
-| `error_id` | `str` | ✅ | Kết quả `label_error(wrong_step, problem_type_id=...)`, phải nằm trong `applicable_problem_type_ids` |
+| `error_id` | `str` | ✅ | Kết quả `label_error("<mô tả lỗi>. <wrong_step>", context=question, problem_type_id=...)`, phải nằm trong `applicable_problem_type_ids` và trùng lỗi được yêu cầu tiêm |
 | `similarity` | `float 0..1` | ❌ | Điểm của `label_error`, chỉ để ghi log và truy vết |
 
 Nhánh trùng hướng giải (cùng `method_index` và cùng `steps`) do người 1 tự loại
@@ -151,6 +151,9 @@ Chuẩn hoá trước khi so sánh, theo thứ tự:
    thường.
 
 Ví dụ coi là **bằng nhau**: `45` = `45.0` = `45,0` = `45.00`, `1/2` = `0.5`.
+
+Cài đặt dùng chung: `math_distractors.answers.normalize_answer` và
+`answers_equal`. Cả hai phần import từ đó, không tự viết lại.
 
 Đáp án không phải số (ví dụ `vô nghiệm`, `vô số nghiệm`, nghiệm dạng tập hợp)
 được so sánh theo chuỗi đã chuẩn hoá ở bước 4; cần thống nhất cách viết với

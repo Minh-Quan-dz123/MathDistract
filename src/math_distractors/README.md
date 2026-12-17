@@ -1,5 +1,8 @@
 # Labeling API
 
+The generation side (`call_api_and_prompt/`) is described in
+[`docs/generation_design.md`](../../docs/generation_design.md).
+
 ## Data contract with the generation side
 
 `models.py` (generation) and `validation.py` / `__main__.py` (result
