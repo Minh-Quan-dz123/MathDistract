@@ -74,6 +74,35 @@ branches = generate_branches(
 Lệnh trên gửi đề và lời giải tới nhà cung cấp LLM và cần artifact trong
 `data/embeddings/` (xem phần gán nhãn bên dưới).
 
+## Chạy CLI
+
+CLI `python -m math_distractors` đọc một tệp JSON đầu vào (hoặc `stdin` khi
+không có `--input`), sinh nhánh sai, lọc, chấm điểm và xếp hạng, rồi in JSON
+kết quả có nhãn `"data_source": "simulated"`.
+
+Cần làm trước khi chạy:
+
+1. Tạo artifact embedding: `python scripts/build_embeddings.py --device auto`.
+2. Đặt ba biến môi trường `MATHDISTRACT_LLM_BASE_URL`,
+   `MATHDISTRACT_LLM_API_KEY`, `MATHDISTRACT_LLM_MODEL` (xem phần trên).
+
+Ví dụ tệp `cau.json`:
+
+```json
+{
+  "question": "Giải phương trình 2x + 3 = 11.",
+  "solution": ["2x + 3 = 11", "2x = 11 - 3", "2x = 8", "x = 4"],
+  "answer": "4"
+}
+```
+
+```sh
+python -m math_distractors --input cau.json
+```
+
+Tùy chọn: `--max-methods` (mặc định 2), `--indent` (mặc định 2). Mã thoát:
+`0` thành công, `1` lỗi LLM, `2` đầu vào/cấu hình sai, `3` thiếu bảng thống kê.
+
 ## Quy ước mã nguồn
 
 Mã Python theo PEP 8, kiểm tra và định dạng bằng `ruff` với cấu hình trong

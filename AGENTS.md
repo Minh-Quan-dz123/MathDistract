@@ -19,7 +19,7 @@ python -m json.tool data/labels/problem_types.json
 python -m json.tool data/labels/errors_labels.json
 ```
 
-Định dạng và kiểm tra PEP 8 bằng `ruff format .` và `ruff check .` (cấu hình trong `pyproject.toml`). `scripts/build_stats.py` tạo lại bảng tỷ lệ; `scripts/build_embeddings.py` tạo lại vector và chỉ mục. CLI (`python -m math_distractors`) chưa được viết.
+Định dạng và kiểm tra PEP 8 bằng `ruff format .` và `ruff check .` (cấu hình trong `pyproject.toml`). `scripts/build_stats.py` tạo lại bảng tỷ lệ; `scripts/build_embeddings.py` tạo lại vector và chỉ mục. CLI `python -m math_distractors --input cau.json` sinh, lọc, chấm điểm và xếp hạng đáp án nhiễu; cần chạy `scripts/build_embeddings.py` và đặt các biến `MATHDISTRACT_LLM_*` (xem `README.md`).
 
 ## Quy ước mã nguồn và dữ liệu
 

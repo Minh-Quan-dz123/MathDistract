@@ -100,9 +100,15 @@ trước khi trả về.
 ```json
 {
   "contract_version": 1,
-  "input": {"question": "...", "solution": ["..."], "answer": "4"},
+  "input": {
+    "question": "...",
+    "solution": ["..."],
+    "answer": "4",
+    "dataset_id": "THCS_X_GIALAP"
+  },
   "problem_type_id": "GIAIPHUONGTRINHDANGAXB0",
   "dataset_id": "THCS_X_GIALAP",
+  "data_source": "simulated",
   "ranked": [
     {
       "rank": 1,
@@ -111,7 +117,10 @@ trước khi trả về.
       "score1": 0.184,
       "score2": 0.093,
       "correct_step": "2x = 11 - 3",
-      "wrong_step": "2x = 11 + 3"
+      "wrong_step": "2x = 11 + 3",
+      "steps": ["2x + 3 = 11", "2x = 11 + 3", "2x = 14", "x = 7"],
+      "method_index": 0,
+      "step_index": 1
     }
   ],
   "rejected": [
@@ -124,9 +133,16 @@ trước khi trả về.
 }
 ```
 
+- `data_source` luôn là `"simulated"`: dữ liệu sinh ra từ bảng thống kê mô
+  phỏng, phải được ghi nhãn rõ theo `data/maindata/guide.txt` (mục 4 của hợp
+  đồ này; thêm trường tuỳ chọn nên không tăng `contract_version`).
+- `input` chép lại đúng `question`, `solution`, `answer` của đầu vào và
+  `dataset_id` sau khi điền mặc định.
 - `ranked` xếp theo `score1` giảm dần, rồi `score2` giảm dần, hoà thì giữ nguyên
-  thứ tự đầu vào (đúng như `scoring.rank_distractors`).
-- `rejected` giữ lại để debug prompt của người 1, không được bỏ im lặng.
+  thứ tự đầu vào (đúng như `scoring.rank_distractors`). Mỗi mục còn có
+  `steps`, `method_index`, `step_index` để truy vết nhánh sinh ra đáp án.
+- `rejected` giữ lại để debug prompt của người 1, không được bỏ im lặng; mỗi
+  mục chỉ có đúng ba trường `final_answer`, `error_id`, `reason`.
 
 Mã lý do loại (chữ hoa, không dấu, theo quy ước mã nhãn của dự án):
 
@@ -135,9 +151,10 @@ Mã lý do loại (chữ hoa, không dấu, theo quy ước mã nhãn của dự
 | `TRUNG_DAP_AN_DUNG` | `final_answer` bằng `A0` sau khi chuẩn hoá |
 | `TRUNG_DAP_AN_KHAC` | Trùng đáp án của một nhánh khác; chỉ giữ nhánh xuất hiện trước |
 | `KHONG_PARSE_DUOC` | `final_answer` rỗng hoặc không phân tích được |
-| `BUOC_KHONG_NHAT_QUAN` | Bước sau không suy ra được từ bước trước ở mức kiểm tra được |
-| `THIEU_TRUONG` | Thiếu trường bắt buộc trong `Branch` |
-| `LOI_KHONG_AP_DUNG` | `error_id` không nằm trong `applicable_problem_type_ids` của dạng bài |
+| `BUOC_KHONG_NHAT_QUAN` | `step_index` vượt quá độ dài `steps`, hoặc `steps[step_index]` khác `wrong_step` sau khi chuẩn hoá khoảng trắng hai đầu; chưa kiểm tra số học sâu hơn |
+| `THIEU_TRUONG` | Thiếu trường bắt buộc trong `Branch`, hoặc trường bắt buộc sai kiểu (ví dụ `steps` không phải danh sách chuỗi, `step_index` không phải số nguyên, `step_index` âm, chuỗi rỗng) |
+| `LOI_KHONG_AP_DUNG` | `error_id` không nằm trong `applicable_problem_type_ids` của dạng bài, hoặc `problem_type_id` của nhánh khác dạng bài đang xét |
+| `SAI_PHIEN_BAN` | `contract_version` khác `1` hoặc không phải số nguyên |
 
 ## 5. Quy tắc chuẩn hoá và so sánh đáp án
 
@@ -158,6 +175,10 @@ Cài đặt dùng chung: `math_distractors.answers.normalize_answer` và
 Đáp án không phải số (ví dụ `vô nghiệm`, `vô số nghiệm`, nghiệm dạng tập hợp)
 được so sánh theo chuỗi đã chuẩn hoá ở bước 4; cần thống nhất cách viết với
 người 1 khi gặp dạng bài này.
+
+Ở bản này, `validation.py` chỉ kiểm tra cấu trúc và việc `steps[step_index]`
+khớp `wrong_step` sau khi chuẩn hoá khoảng trắng hai đầu; không kiểm tra số
+học sâu hơn giữa các bước.
 
 ## 6. Phiên bản
 

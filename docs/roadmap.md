@@ -16,7 +16,7 @@ có kiểm thử; phần xử lý kết quả của người 2 mới có `scorin
 | Kiểm thử toàn bộ | 67 test, 1 skip, ~7 giây | `python -m unittest discover -s tests` |
 | Định dạng mã | `ruff check .` sạch, 47 tệp đã format | `pyproject.toml` |
 | Hợp đồng dữ liệu | Đã chốt bản 1 | `docs/data_contract.md` |
-| Lọc, xếp hạng, in kết quả | **Chưa** | `validation.py`, `__main__.py` chỉ có docstring |
+| Lọc, xếp hạng, in kết quả | Xong (T2.1–T2.5) | `validation.py`, `__main__.py`, `tests/minhquan/` |
 
 ## 2. Người 2 — phần xử lý kết quả (ưu tiên cao nhất)
 
