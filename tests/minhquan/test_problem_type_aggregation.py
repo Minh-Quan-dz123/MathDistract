@@ -1,11 +1,6 @@
-import sys
 import unittest
-from pathlib import Path
 
 import numpy as np
-
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "src"))
 
 from math_distractors.labeling.embedding_artifacts import (
     ArtifactBundle,
@@ -53,9 +48,7 @@ class ProblemTypeAggregationTests(unittest.TestCase):
 
     def test_max_and_balanced_top_k_mean_compare_grouped_vectors(self):
         query = np.asarray([1.0, 0.0], dtype=np.float32)
-        max_scores = aggregate_problem_type_scores(
-            query, self.bundle, strategy="max"
-        )
+        max_scores = aggregate_problem_type_scores(query, self.bundle, strategy="max")
         balanced_scores = aggregate_problem_type_scores(
             query, self.bundle, strategy="balanced_top_k_mean", top_k=3
         )

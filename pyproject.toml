@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "math-distractors"
+version = "0.1.0"
+description = "Sinh phương án nhiễu cho bài toán Số và Đại số tiếng Việt lớp 5–9."
+readme = "README.md"
+requires-python = ">=3.13"
+# Keep in sync with requirements-embeddings.txt.
+dependencies = ["numpy>=2.0,<3.0"]
+
+[project.optional-dependencies]
+embeddings = ["sentence-transformers==5.1.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+src = ["src", "scripts", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Scripts add src/ to sys.path before importing the package.
+"scripts/*.py" = ["E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["math_distractors"]

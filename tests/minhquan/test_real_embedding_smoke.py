@@ -1,14 +1,12 @@
 import os
-from pathlib import Path
-import sys
 import unittest
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "src"))
-
-from math_distractors.labeling.embedding_artifacts import LocalModelEncoder, encode_query
+from math_distractors.labeling.embedding_artifacts import (
+    LocalModelEncoder,
+    encode_query,
+)
 
 
 @unittest.skipUnless(

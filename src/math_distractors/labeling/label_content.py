@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .cross_encoder import CrossEncoderReranker, Reranker
 from .embedding_artifacts import (
     MODEL_ID,
     MODEL_REVISION,
@@ -19,7 +20,6 @@ from .embedding_artifacts import (
     encode_query,
     load_artifacts,
 )
-from .cross_encoder import CrossEncoderReranker, Reranker
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 
@@ -62,7 +62,9 @@ def _load(
     if encoder is None:
         expected = {"model_id": MODEL_ID, "revision": MODEL_REVISION}
         if bundle.model_fingerprint != expected:
-            raise ValueError("the cached artifacts use a model version unsupported by this labeler")
+            raise ValueError(
+                "the cached artifacts use a model version unsupported by this labeler"
+            )
         selected_encoder = LocalModelEncoder()
     else:
         selected_encoder = encoder
@@ -100,7 +102,11 @@ def label_problem_type(
         raise ValueError("query text must be a non-empty string")
     if not isinstance(rerank, bool):
         raise ValueError("rerank must be a boolean")
-    if isinstance(candidate_k, bool) or not isinstance(candidate_k, int) or candidate_k < 1:
+    if (
+        isinstance(candidate_k, bool)
+        or not isinstance(candidate_k, int)
+        or candidate_k < 1
+    ):
         raise ValueError("candidate_k must be a positive integer")
     bundle, selected_encoder = _load(root, artifact_dir, encoder)
     query = encode_query(selected_encoder, question)
@@ -115,14 +121,17 @@ def label_problem_type(
 
     if candidate_k > len(label_ids):
         raise ValueError(
-            f"candidate_k cannot exceed the number of problem-type labels ({len(label_ids)})"
+            "candidate_k cannot exceed the number of problem-type labels "
+            f"({len(label_ids)})"
         )
     selected_reranker = reranker if reranker is not None else CrossEncoderReranker()
     catalog_path = root / "data" / "labels" / "problem_types.json"
     try:
         catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise ValueError(f"{catalog_path}: cannot read problem-type catalog: {exc}") from exc
+        raise ValueError(
+            f"{catalog_path}: cannot read problem-type catalog: {exc}"
+        ) from exc
     records_by_id = {record.get("problem_type_id"): record for record in catalog}
     if set(records_by_id) != set(label_ids):
         raise ValueError("problem-type catalog IDs do not match the embedding artifact")
@@ -162,7 +171,9 @@ def label_error(
     if not isinstance(incorrect_step, str) or not isinstance(context, str):
         raise ValueError("incorrect_step and context must be strings")
     bundle, selected_encoder = _load(root, artifact_dir, encoder)
-    query_text = " ".join(part.strip() for part in (context, incorrect_step) if part.strip())
+    query_text = " ".join(
+        part.strip() for part in (context, incorrect_step) if part.strip()
+    )
     query = encode_query(selected_encoder, query_text)
     row_ids = bundle.row_ids["errors"]
     if problem_type_id is None:

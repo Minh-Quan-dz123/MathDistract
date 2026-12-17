@@ -142,17 +142,19 @@ def _source_data(root: Path) -> tuple[dict[str, list[dict]], dict[str, str]]:
             raw = path.read_bytes()
             catalogs[name] = json.loads(raw.decode("utf-8"))
         except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
-            raise ValueError(f"{path}: cannot read a valid UTF-8 JSON catalog: {exc}") from exc
+            raise ValueError(
+                f"{path}: cannot read a valid UTF-8 JSON catalog: {exc}"
+            ) from exc
         if not isinstance(catalogs[name], list) or not catalogs[name]:
             raise ValueError(f"{path}: catalog must be a non-empty JSON list")
         source_hashes[relative_path] = _sha256(raw)
 
     problem_ids = _validate_records(
-        catalogs["problem_types"], "problem_type_id", root / CATALOG_FILES["problem_types"]
+        catalogs["problem_types"],
+        "problem_type_id",
+        root / CATALOG_FILES["problem_types"],
     )
-    _validate_records(
-        catalogs["errors"], "error_id", root / CATALOG_FILES["errors"]
-    )
+    _validate_records(catalogs["errors"], "error_id", root / CATALOG_FILES["errors"])
     known_problems = set(problem_ids)
     for row_number, record in enumerate(catalogs["errors"], start=1):
         applicable = record.get("applicable_problem_type_ids")
@@ -268,7 +270,12 @@ def _catalog_documents(
 def _encoder_fingerprint(encoder: Encoder) -> dict[str, str]:
     model_id = getattr(encoder, "model_id", None)
     revision = getattr(encoder, "revision", None)
-    if not isinstance(model_id, str) or not model_id or not isinstance(revision, str) or not revision:
+    if (
+        not isinstance(model_id, str)
+        or not model_id
+        or not isinstance(revision, str)
+        or not revision
+    ):
         raise ValueError("encoder must expose non-empty model_id and revision values")
     return {"model_id": model_id, "revision": revision}
 
@@ -291,7 +298,10 @@ def _load_manifest(
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise ValueError(f"{manifest_path}: invalid embedding manifest: {exc}") from exc
-    if not isinstance(manifest, dict) or manifest.get("artifact_version") != ARTIFACT_VERSION:
+    if (
+        not isinstance(manifest, dict)
+        or manifest.get("artifact_version") != ARTIFACT_VERSION
+    ):
         raise ValueError(
             f"{manifest_path}: unsupported or invalid artifact manifest version; "
             "rebuild with --force"
@@ -300,7 +310,8 @@ def _load_manifest(
     catalogs, source_hashes = _source_data(root)
     if manifest.get("source_sha256") != source_hashes:
         raise ValueError(
-            f"{manifest_path}: source catalogs are stale; rebuild explicitly with --force"
+            f"{manifest_path}: source catalogs are stale; "
+            "rebuild explicitly with --force"
         )
     if manifest.get("preprocessing_fingerprint") != PREPROCESSING_FINGERPRINT:
         raise ValueError(
@@ -314,7 +325,9 @@ def _load_manifest(
     ):
         raise ValueError(f"{manifest_path}: invalid model fingerprint")
     if expected_model is not None and model_fingerprint != expected_model:
-        raise ValueError(f"{manifest_path}: model fingerprint differs from the requested model")
+        raise ValueError(
+            f"{manifest_path}: model fingerprint differs from the requested model"
+        )
 
     _, current_ids, current_applicable, current_example_indices = _catalog_documents(
         catalogs
@@ -327,7 +340,9 @@ def _load_manifest(
     applicable: dict[str, dict[str, list[str]]] = {"errors": {}}
     expected_names = set(MATRIX_FILES)
     if set(manifest_catalogs) != expected_names:
-        raise ValueError(f"{manifest_path}: catalog mappings are incomplete or inconsistent")
+        raise ValueError(
+            f"{manifest_path}: catalog mappings are incomplete or inconsistent"
+        )
 
     for name, path in matrix_paths.items():
         details = manifest_catalogs[name]
@@ -335,16 +350,24 @@ def _load_manifest(
             raise ValueError(f"{manifest_path}: invalid {name} catalog metadata")
         ids = details.get("row_ids")
         if ids != current_ids[name]:
-            raise ValueError(f"{manifest_path}: {name} row IDs do not match the source catalog")
+            raise ValueError(
+                f"{manifest_path}: {name} row IDs do not match the source catalog"
+            )
         if (
             details.get("source_file") != SOURCE_FILES[name]
             or details.get("id_field") != ID_FIELDS[name]
         ):
-            raise ValueError(f"{manifest_path}: {name} source-row mapping is inconsistent")
+            raise ValueError(
+                f"{manifest_path}: {name} source-row mapping is inconsistent"
+            )
         if details.get("matrix_file") != path.name:
             raise ValueError(f"{manifest_path}: unexpected matrix filename for {name}")
-        if details.get("applicable_problem_type_ids", {}) != current_applicable.get(name, {}):
-            raise ValueError(f"{manifest_path}: {name} applicability mapping is inconsistent")
+        if details.get("applicable_problem_type_ids", {}) != current_applicable.get(
+            name, {}
+        ):
+            raise ValueError(
+                f"{manifest_path}: {name} applicability mapping is inconsistent"
+            )
         if name == "problem_type_examples":
             if details.get("example_indices") != current_example_indices:
                 raise ValueError(
@@ -370,7 +393,9 @@ def _load_manifest(
             or not np.isfinite(matrix).all()
             or np.any(np.linalg.norm(matrix, axis=1) == 0)
         ):
-            raise ValueError(f"{path}: invalid shape, dtype, or values for embedding matrix")
+            raise ValueError(
+                f"{path}: invalid shape, dtype, or values for embedding matrix"
+            )
         matrices[name] = np.asarray(matrix, dtype=np.float32)
         row_ids[name] = list(ids)
         if name == "errors":
@@ -412,7 +437,10 @@ def _reusable_error_matrix(
         return None
     version = manifest.get("artifact_version")
     if version == LEGACY_ARTIFACT_VERSION:
-        if manifest.get("preprocessing_fingerprint") != LEGACY_PREPROCESSING_FINGERPRINT:
+        if (
+            manifest.get("preprocessing_fingerprint")
+            != LEGACY_PREPROCESSING_FINGERPRINT
+        ):
             return None
     elif version == ARTIFACT_VERSION:
         if manifest.get("preprocessing_fingerprint") != PREPROCESSING_FINGERPRINT:
@@ -429,7 +457,11 @@ def _reusable_error_matrix(
     ):
         return None
     details_by_catalog = manifest.get("catalogs")
-    details = details_by_catalog.get("errors") if isinstance(details_by_catalog, dict) else None
+    details = (
+        details_by_catalog.get("errors")
+        if isinstance(details_by_catalog, dict)
+        else None
+    )
     if not isinstance(details, dict):
         return None
     if (
@@ -445,7 +477,9 @@ def _reusable_error_matrix(
         raw = error_path.read_bytes()
         matrix = np.load(error_path, allow_pickle=False)
     except (OSError, ValueError) as exc:
-        raise ValueError(f"{error_path}: cannot reuse unchanged error matrix: {exc}") from exc
+        raise ValueError(
+            f"{error_path}: cannot reuse unchanged error matrix: {exc}"
+        ) from exc
     expected_shape = details.get("shape")
     if (
         _sha256(raw) != details.get("matrix_sha256")
@@ -459,7 +493,9 @@ def _reusable_error_matrix(
         or not np.isfinite(matrix).all()
         or np.any(np.linalg.norm(matrix, axis=1) == 0)
     ):
-        raise ValueError(f"{error_path}: existing error matrix is invalid; refusing to replace it")
+        raise ValueError(
+            f"{error_path}: existing error matrix is invalid; refusing to replace it"
+        )
     return error_path, np.asarray(matrix, dtype=np.float32)
 
 
@@ -471,13 +507,17 @@ def build_artifacts(
 ) -> bool:
     """Create catalog matrices and a manifest; return True when cache was reused."""
     manifest_path, matrix_paths = _artifact_paths(artifact_dir)
-    existing = [manifest_path.exists(), *(path.exists() for path in matrix_paths.values())]
+    existing = [
+        manifest_path.exists(),
+        *(path.exists() for path in matrix_paths.values()),
+    ]
     if any(existing) and not force:
         if all(existing):
             _load_manifest(root, artifact_dir, _encoder_fingerprint(encoder))
             return True
         raise ValueError(
-            f"{artifact_dir}: incomplete embedding artifacts; rebuild explicitly with --force"
+            f"{artifact_dir}: incomplete embedding artifacts; "
+            "rebuild explicitly with --force"
         )
 
     catalogs, source_hashes = _source_data(root)
@@ -517,7 +557,11 @@ def build_artifacts(
             ):
                 raise ValueError(f"encoder returned an invalid {name} embedding matrix")
             handle = tempfile.NamedTemporaryFile(
-                mode="wb", prefix=f".{path.name}.", suffix=".tmp", dir=artifact_dir, delete=False
+                mode="wb",
+                prefix=f".{path.name}.",
+                suffix=".tmp",
+                dir=artifact_dir,
+                delete=False,
             )
             temp_path = Path(handle.name)
             with handle:
@@ -544,11 +588,17 @@ def build_artifacts(
             "catalogs": metadata,
         }
         manifest_temp = tempfile.NamedTemporaryFile(
-            mode="wb", prefix=".manifest.", suffix=".tmp", dir=artifact_dir, delete=False
+            mode="wb",
+            prefix=".manifest.",
+            suffix=".tmp",
+            dir=artifact_dir,
+            delete=False,
         )
         manifest_temp_path = Path(manifest_temp.name)
         with manifest_temp:
-            manifest_temp.write(json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8"))
+            manifest_temp.write(
+                json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8")
+            )
             manifest_temp.write(b"\n")
         for temp_path, target_path in temp_paths:
             os.replace(temp_path, target_path)
@@ -567,7 +617,9 @@ def build_artifacts(
 def encode_query(encoder: Encoder, text: str) -> np.ndarray:
     if not isinstance(text, str) or not text.strip():
         raise ValueError("query text must be a non-empty string")
-    encoded = np.asarray(encoder.encode([f"query: {' '.join(text.split())}"]), dtype=np.float32)
+    encoded = np.asarray(
+        encoder.encode([f"query: {' '.join(text.split())}"]), dtype=np.float32
+    )
     if encoded.ndim != 2 or encoded.shape[0] != 1 or encoded.shape[1] == 0:
         raise ValueError("encoder returned an invalid query embedding")
     vector = encoded[0]
@@ -576,13 +628,19 @@ def encode_query(encoder: Encoder, text: str) -> np.ndarray:
     return vector
 
 
-def cosine_top1(query: np.ndarray, matrix: np.ndarray, candidate_indices: list[int] | None = None) -> tuple[int, float]:
+def cosine_top1(
+    query: np.ndarray, matrix: np.ndarray, candidate_indices: list[int] | None = None
+) -> tuple[int, float]:
     """Return the source row index and cosine similarity of the best candidate."""
     query = np.asarray(query, dtype=np.float64)
     matrix = np.asarray(matrix, dtype=np.float64)
     if query.ndim != 1 or matrix.ndim != 2 or matrix.shape[1] != query.shape[0]:
         raise ValueError("query and catalog embedding dimensions must agree")
-    indices = candidate_indices if candidate_indices is not None else list(range(matrix.shape[0]))
+    indices = (
+        candidate_indices
+        if candidate_indices is not None
+        else list(range(matrix.shape[0]))
+    )
     if not indices:
         raise ValueError("no eligible labels remain after filtering")
     if any(index < 0 or index >= matrix.shape[0] for index in indices):
@@ -599,7 +657,9 @@ def cosine_top1(query: np.ndarray, matrix: np.ndarray, candidate_indices: list[i
         raise ValueError("cosine similarity requires finite, non-zero embeddings")
     similarities = candidates @ query / (candidate_norms * query_norm)
     best_candidate_position = int(np.argmax(similarities))
-    return indices[best_candidate_position], float(similarities[best_candidate_position])
+    return indices[best_candidate_position], float(
+        similarities[best_candidate_position]
+    )
 
 
 def aggregate_problem_type_scores(
@@ -640,7 +700,9 @@ def aggregate_problem_type_scores(
         or np.any(np.linalg.norm(definitions, axis=1) == 0)
         or (examples.size and np.any(np.linalg.norm(examples, axis=1) == 0))
     ):
-        raise ValueError("problem-type similarities require finite, non-zero query embeddings")
+        raise ValueError(
+            "problem-type similarities require finite, non-zero query embeddings"
+        )
     if excluded_example_index is not None and not (
         0 <= excluded_example_index < len(bundle.row_ids["problem_type_examples"])
     ):
@@ -648,11 +710,13 @@ def aggregate_problem_type_scores(
 
     query_norm = np.linalg.norm(query_vector)
     definition_scores = (
-        np.asarray(definitions, dtype=np.float64) @ query_vector
+        np.asarray(definitions, dtype=np.float64)
+        @ query_vector
         / (np.linalg.norm(definitions, axis=1) * query_norm)
     )
     example_scores = (
-        np.asarray(examples, dtype=np.float64) @ query_vector
+        np.asarray(examples, dtype=np.float64)
+        @ query_vector
         / (np.linalg.norm(examples, axis=1) * query_norm)
     )
 
@@ -669,7 +733,9 @@ def aggregate_problem_type_scores(
             for index in example_rows_by_label[label_id]
             if index != excluded_example_index
         ]
-        label_example_scores = [float(example_scores[index]) for index in matching_indices]
+        label_example_scores = [
+            float(example_scores[index]) for index in matching_indices
+        ]
         definition_score = float(definition_scores[row_index])
         if strategy == "max":
             label_scores[label_id] = max([definition_score, *label_example_scores])

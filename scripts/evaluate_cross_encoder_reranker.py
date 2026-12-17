@@ -20,8 +20,9 @@ from math_distractors.labeling.embedding_artifacts import (  # noqa: E402
     _source_data,
     aggregate_problem_type_scores,
 )
-from math_distractors.labeling.label_content import _problem_type_candidate_text  # noqa: E402
-
+from math_distractors.labeling.label_content import (
+    _problem_type_candidate_text,  # noqa: E402
+)
 
 DEFAULT_CANDIDATE_K = (5, 7, 10, 15, 20)
 
@@ -31,7 +32,7 @@ def _reranker_metrics(rankings: list[list[str]], gold_labels: list[str]) -> dict
     top5 = 0
     reciprocal_ranks = []
     confusions: Counter[tuple[str, str]] = Counter()
-    for ranking, expected in zip(rankings, gold_labels):
+    for ranking, expected in zip(rankings, gold_labels, strict=True):
         if expected in ranking:
             rank = ranking.index(expected) + 1
             reciprocal_ranks.append(1 / rank)
@@ -52,7 +53,9 @@ def _reranker_metrics(rankings: list[list[str]], gold_labels: list[str]) -> dict
     }
 
 
-def evaluate_cross_encoder(root: Path, device: str = "auto", candidate_ks=DEFAULT_CANDIDATE_K):
+def evaluate_cross_encoder(
+    root: Path, device: str = "auto", candidate_ks=DEFAULT_CANDIDATE_K
+):
     if not candidate_ks or any(
         isinstance(k, bool) or not isinstance(k, int) or k < 1 for k in candidate_ks
     ):
@@ -75,7 +78,7 @@ def evaluate_cross_encoder(root: Path, device: str = "auto", candidate_ks=DEFAUL
     pairs: list[tuple[str, str]] = []
 
     for query_index, (query, expected) in enumerate(
-        zip(query_vectors, bi["gold_labels"])
+        zip(query_vectors, bi["gold_labels"], strict=True)
     ):
         scores = aggregate_problem_type_scores(
             query,
@@ -124,7 +127,7 @@ def evaluate_cross_encoder(root: Path, device: str = "auto", candidate_ks=DEFAUL
     diagnostic_ranking = [
         label_id
         for _, label_id in sorted(
-            zip(diagnostic_scores, diagnostic_candidates),
+            zip(diagnostic_scores, diagnostic_candidates, strict=True),
             key=lambda item: -item[0],
         )
     ]
@@ -181,7 +184,9 @@ def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     try:
-        result = evaluate_cross_encoder(args.root.resolve(), args.device, args.candidate_k)
+        result = evaluate_cross_encoder(
+            args.root.resolve(), args.device, args.candidate_k
+        )
     except (OSError, RuntimeError, ValueError) as exc:
         parser.exit(1, f"Error: {exc}\n")
 
@@ -189,9 +194,13 @@ def main() -> None:
     print(
         f"Leakage-safe examples={bi['examples']} labels={bi['labels']} "
         f"examples/label={bi['examples_per_label_min']}-"
-        f"{bi['examples_per_label_max']}; cross-encoder device={result['reranker'].device}."
+        f"{bi['examples_per_label_max']}; "
+        f"cross-encoder device={result['reranker'].device}."
     )
-    print("Gold example row excluded from its own bi-encoder candidates and reranker text.")
+    print(
+        "Gold example row excluded from its own bi-encoder candidates "
+        "and reranker text."
+    )
     baseline = bi["results"]["baseline"]
     bi_encoder = bi["results"]["balanced_top_k_mean"]
     print(

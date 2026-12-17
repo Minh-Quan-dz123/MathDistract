@@ -30,9 +30,17 @@ class CrossEncoderReranker:
     ) -> None:
         if device not in {"auto", "cpu", "cuda"}:
             raise ValueError("device must be 'auto', 'cpu', or 'cuda'")
-        if isinstance(batch_size, bool) or not isinstance(batch_size, int) or batch_size < 1:
+        if (
+            isinstance(batch_size, bool)
+            or not isinstance(batch_size, int)
+            or batch_size < 1
+        ):
             raise ValueError("batch_size must be a positive integer")
-        if isinstance(max_length, bool) or not isinstance(max_length, int) or max_length < 1:
+        if (
+            isinstance(max_length, bool)
+            or not isinstance(max_length, int)
+            or max_length < 1
+        ):
             raise ValueError("max_length must be a positive integer")
         try:
             import torch
@@ -72,9 +80,13 @@ class CrossEncoderReranker:
             if (
                 not isinstance(pair, tuple)
                 or len(pair) != 2
-                or any(not isinstance(value, str) or not value.strip() for value in pair)
+                or any(
+                    not isinstance(value, str) or not value.strip() for value in pair
+                )
             ):
-                raise ValueError(f"reranker pair {index} must contain two non-empty strings")
+                raise ValueError(
+                    f"reranker pair {index} must contain two non-empty strings"
+                )
         scores = np.asarray(
             self._model.predict(
                 pairs,

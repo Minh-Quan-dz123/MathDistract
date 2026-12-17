@@ -37,7 +37,10 @@ def main() -> None:
     parser.add_argument(
         "--local-files-only",
         action="store_true",
-        help="fail unless the pinned model revision is already in the local Hugging Face cache",
+        help=(
+            "fail unless the pinned model revision is already in the local "
+            "Hugging Face cache"
+        ),
     )
     parser.add_argument(
         "--force",

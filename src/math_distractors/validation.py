@@ -1,2 +1,6 @@
-# File này dùng để kiểm tra phép tính và loại đáp án sai không hợp lệ.
-# nói chung là các hàm helper để phụ giúp thuật toán, sàng lọc kết quả trả về
+"""Kiểm tra phép tính và loại đáp án sai không hợp lệ (phần người 2).
+
+Chứa các hàm helper hỗ trợ thuật toán và sàng lọc kết quả trả về. Dùng
+``math_distractors.answers.normalize_answer`` và ``answers_equal`` để so sánh
+đáp án theo mục 5 của ``docs/data_contract.md``.
+"""

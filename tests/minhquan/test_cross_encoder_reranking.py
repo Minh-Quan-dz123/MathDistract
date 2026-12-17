@@ -1,4 +1,4 @@
-import sys
+import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,14 +6,19 @@ from unittest.mock import patch
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "src"))
-
 from math_distractors.labeling.cross_encoder import CrossEncoderReranker
 from math_distractors.labeling.embedding_artifacts import build_artifacts
 from math_distractors.labeling.label_content import label_problem_type
 
 from .test_label_content import FakeEncoder, write_catalogs
+
+HAS_OPTIONAL_MODEL_DEPS = all(
+    importlib.util.find_spec(name) is not None
+    for name in ("torch", "sentence_transformers")
+)
+requires_model_deps = unittest.skipUnless(
+    HAS_OPTIONAL_MODEL_DEPS, "requires torch and sentence-transformers"
+)
 
 
 class FakeReranker:
@@ -104,7 +109,9 @@ class CrossEncoderRerankingTests(unittest.TestCase):
     def test_validates_candidate_k_and_reranker_output(self):
         for invalid_k in (0, -1):
             with self.subTest(candidate_k=invalid_k):
-                with self.assertRaisesRegex(ValueError, "candidate_k must be a positive integer"):
+                with self.assertRaisesRegex(
+                    ValueError, "candidate_k must be a positive integer"
+                ):
                     label_problem_type(
                         "beta question",
                         root=self.root,
@@ -136,6 +143,7 @@ class CrossEncoderRerankingTests(unittest.TestCase):
                 reranker=FakeReranker([float("nan")]),
             )
 
+    @requires_model_deps
     def test_local_model_cache_miss_is_clear_and_never_downloads(self):
         with patch(
             "sentence_transformers.CrossEncoder",
@@ -145,10 +153,12 @@ class CrossEncoderRerankingTests(unittest.TestCase):
                 CrossEncoderReranker(device="cpu", local_files_only=True)
         self.assertEqual(cross_encoder.call_args.kwargs["local_files_only"], True)
 
+    @requires_model_deps
     def test_auto_device_falls_back_to_cpu_without_cuda(self):
-        with patch("torch.cuda.is_available", return_value=False), patch(
-            "sentence_transformers.CrossEncoder"
-        ) as cross_encoder:
+        with (
+            patch("torch.cuda.is_available", return_value=False),
+            patch("sentence_transformers.CrossEncoder") as cross_encoder,
+        ):
             reranker = CrossEncoderReranker(device="auto", local_files_only=True)
         self.assertEqual(reranker.device, "cpu")
         self.assertEqual(cross_encoder.call_args.kwargs["device"], "cpu")

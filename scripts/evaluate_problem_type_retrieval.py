@@ -53,7 +53,7 @@ def _metrics(
     top1 = 0
     top_k_hits = 0
     confusions: Counter[tuple[str, str]] = Counter()
-    for ranking, expected in zip(rankings, labels):
+    for ranking, expected in zip(rankings, labels, strict=True):
         rank = ranking.index(expected) + 1
         top1 += rank == 1
         top_k_hits += rank <= top_k
@@ -75,14 +75,14 @@ def evaluate(root: Path, device: str = "auto", top_k: int = 5) -> dict:
     catalogs, _ = _source_data(root)
     records = catalogs["problem_types"]
     _, row_ids, _, example_indices = _catalog_documents(catalogs)
-    label_indices = {label_id: index for index, label_id in enumerate(row_ids["problem_types"])}
+    label_indices = {
+        label_id: index for index, label_id in enumerate(row_ids["problem_types"])
+    }
     example_queries = []
     for record in records:
         label_id = record["problem_type_id"]
         for local_index, text in enumerate(record["examples"]):
-            example_queries.append(
-                (label_id, text, len(example_queries), local_index)
-            )
+            example_queries.append((label_id, text, len(example_queries), local_index))
 
     encoder = LocalModelEncoder(device=device, local_files_only=True)
     baseline_docs = [_legacy_document(record) for record in records]
@@ -92,7 +92,9 @@ def evaluate(root: Path, device: str = "auto", top_k: int = 5) -> dict:
     baseline_vectors = encoder.encode([f"passage: {text}" for text in baseline_docs])
 
     masked_baseline_docs = [
-        _legacy_document(records[label_indices[label_id]], excluded_example_index=local_index)
+        _legacy_document(
+            records[label_indices[label_id]], excluded_example_index=local_index
+        )
         for label_id, _, _, local_index in example_queries
     ]
     masked_baseline_vectors = encoder.encode(
@@ -104,10 +106,7 @@ def evaluate(root: Path, device: str = "auto", top_k: int = 5) -> dict:
         [f"passage: {text}" for text in definition_texts["problem_types"]]
     )
     example_vectors = encoder.encode(
-        [
-            f"passage: {text}"
-            for text in definition_texts["problem_type_examples"]
-        ]
+        [f"passage: {text}" for text in definition_texts["problem_type_examples"]]
     )
     bundle = ArtifactBundle(
         matrices={
@@ -129,7 +128,10 @@ def evaluate(root: Path, device: str = "auto", top_k: int = 5) -> dict:
     )
 
     strategies = ("max", "balanced_top_k_mean")
-    rankings: dict[str, list[list[str]]] = {"baseline": [], **{s: [] for s in strategies}}
+    rankings: dict[str, list[list[str]]] = {
+        "baseline": [],
+        **{s: [] for s in strategies},
+    }
     gold_labels = []
     for query_index, (gold, _, vector_index, _) in enumerate(example_queries):
         query = query_vectors[vector_index]
@@ -216,16 +218,17 @@ def main() -> None:
             )
             common = result["confusions"].most_common(8)
             if common:
-                print("  common confusions: " + "; ".join(
-                    f"{gold} -> {pred} ({count})" for (gold, pred), count in common
-                ))
+                print(
+                    "  common confusions: "
+                    + "; ".join(
+                        f"{gold} -> {pred} ({count})" for (gold, pred), count in common
+                    )
+                )
 
         diagnostic_query = results["encoder"].encode(
             [f"query: {' '.join(args.diagnostic.split())}"]
         )[0]
-        baseline_scores = _cosine_scores(
-            diagnostic_query, results["baseline_vectors"]
-        )
+        baseline_scores = _cosine_scores(diagnostic_query, results["baseline_vectors"])
         baseline_order = np.argsort(-baseline_scores, kind="stable")
         labels = results["bundle"].row_ids["problem_types"]
         print(

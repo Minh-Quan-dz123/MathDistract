@@ -1,11 +1,7 @@
 import csv
-import sys
 import tempfile
 import unittest
 from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "src"))
 
 from math_distractors.scoring import (
     ProbabilityScorer,
@@ -15,7 +11,6 @@ from math_distractors.scoring import (
     rank_distractors,
     score_and_rank_distractors,
 )
-
 
 TOPIC_HEADER = (
     "dataset_id",
@@ -100,13 +95,19 @@ class ProbabilityScorerTests(unittest.TestCase):
             error_not_seen_for_problem_type.score2, 4 / 6, delta=0.000001
         )
 
-        with self.assertRaisesRegex(StatsUnavailableError, "No topic probability stats"):
+        with self.assertRaisesRegex(
+            StatsUnavailableError, "No topic probability stats"
+        ):
             self.scorer().score("E_A", "P_MISSING", "D")
-        with self.assertRaisesRegex(StatsUnavailableError, "No topic probability stats"):
+        with self.assertRaisesRegex(
+            StatsUnavailableError, "No topic probability stats"
+        ):
             self.scorer().score("E_A", "P1", "D_MISSING")
 
         self.write_general(rows=[("OTHER", "E_A", "1", "2", "0.500000")])
-        with self.assertRaisesRegex(StatsUnavailableError, "No general probability stats"):
+        with self.assertRaisesRegex(
+            StatsUnavailableError, "No general probability stats"
+        ):
             self.scorer().score("E_A", "P1", "D")
 
     def test_rejects_bad_headers_counts_and_probabilities(self):

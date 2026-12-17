@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import csv
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
-from typing import Generic, Iterable, TypeVar
 
 TOPIC_FIELDS = (
     "dataset_id",
@@ -24,8 +24,6 @@ GENERAL_FIELDS = (
     "wrong_attempt_count",
     "probability",
 )
-
-T = TypeVar("T")
 
 
 class StatsDataError(ValueError):
@@ -45,7 +43,7 @@ class ProbabilityScores:
 
 
 @dataclass(frozen=True)
-class ScoredDistractor(Generic[T]):
+class ScoredDistractor[T]:
     """A distractor paired with its error ID and both probability scores."""
 
     distractor: T
@@ -70,7 +68,9 @@ def _read_probability_csv(path: Path, fields: tuple[str, ...]) -> list[dict[str,
             rows = []
             for row in reader:
                 if None in row or any(value is None for value in row.values()):
-                    raise StatsDataError(f"{path}:{reader.line_num}: invalid column count")
+                    raise StatsDataError(
+                        f"{path}:{reader.line_num}: invalid column count"
+                    )
                 rows.append({key: value.strip() for key, value in row.items()})
             if not rows:
                 raise StatsDataError(f"{path}: CSV contains no data rows")
@@ -81,7 +81,9 @@ def _read_probability_csv(path: Path, fields: tuple[str, ...]) -> list[dict[str,
 
 def _parse_count(value: str, context: str) -> int:
     if not re.fullmatch(r"[0-9]+", value):
-        raise StatsDataError(f"{context}: expected a non-negative integer, got {value!r}")
+        raise StatsDataError(
+            f"{context}: expected a non-negative integer, got {value!r}"
+        )
     return int(value)
 
 
@@ -97,7 +99,9 @@ def _parse_probability(value: str, count: int, denominator: int, context: str) -
     except InvalidOperation as exc:
         raise StatsDataError(f"{context}: invalid probability {value!r}") from exc
     if not probability.is_finite() or not Decimal(0) <= probability <= Decimal(1):
-        raise StatsDataError(f"{context}: probability must be finite and between 0 and 1")
+        raise StatsDataError(
+            f"{context}: probability must be finite and between 0 and 1"
+        )
     expected = Decimal(f"{count / denominator:.6f}")
     if probability != expected:
         raise StatsDataError(
@@ -184,8 +188,8 @@ class ProbabilityScorer:
         self._topic_probabilities, self._topic_groups = _load_topic_probabilities(
             main_data / "topic_error_probabilities.csv"
         )
-        self._general_probabilities, self._general_datasets = _load_general_probabilities(
-            main_data / "general_error_probabilities.csv"
+        self._general_probabilities, self._general_datasets = (
+            _load_general_probabilities(main_data / "general_error_probabilities.csv")
         )
 
     def score(
@@ -220,7 +224,7 @@ class ProbabilityScorer:
             score2=self._general_probabilities.get((dataset_id, error_id), 0.0),
         )
 
-    def score_distractors(
+    def score_distractors[T](
         self,
         distractors: Iterable[tuple[str, T]],
         problem_type_id: str,
@@ -241,14 +245,16 @@ class ProbabilityScorer:
         return scored
 
 
-def rank_distractors(
+def rank_distractors[T](
     distractors: Iterable[ScoredDistractor[T]],
 ) -> list[ScoredDistractor[T]]:
     """Rank by score 1 descending, then score 2 descending; ties stay stable."""
-    return sorted(distractors, key=lambda item: (item.score1, item.score2), reverse=True)
+    return sorted(
+        distractors, key=lambda item: (item.score1, item.score2), reverse=True
+    )
 
 
-def score_and_rank_distractors(
+def score_and_rank_distractors[T](
     distractors: Iterable[tuple[str, T]],
     problem_type_id: str,
     dataset_id: str,

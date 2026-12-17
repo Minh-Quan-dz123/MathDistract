@@ -2,12 +2,8 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-import sys
 
 import numpy as np
-
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "src"))
 
 from math_distractors.labeling.embedding_artifacts import (
     build_artifacts,
@@ -152,13 +148,17 @@ class EmbeddingLabelTests(unittest.TestCase):
         self.assertEqual(bundle.row_ids["errors"], ["E_ALPHA", "E_BETA"])
         self.assertEqual(bundle.matrices["problem_types"].shape, (2, 2))
         self.assertEqual(bundle.matrices["problem_type_examples"].shape, (3, 2))
-        manifest = json.loads((self.artifact_dir / "manifest.json").read_text(encoding="utf-8"))
+        manifest = json.loads(
+            (self.artifact_dir / "manifest.json").read_text(encoding="utf-8")
+        )
         self.assertEqual(manifest["artifact_version"], 2)
         self.assertEqual(
             manifest["catalogs"]["problem_types"]["source_file"],
             "data/labels/problem_types.json",
         )
-        self.assertEqual(manifest["catalogs"]["problem_types"]["id_field"], "problem_type_id")
+        self.assertEqual(
+            manifest["catalogs"]["problem_types"]["id_field"], "problem_type_id"
+        )
         self.assertEqual(
             bundle.applicable_problem_type_ids["errors"]["E_BETA"], ["P_BETA"]
         )
@@ -205,7 +205,9 @@ class EmbeddingLabelTests(unittest.TestCase):
         original_error_matrix = errors_path.read_bytes()
         calls_before_rebuild = self.encoder.calls
 
-        self.assertFalse(build_artifacts(self.root, self.artifact_dir, self.encoder, force=True))
+        self.assertFalse(
+            build_artifacts(self.root, self.artifact_dir, self.encoder, force=True)
+        )
 
         self.assertEqual(errors_path.read_bytes(), original_error_matrix)
         self.assertEqual(self.encoder.calls - calls_before_rebuild, 2)
@@ -216,7 +218,9 @@ class EmbeddingLabelTests(unittest.TestCase):
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         manifest["artifact_version"] = 1
         manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
-        with self.assertRaisesRegex(ValueError, "unsupported or invalid artifact manifest version"):
+        with self.assertRaisesRegex(
+            ValueError, "unsupported or invalid artifact manifest version"
+        ):
             load_artifacts(self.root, self.artifact_dir)
 
         manifest["artifact_version"] = 2
