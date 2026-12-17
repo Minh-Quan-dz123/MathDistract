@@ -9,7 +9,8 @@ MathDistract/
 ├── requirements-embeddings.txt
 ├── docs/
 │   ├── data_contract.md             (hợp đồng dữ liệu giữa hai phần)
-│   └── generation_design.md         (thiết kế phần sinh và tiêm lỗi)
+│   ├── generation_design.md         (thiết kế phần sinh và tiêm lỗi)
+│   └── roadmap.md                   (kế hoạch phần còn lại)
 ├── data/
 │   ├── embeddings/                  (artifact embedding, không commit)
 │   ├── labels/
