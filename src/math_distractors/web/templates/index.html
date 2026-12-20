@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MathDistract — Sinh phương án nhiễu</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-text">
+      <h1>MathDistract</h1>
+      <p class="subtitle">Sinh phương án nhiễu cho bài toán Số và Đại số lớp 5–9</p>
+    </div>
+    <span class="badge badge-simulated">Dữ liệu mô phỏng</span>
+  </header>
+
+  <main class="layout">
+    <section class="panel panel-input" aria-label="Nhập yêu cầu">
+      <div class="tabs" role="tablist">
+        <button
+          type="button"
+          id="tab-existing"
+          class="tab is-active"
+          role="tab"
+          aria-controls="form-existing"
+          aria-selected="true"
+          data-mode="existing"
+        >Nhập đề có sẵn</button>
+        <button
+          type="button"
+          id="tab-generate"
+          class="tab"
+          role="tab"
+          aria-controls="form-generate"
+          aria-selected="false"
+          data-mode="generate"
+        >Sinh đề theo lớp</button>
+      </div>
+
+      <form id="form-existing" class="mode-form" novalidate>
+        <div class="field">
+          <label for="question">Đề bài</label>
+          <textarea id="question" name="question" rows="4" required
+            placeholder="Ví dụ: Giải phương trình 2x + 3 = 11."></textarea>
+        </div>
+        <div class="field">
+          <label for="solution">Các bước giải</label>
+          <textarea id="solution" name="solution" rows="5" required
+            placeholder="Mỗi bước một dòng"></textarea>
+        </div>
+        <div class="field">
+          <label for="answer">Đáp án đúng</label>
+          <input id="answer" name="answer" type="text" required
+            placeholder="Ví dụ: 4">
+        </div>
+        <button type="submit" id="submit-existing" class="btn btn-primary">
+          Sinh đáp án nhiễu
+        </button>
+        <div id="loading-existing" class="loading" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="elapsed-existing">Đang xử lý…</span>
+          <span class="hint">Lần đầu có thể mất khoảng 1 phút để nạp model.</span>
+        </div>
+      </form>
+
+      <form id="form-generate" class="mode-form" hidden novalidate>
+        <div class="field">
+          <label for="level">Lớp</label>
+          <select id="level" name="level" required></select>
+        </div>
+        <div class="field">
+          <label for="topic">Chủ đề</label>
+          <select id="topic" name="topic">
+            <option value="">Tất cả chủ đề</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="problem-type">Dạng bài</label>
+          <select id="problem-type" name="problem_type_id">
+            <option value="">Tất cả dạng bài</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="difficulty">Độ khó</label>
+          <select id="difficulty" name="difficulty"></select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="count">Số câu</label>
+            <input id="count" name="count" type="number" min="1" max="20"
+              value="1" required>
+          </div>
+          <div class="field">
+            <label for="seed">Seed (tuỳ chọn)</label>
+            <input id="seed" name="seed" type="number" step="1"
+              placeholder="Để trống">
+          </div>
+        </div>
+        <button type="submit" id="submit-generate" class="btn btn-primary">
+          Sinh đề
+        </button>
+        <div id="loading-generate" class="loading" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="elapsed-generate">Đang xử lý…</span>
+          <span class="hint">Lần chạy đầu có thể mất khoảng 1 phút để nạp
+            model; chi phí LLM tăng theo số câu.</span>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel panel-result" aria-label="Kết quả">
+      <div id="result-alert" class="alert" role="alert" hidden></div>
+      <div id="empty-state" class="empty-state">
+        <p>Chưa có kết quả. Nhập đề hoặc chọn lớp để bắt đầu.</p>
+      </div>
+      <div id="result" hidden>
+        <div id="result-toolbar" class="result-toolbar">
+          <div id="result-summary" class="result-summary"></div>
+          <div class="result-actions">
+            <button type="button" id="copy-json" class="btn btn-secondary"
+              disabled>Sao chép JSON</button>
+            <button type="button" id="download-json" class="btn btn-secondary"
+              disabled>Tải JSON</button>
+          </div>
+        </div>
+        <div id="result-body"></div>
+        <details id="raw-json-wrap" class="raw-json">
+          <summary>JSON gốc</summary>
+          <pre id="raw-json"></pre>
+        </details>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
