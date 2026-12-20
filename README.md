@@ -47,6 +47,12 @@ MathDistract/
 │       │   ├── parsing.py
 │       │   ├── generator.py         (các bước G1–G4)
 │       │   └── pipeline.py          (ghép luồng đáp án nhiễu)
+│       ├── web/                     (giao diện web cục bộ)
+│       │   ├── service.py           (WebService, validate, lock, cache)
+│       │   ├── app.py               (Flask app, route, xử lý lỗi JSON)
+│       │   ├── __main__.py          (python -m math_distractors.web)
+│       │   ├── templates/           (index.html)
+│       │   └── static/              (styles.css, app.js)
 │       └── labeling/                (gán nhãn embedding cục bộ)
 └── tests/                           (mỗi thành viên một thư mục)
 ```
@@ -133,6 +139,21 @@ kèm `ranked`, `rejected`, nhãn `"data_source": "simulated"`) và `failed`.
 Bảng lớp theo chủ đề nằm ở `data/labels/levels.json`; chi tiết request,
 response, các bước kiểm tra G1–G4 và mã lỗi ở
 [`docs/question_generation.md`](docs/question_generation.md).
+
+## Giao diện web cục bộ
+
+Chạy giao diện web cục bộ (Flask là extra tuỳ chọn):
+
+```sh
+python -m pip install -e ".[web]"
+python -m math_distractors.web
+```
+
+Mở `http://127.0.0.1:8000`. Giao diện có hai chế độ: nhập đề có sẵn để sinh đáp
+án nhiễu, và sinh đề theo lớp 5–9 rồi sinh đáp án nhiễu. Kết quả hiển thị dạng
+bảng, có nút sao chép và tải JSON. Tuỳ chọn: `--host`, `--port` (mặc định
+8000), `--max-methods` (mặc định 2). Chỉ dùng cục bộ. Chi tiết API, mã lỗi và
+giới hạn ở [`docs/web_ui.md`](docs/web_ui.md).
 
 ## Quy ước mã nguồn
 
