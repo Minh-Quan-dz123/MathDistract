@@ -1,9 +1,13 @@
 """Điểm bắt đầu của chương trình (phần người 2).
 
-Nhận đầu vào là {Q, S0, A0}. Luồng: dựng ``Q`` từ đầu vào, sinh các nhánh
-sai bằng generator, lọc nhánh bằng ``validation.validate_branches``, chấm
-điểm và xếp hạng bằng ``scoring.score_and_rank_distractors``, rồi in JSON kết
-quả có nhãn dữ liệu giả lập.
+Chế độ mặc định nhận đầu vào là {Q, S0, A0}. Luồng: dựng ``Q`` từ đầu vào,
+sinh các nhánh sai bằng generator, lọc nhánh bằng
+``validation.validate_branches``, chấm điểm và xếp hạng bằng
+``scoring.score_and_rank_distractors``, rồi in JSON kết quả có nhãn dữ liệu
+giả lập.
+
+Lệnh ``generate`` sinh câu hỏi mới theo lớp bằng LLM rồi chạy luồng đáp án
+nhiễu cho từng câu.
 """
 
 from __future__ import annotations
@@ -23,12 +27,15 @@ from .call_api_and_prompt.pipeline import (
     question_from_payload,
 )
 from .models import CONTRACT_VERSION
+from .question_generation import (
+    build_question_generator,
+    generate_questions,
+    rank_distractor_branches,
+)
 from .scoring import (
     ProbabilityScorer,
     StatsUnavailableError,
-    score_and_rank_distractors,
 )
-from .validation import validate_branches
 
 
 def build_result(
@@ -41,28 +48,12 @@ def build_result(
     """Chạy một lượt xử lý kết quả từ đầu vào đến dict kết quả cuối."""
     q = question_from_payload(payload)
     branches = generate_branches(payload, generator)
-    if branches:
-        first_type = (
-            branches[0].get("problem_type_id")
-            if isinstance(branches[0], Mapping)
-            else None
-        )
-        problem_type_id = (
-            first_type if isinstance(first_type, str) and first_type.strip() else ""
-        )
-    else:
-        problem_type_id = generator.label_problem_type(q.question)
-    result = validate_branches(
+    distractor = rank_distractor_branches(
+        q,
         branches,
-        correct_answer=q.answer,
-        problem_type_id=problem_type_id,
-        root=root,
-    )
-    ranked = score_and_rank_distractors(
-        [(branch["error_id"], branch) for branch in result.accepted],
-        problem_type_id=result.problem_type_id,
-        dataset_id=q.dataset_id,
+        generator=generator,
         scorer=scorer,
+        root=root,
     )
     return {
         "contract_version": CONTRACT_VERSION,
@@ -72,25 +63,11 @@ def build_result(
             "answer": q.answer,
             "dataset_id": q.dataset_id,
         },
-        "problem_type_id": result.problem_type_id,
+        "problem_type_id": distractor["problem_type_id"],
         "dataset_id": q.dataset_id,
         "data_source": "simulated",
-        "ranked": [
-            {
-                "rank": index,
-                "final_answer": scored.distractor["final_answer"],
-                "error_id": scored.error_id,
-                "score1": scored.score1,
-                "score2": scored.score2,
-                "correct_step": scored.distractor["correct_step"],
-                "wrong_step": scored.distractor["wrong_step"],
-                "steps": scored.distractor["steps"],
-                "method_index": scored.distractor["method_index"],
-                "step_index": scored.distractor["step_index"],
-            }
-            for index, scored in enumerate(ranked, start=1)
-        ],
-        "rejected": result.rejected,
+        "ranked": distractor["ranked"],
+        "rejected": distractor["rejected"],
     }
 
 
@@ -119,8 +96,12 @@ def main(
     stdout: Any | None = None,
     stderr: Any | None = None,
     root: Path = REPOSITORY_ROOT,
+    question_generator: Any | None = None,
 ) -> int:
     """Chạy CLI; trả mã thoát 0/1/2/3."""
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    generate_mode = bool(arguments) and arguments[0] == "generate"
+    parser_argv = arguments[1:] if generate_mode else arguments
     parser = argparse.ArgumentParser(
         description="Sinh, lọc, chấm điểm và xếp hạng đáp án nhiễu cho một bài toán."
     )
@@ -142,7 +123,7 @@ def main(
         default=2,
         help="số khoảng trắng thụt lề của JSON đầu ra (mặc định 2)",
     )
-    args = parser.parse_args(argv)
+    args = parser.parse_args(parser_argv)
 
     out_stream = stdout if stdout is not None else sys.stdout
     err_stream = stderr if stderr is not None else sys.stderr
@@ -156,12 +137,28 @@ def main(
         selected_scorer = scorer
         if selected_scorer is None:
             selected_scorer = ProbabilityScorer(root=root)
-        output = build_result(
-            payload,
-            generator=selected_generator,
-            scorer=selected_scorer,
-            root=root,
-        )
+        if generate_mode:
+            selected_question_generator = question_generator
+            if selected_question_generator is None:
+                selected_question_generator = build_question_generator(
+                    root=root,
+                    llm=selected_generator.llm,
+                    labeler=selected_generator.labeler,
+                )
+            output = generate_questions(
+                payload,
+                question_generator=selected_question_generator,
+                generator=selected_generator,
+                scorer=selected_scorer,
+                root=root,
+            )
+        else:
+            output = build_result(
+                payload,
+                generator=selected_generator,
+                scorer=selected_scorer,
+                root=root,
+            )
     except LLMConfigError as exc:
         _write_error(err_stream, f"lỗi cấu hình: {exc}")
         return 2

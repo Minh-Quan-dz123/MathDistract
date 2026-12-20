@@ -10,11 +10,13 @@ MathDistract/
 ├── docs/
 │   ├── data_contract.md             (hợp đồng dữ liệu giữa hai phần)
 │   ├── generation_design.md         (thiết kế phần sinh và tiêm lỗi)
+│   ├── question_generation.md       (sinh câu hỏi theo lớp)
 │   └── roadmap.md                   (kế hoạch phần còn lại)
 ├── data/
 │   ├── embeddings/                  (artifact embedding, không commit)
 │   ├── labels/
 │   │   ├── errors_labels.json
+│   │   ├── levels.json              (bảng lớp theo chủ đề)
 │   │   └── problem_types.json
 │   └── maindata/
 │       ├── guide.txt                (phạm vi dạng bài, ghi chú thu thập)
@@ -39,6 +41,12 @@ MathDistract/
 │       │   ├── llm.py               (client LLM tương thích OpenAI)
 │       │   ├── labeler.py           (gán nhãn embedding, dùng chung encoder)
 │       │   └── catalog.py           (đọc errors_labels.json)
+│       ├── question_generation/     (sinh câu hỏi theo lớp, lệnh generate)
+│       │   ├── levels.py            (bảng lớp, lọc dạng bài)
+│       │   ├── prompts.py
+│       │   ├── parsing.py
+│       │   ├── generator.py         (các bước G1–G4)
+│       │   └── pipeline.py          (ghép luồng đáp án nhiễu)
 │       └── labeling/                (gán nhãn embedding cục bộ)
 └── tests/                           (mỗi thành viên một thư mục)
 ```
@@ -102,6 +110,29 @@ python -m math_distractors --input cau.json
 
 Tùy chọn: `--max-methods` (mặc định 2), `--indent` (mặc định 2). Mã thoát:
 `0` thành công, `1` lỗi LLM, `2` đầu vào/cấu hình sai, `3` thiếu bảng thống kê.
+
+### Sinh câu hỏi mới theo lớp
+
+Lệnh `generate` sinh câu hỏi mới bằng LLM theo lớp (chỉ `level` là bắt buộc),
+kiểm tra câu hỏi rồi chạy luồng đáp án nhiễu cho từng câu:
+
+```sh
+python -m math_distractors generate --input yeucau.json
+```
+
+Ví dụ `yeucau.json`:
+
+```json
+{"level": 8, "problem_type_id": "GIAIPHUONGTRINHDANGAXB0", "count": 1}
+```
+
+Trường tuỳ chọn: `topic_id`, `problem_type_id`, `count` (1–20, mặc định 1),
+`difficulty` (`NHAN_BIET`, `THONG_HIEU`, `VAN_DUNG`; mặc định `THONG_HIEU`),
+`seed`. Kết quả JSON có `"mode": "generate"`, danh sách `questions` (mỗi câu
+kèm `ranked`, `rejected`, nhãn `"data_source": "simulated"`) và `failed`.
+Bảng lớp theo chủ đề nằm ở `data/labels/levels.json`; chi tiết request,
+response, các bước kiểm tra G1–G4 và mã lỗi ở
+[`docs/question_generation.md`](docs/question_generation.md).
 
 ## Quy ước mã nguồn
 

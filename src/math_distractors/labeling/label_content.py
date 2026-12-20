@@ -79,6 +79,35 @@ def _load(
     return bundle, selected_encoder
 
 
+def label_problem_type_candidates(
+    question: str,
+    *,
+    k: int = 3,
+    root: Path = REPOSITORY_ROOT,
+    artifact_dir: Path | None = None,
+    encoder: Encoder | None = None,
+    aggregation: str = "balanced_top_k_mean",
+    top_k: int = 3,
+) -> list[LabelMatch]:
+    """Return up to ``k`` closest problem-type matches, best first."""
+    if not isinstance(question, str) or not question.strip():
+        raise ValueError("query text must be a non-empty string")
+    if isinstance(k, bool) or not isinstance(k, int) or k < 1:
+        raise ValueError("k must be a positive integer")
+    bundle, selected_encoder = _load(root, artifact_dir, encoder)
+    query = encode_query(selected_encoder, question)
+    scores = aggregate_problem_type_scores(
+        query, bundle, strategy=aggregation, top_k=top_k
+    )
+    label_ids = bundle.row_ids["problem_types"]
+    if k > len(label_ids):
+        raise ValueError(
+            f"k cannot exceed the number of problem-type labels ({len(label_ids)})"
+        )
+    candidates = sorted(label_ids, key=scores.__getitem__, reverse=True)
+    return [LabelMatch(label_id, scores[label_id]) for label_id in candidates[:k]]
+
+
 def label_problem_type(
     question: str,
     *,
@@ -108,6 +137,17 @@ def label_problem_type(
         or candidate_k < 1
     ):
         raise ValueError("candidate_k must be a positive integer")
+    if not rerank and reranker is None:
+        return label_problem_type_candidates(
+            question,
+            k=1,
+            root=root,
+            artifact_dir=artifact_dir,
+            encoder=encoder,
+            aggregation=aggregation,
+            top_k=top_k,
+        )[0]
+
     bundle, selected_encoder = _load(root, artifact_dir, encoder)
     query = encode_query(selected_encoder, question)
     scores = aggregate_problem_type_scores(
@@ -115,10 +155,6 @@ def label_problem_type(
     )
     label_ids = bundle.row_ids["problem_types"]
     candidates = sorted(label_ids, key=scores.__getitem__, reverse=True)
-    if not rerank and reranker is None:
-        label_id = candidates[0]
-        return LabelMatch(label_id, scores[label_id])
-
     if candidate_k > len(label_ids):
         raise ValueError(
             "candidate_k cannot exceed the number of problem-type labels "

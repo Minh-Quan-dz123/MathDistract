@@ -190,3 +190,21 @@ tài liệu này và báo người kia.
 
 - Ngưỡng `similarity` của `label_error` (người 1 quyết định).
 - Cách biểu diễn `final_answer` cho nghiệm không phải số (mục 5).
+
+## 8. Chế độ sinh câu hỏi theo lớp (bổ sung)
+
+Lệnh `python -m math_distractors generate --input yeucau.json` là phần bổ
+sung, không đổi hợp đồng `--input` cũ; `contract_version` vẫn là `1`.
+
+- Request chỉ bắt buộc `level` (5–9); trường tuỳ chọn `count` (1–20),
+  `topic_id`, `problem_type_id`, `difficulty`, `seed`. Trường lạ hoặc sai kiểu
+  là lỗi đầu vào. Bảng lớp nằm ở `data/labels/levels.json`.
+- Response có `mode` bằng `"generate"`, `level`, `difficulty`, danh sách
+  `questions` (mỗi câu có `question`, `solution`, `answer`, `problem_type_id`,
+  `topic_id`, `level`, `difficulty`, `data_source` bằng `"simulated"`,
+  `verification` gồm `answer_check`, `type_rank`, `attempts`, cùng `ranked`
+  và `rejected` theo đúng hợp đồng của `--input`) và danh sách `failed`.
+- Mã lý do trong `failed`: `KHONG_PARSE_DUOC`, `TRUNG_CAU_HOI`,
+  `DAP_AN_KHONG_NHAT_QUAN`, `SAI_DANG_BAI`.
+- Chi tiết request, response, bảng lớp và các bước kiểm tra G1–G4 ở
+  [`docs/question_generation.md`](question_generation.md).

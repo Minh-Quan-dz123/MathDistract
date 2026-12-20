@@ -57,6 +57,13 @@ class EmbeddingLabeler:
 
         return label_problem_type(question, encoder=self.encoder, **self._root_kwargs())
 
+    def problem_type_candidates(self, question: str, *, k: int = 3) -> list[LabelMatch]:
+        from ..labeling import label_problem_type_candidates
+
+        return label_problem_type_candidates(
+            question, k=k, encoder=self.encoder, **self._root_kwargs()
+        )
+
     def error(
         self, incorrect_step: str, *, context: str, problem_type_id: str
     ) -> LabelMatch:

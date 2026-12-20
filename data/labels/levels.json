@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "topic_grades": {
+    "SOTHAPPHAN": [5, 6],
+    "CHUYENDONGTHOIGIAN": [5, 6],
+    "LUYTHUA": [6, 7],
+    "PHANSO": [5, 6, 7],
+    "GIATRITUYETDOI": [7],
+    "DATHUCMOTBIEN": [7],
+    "PHUONGTRINHBACNHAT": [8, 9],
+    "BATPHUONGTRINHBACNHAT": [9],
+    "HAMSOBACNHAT": [8],
+    "DATHUCNHIEUBIEN": [8],
+    "HANGDANGTHUC": [8, 9],
+    "PHANTHUCDAISO": [8, 9],
+    "PHUONGTRINHVABAITOAN": [8, 9],
+    "PHUONGTRINHBACHAI": [9],
+    "HEPHUONGTRINH": [9],
+    "LAPHEPHUONGTRINH": [9],
+    "PHUONGTRINHCHUAANOMAU": [9],
+    "CANBACHAIVACANBACBA": [7, 9],
+    "HAMSOBACHAI": [9]
+  },
+  "problem_type_grades": {}
+}

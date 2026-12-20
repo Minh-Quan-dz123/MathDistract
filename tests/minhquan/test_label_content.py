@@ -9,7 +9,11 @@ from math_distractors.labeling.embedding_artifacts import (
     build_artifacts,
     load_artifacts,
 )
-from math_distractors.labeling.label_content import label_error, label_problem_type
+from math_distractors.labeling.label_content import (
+    label_error,
+    label_problem_type,
+    label_problem_type_candidates,
+)
 
 
 class FakeEncoder:
@@ -271,6 +275,47 @@ class EmbeddingLabelTests(unittest.TestCase):
                 artifact_dir=self.artifact_dir,
                 encoder=self.encoder,
             )
+
+    def test_top_k_candidates_order_and_validation(self):
+        self.build()
+        candidates = label_problem_type_candidates(
+            "alpha question",
+            k=2,
+            root=self.root,
+            artifact_dir=self.artifact_dir,
+            encoder=self.encoder,
+        )
+        self.assertEqual(
+            [match.label_id for match in candidates], ["P_ALPHA", "P_BETA"]
+        )
+        self.assertGreaterEqual(candidates[0].similarity, candidates[1].similarity)
+
+        top1 = label_problem_type(
+            "alpha question",
+            root=self.root,
+            artifact_dir=self.artifact_dir,
+            encoder=self.encoder,
+        )
+        self.assertEqual(
+            label_problem_type_candidates(
+                "alpha question",
+                k=1,
+                root=self.root,
+                artifact_dir=self.artifact_dir,
+                encoder=self.encoder,
+            ),
+            [top1],
+        )
+
+        for bad_k in (True, 0, 3):
+            with self.subTest(k=bad_k), self.assertRaises(ValueError):
+                label_problem_type_candidates(
+                    "alpha question",
+                    k=bad_k,
+                    root=self.root,
+                    artifact_dir=self.artifact_dir,
+                    encoder=self.encoder,
+                )
 
     def test_rejects_unknown_and_inapplicable_problem_type(self):
         self.build()
