@@ -60,7 +60,18 @@ MathDistract/
 ## Sinh đáp án nhiễu
 
 Thiết kế chi tiết nằm ở [`docs/generation_design.md`](docs/generation_design.md).
-Cấu hình LLM qua biến môi trường (API key không được ghi vào code hay log):
+Cấu hình LLM qua biến môi trường hoặc tệp `.env` ở gốc repo (API key không được
+ghi vào code hay log; `.env` đã nằm trong `.gitignore`). Khi chạy CLI, tệp
+`.env` được nạp tự động nếu có; biến môi trường đã đặt sẵn được ưu tiên hơn:
+
+```sh
+# .env
+MATHDISTRACT_LLM_API_KEY=...
+MATHDISTRACT_LLM_MODEL=...
+MATHDISTRACT_LLM_BASE_URL=https://api.openai.com/v1   # tuỳ chọn
+```
+
+Hoặc đặt biến môi trường trực tiếp:
 
 ```sh
 export MATHDISTRACT_LLM_API_KEY=...
@@ -97,8 +108,9 @@ kết quả có nhãn `"data_source": "simulated"`.
 Cần làm trước khi chạy:
 
 1. Tạo artifact embedding: `python scripts/build_embeddings.py --device auto`.
-2. Đặt ba biến môi trường `MATHDISTRACT_LLM_BASE_URL`,
-   `MATHDISTRACT_LLM_API_KEY`, `MATHDISTRACT_LLM_MODEL` (xem phần trên).
+2. Điền `MATHDISTRACT_LLM_API_KEY`, `MATHDISTRACT_LLM_MODEL` (và
+   `MATHDISTRACT_LLM_BASE_URL` nếu không dùng OpenAI) vào tệp `.env` ở gốc repo
+   hoặc đặt biến môi trường (xem phần trên).
 
 Ví dụ tệp `cau.json`:
 

@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import os
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
@@ -32,10 +33,32 @@ def question_from_payload(payload: Mapping[str, Any]) -> Q:
     )
 
 
+def load_env_file(path: Path) -> None:
+    """Load KEY=VALUE pairs from a .env file without overriding the environment."""
+    if not path.is_file():
+        return
+    for raw_line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[len("export ") :].strip()
+        if "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        if key and value:
+            os.environ.setdefault(key, value)
+
+
 def build_default_generator(
     root: Path = REPOSITORY_ROOT, *, max_methods: int = 2
 ) -> DistractorGenerator:
-    """Build a generator from environment configuration and local artifacts."""
+    """Build a generator from .env/env configuration and local artifacts."""
+    load_env_file(root / ".env")
     return DistractorGenerator(
         llm=OpenAICompatibleClient.from_env(),
         labeler=EmbeddingLabeler(root=root),
